@@ -1,0 +1,470 @@
+{
+  "status": "DESIGN_ONLY",
+  "synthetic": true,
+  "corpus_version": "lumenkit-draft-a",
+  "interval_convention": "[effective_from,effective_to)",
+  "documents": [
+    {
+      "policy_id": "CF-P-CHARTER",
+      "path": "drafts/charter.md",
+      "source_type": "NORMATIVE",
+      "authority_level": 100
+    },
+    {
+      "policy_id": "CF-P-CATALOG",
+      "path": "drafts/catalog.md",
+      "source_type": "NORMATIVE",
+      "authority_level": 60
+    },
+    {
+      "policy_id": "CF-P-EVIDENCE",
+      "path": "drafts/evidence.md",
+      "source_type": "NORMATIVE",
+      "authority_level": 60
+    },
+    {
+      "policy_id": "CF-P-EXCLUSIONS",
+      "path": "drafts/exclusions.md",
+      "source_type": "NORMATIVE",
+      "authority_level": 100
+    },
+    {
+      "policy_id": "CF-P-LEARNING-UPDATE",
+      "path": "drafts/learning_update.md",
+      "source_type": "NORMATIVE",
+      "authority_level": 60
+    },
+    {
+      "policy_id": "CF-P-TOOL-SHARE",
+      "path": "drafts/tool_share.md",
+      "source_type": "NORMATIVE",
+      "authority_level": 100
+    },
+    {
+      "policy_id": "CF-P-EVIDENCE-CYCLE",
+      "path": "drafts/evidence_cycle.md",
+      "source_type": "NORMATIVE",
+      "authority_level": 60
+    },
+    {
+      "policy_id": "CF-P-GUIDE",
+      "path": "drafts/guide.md",
+      "source_type": "INFORMATIONAL",
+      "authority_level": 0
+    }
+  ],
+  "events": [
+    {
+      "event_id": "CF-E-CHARTER",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "finances",
+      "rule_key": "plan_finances",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 100,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "Sprout": {
+          "copay": "0.13",
+          "annual_cap": "1743.85"
+        },
+        "Canopy": {
+          "copay": "0.07",
+          "annual_cap": "2967.45"
+        },
+        "rounding": "ROUND_HALF_EVEN"
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-MEMBER",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "membership",
+      "rule_key": "membership",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 100,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "requires_active_at_service": true
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-DELEGATION",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "evidence",
+      "rule_key": "delegation",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 100,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "schedule_and_evidence_authority": 60
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-REVIEW",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "review",
+      "rule_key": "review",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 100,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "benefit": "CF-ADAPT",
+        "paid_above": "613.45",
+        "policy_gaps_require_review": true
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-LEARN",
+      "policy_id": "CF-P-CATALOG",
+      "section_id": "learn",
+      "rule_key": "benefit.CF-LEARN",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "cap": "137.25",
+        "plans": [
+          "Sprout",
+          "Canopy"
+        ],
+        "support": "attendance_record"
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-TOOL",
+      "policy_id": "CF-P-CATALOG",
+      "section_id": "tool",
+      "rule_key": "benefit.CF-TOOL",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "cap": "286.35",
+        "plans": [
+          "Sprout",
+          "Canopy"
+        ],
+        "support_rule": "tool_support"
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-ADAPT",
+      "policy_id": "CF-P-CATALOG",
+      "section_id": "adapt",
+      "rule_key": "benefit.CF-ADAPT",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "cap": "418.65",
+        "plans": [
+          "Canopy"
+        ],
+        "support": "adaptation_note"
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-PRIMARY",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "primary",
+      "rule_key": "primary_evidence",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "required": [
+          "member_id",
+          "member_name",
+          "provider_id",
+          "receipt_id",
+          "service_event_id",
+          "service_date",
+          "issue_date",
+          "benefit_code",
+          "amount_paid",
+          "currency"
+        ]
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-SUPPORT",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "support_common",
+      "rule_key": "support_common",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "required": [
+          "document_id",
+          "member_id",
+          "receipt_id",
+          "service_event_id",
+          "issue_date"
+        ]
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-ATTEND",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "learn_support",
+      "rule_key": "learn_support",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "kind": "attendance_record"
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-TOOL-DOC",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "tool_support",
+      "rule_key": "tool_support",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "kind": "tool_use_statement"
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-ADAPT-DOC",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "adapt_support",
+      "rule_key": "adapt_support",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "kind": "adaptation_note"
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-EXCLUDE",
+      "policy_id": "CF-P-EXCLUSIONS",
+      "section_id": "excluded_purpose",
+      "rule_key": "exclusions",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 100,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "purposes": [
+          "resale",
+          "recurring_entertainment"
+        ]
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-LEARN-UP",
+      "policy_id": "CF-P-LEARNING-UPDATE",
+      "section_id": "learning_cap",
+      "rule_key": "benefit.CF-LEARN",
+      "action": "AMEND",
+      "effective_from": "2032-05-09",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "cap": "163.85"
+      },
+      "amends": [
+        "CF-E-LEARN"
+      ],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-TOOL-SHARE",
+      "policy_id": "CF-P-TOOL-SHARE",
+      "section_id": "canopy_tool_copay",
+      "rule_key": "plan_finances",
+      "action": "AMEND",
+      "effective_from": "2032-07-23",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 100,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "Canopy.CF-TOOL.copay": "0.047"
+      },
+      "amends": [
+        "CF-E-CHARTER"
+      ],
+      "replaces": [],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-TOOL-REPLACE",
+      "policy_id": "CF-P-EVIDENCE-CYCLE",
+      "section_id": "replace_tool_support",
+      "rule_key": "tool_support",
+      "action": "REPLACE",
+      "effective_from": "2032-09-11",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "kind": "tool_completion_certificate"
+      },
+      "amends": [],
+      "replaces": [
+        "CF-E-TOOL-DOC"
+      ],
+      "revokes": [],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-TOOL-REVOKE",
+      "policy_id": "CF-P-EVIDENCE-CYCLE",
+      "section_id": "revoke_tool_replacement",
+      "rule_key": "tool_support",
+      "action": "REVOKE",
+      "effective_from": "2032-10-19",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {},
+      "amends": [],
+      "replaces": [],
+      "revokes": [
+        "CF-E-TOOL-REPLACE"
+      ],
+      "restores": []
+    },
+    {
+      "event_id": "CF-E-TOOL-RESTORE",
+      "policy_id": "CF-P-EVIDENCE-CYCLE",
+      "section_id": "restore_tool_support",
+      "rule_key": "tool_support",
+      "action": "RESTORE",
+      "effective_from": "2032-11-27",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "authority_level": 60,
+      "source_type": "NORMATIVE",
+      "scope": "LumenKit",
+      "components": {
+        "kind": "tool_use_statement"
+      },
+      "amends": [],
+      "replaces": [],
+      "revokes": [],
+      "restores": [
+        "CF-E-TOOL-DOC"
+      ]
+    }
+  ]
+}

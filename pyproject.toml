@@ -1,0 +1,13 @@
+[project]
+name = "claimflow-ai"
+version = "0.1.0.dev0"
+description = "Architecture foundation for synthetic document-based benefit decisions"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.claimflow]
+phase = "P1"
+runtime_implemented = false
+synthetic_only = true
+dependency_policy = "Choose compatible versions and commit a lockfile in P2; no inherited pins."

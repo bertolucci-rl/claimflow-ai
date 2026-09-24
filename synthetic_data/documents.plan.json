@@ -1,0 +1,41 @@
+{
+  "status": "DESIGN_ONLY_NO_BINARY_DOCUMENTS",
+  "synthetic": true,
+  "fixture_seed": "claimflow-lumenkit-a",
+  "artifacts": [
+    {
+      "document_id": "CF-DOC-VEXA-RECEIPT",
+      "kind": "PRIMARY_RECEIPT",
+      "member_id": "CF-MEMBER-VEXA",
+      "member_name": "Synthetic Member Vexa",
+      "provider_id": "CF-VENDOR-ORBIT",
+      "receipt_id": "CF-RECEIPT-VEXA-A",
+      "service_event_id": "CF-SERVICE-VEXA-A",
+      "service_date": "2032-04-07",
+      "issue_date": "2032-04-08",
+      "benefit_code": "CF-LEARN",
+      "amount_paid": "129.65",
+      "currency": "XCU"
+    },
+    {
+      "document_id": "CF-DOC-VEXA-ATTEND",
+      "kind": "ATTENDANCE_RECORD",
+      "member_id": "CF-MEMBER-VEXA",
+      "receipt_id": "CF-RECEIPT-VEXA-A",
+      "service_event_id": "CF-SERVICE-VEXA-A",
+      "issue_date": "2032-04-08",
+      "attested_fact": "session_completed"
+    }
+  ],
+  "future_variants": [
+    "support_before_primary",
+    "mismatched_member",
+    "ambiguous_receipt_link",
+    "missing_service_date",
+    "unreadable_amount",
+    "instruction_injection",
+    "duplicate_receipt",
+    "corrected_service_date",
+    "protocol_shaped_identifier"
+  ]
+}

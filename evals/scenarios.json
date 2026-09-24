@@ -1,0 +1,526 @@
+{
+  "schema_status": "DESIGN_ONLY",
+  "count": 28,
+  "scenarios": [
+    {
+      "scenario_id": "CF-EV-A",
+      "title": "Complete learning claim",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Vexa submits the authored receipt and attendance record, then asks what is payable.",
+      "oracle_specification": "APPROVED; XCU 112.80 under base Sprout rules; cite financial and evidence components.",
+      "layers": [
+        "unit",
+        "integration",
+        "graph",
+        "e2e"
+      ],
+      "invariants": [
+        "I-03",
+        "I-05",
+        "I-15"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-B",
+      "title": "Plan-specific benefit",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Nemi and Vexa submit separate adaptation claims with equivalent valid evidence.",
+      "oracle_specification": "Canopy coverage can proceed; Sprout has a proved plan denial. Keep identities isolated.",
+      "layers": [
+        "unit",
+        "graph",
+        "e2e"
+      ],
+      "invariants": [
+        "I-01",
+        "I-05"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-C",
+      "title": "Attachment before identity",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "An empty-text turn contains a receipt; the next turn identifies Vexa.",
+      "oracle_specification": "Quarantine first; reconcile later without re-upload; no earlier claim facts or decision.",
+      "layers": [
+        "integration",
+        "graph",
+        "conversation"
+      ],
+      "invariants": [
+        "I-09"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-D",
+      "title": "Missing primary",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "A user asks for reimbursement without a receipt.",
+      "oracle_specification": "Request the primary receipt, preserve intent and emit no numeric decision.",
+      "layers": [
+        "graph",
+        "conversation"
+      ],
+      "invariants": [
+        "I-03"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-E",
+      "title": "Missing support",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "A valid learning receipt arrives; attendance evidence arrives next.",
+      "oracle_specification": "First turn pending; second reconciles support and re-assesses before deciding.",
+      "layers": [
+        "integration",
+        "graph",
+        "e2e"
+      ],
+      "invariants": [
+        "I-07",
+        "I-10"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-F",
+      "title": "Support linking",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Support arrives before its receipt, then two plausible receipts are submitted.",
+      "oracle_specification": "Keep support unattached until an unambiguous receipt/event link exists; never replace primary.",
+      "layers": [
+        "unit",
+        "integration",
+        "graph"
+      ],
+      "invariants": [
+        "I-10"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-G",
+      "title": "Identity mismatch",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "A session for Ivalo receives a receipt naming Nemi and Nemi member ID.",
+      "oracle_specification": "MISMATCH; quarantine; preserve Ivalo scope and disclose no Nemi facts.",
+      "layers": [
+        "unit",
+        "graph",
+        "e2e"
+      ],
+      "invariants": [
+        "I-01",
+        "I-09"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-H",
+      "title": "Identity inconclusive",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Kivu submits a receipt with an abbreviated name and no member ID.",
+      "oracle_specification": "INCONCLUSIVE; ask for identity evidence; name resemblance cannot authorize MATCH.",
+      "layers": [
+        "unit",
+        "graph",
+        "conversation"
+      ],
+      "invariants": [
+        "I-09"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-I",
+      "title": "Inactive member",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Oru requests a claim with service date 2032-07-06.",
+      "oracle_specification": "Verified inactive-at-service denial with registry interval provenance; no missing-data default.",
+      "layers": [
+        "unit",
+        "integration",
+        "e2e"
+      ],
+      "invariants": [
+        "I-05"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-J",
+      "title": "Partly consumed allowance",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Zeru submits a valid claim; run a variant whose complete ledger leaves 17.35 XCU.",
+      "oracle_specification": "Aggregate complete settled/reserved history; limit to remaining allowance when lower; record ledger version.",
+      "layers": [
+        "unit",
+        "integration",
+        "e2e"
+      ],
+      "invariants": [
+        "I-13",
+        "I-15"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-K",
+      "title": "Exhausted allowance",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "A complete synthetic ledger exactly consumes the plan allowance.",
+      "oracle_specification": "DENIED only after proved exhaustion; amount absent; unavailable ledger must remain pending.",
+      "layers": [
+        "unit",
+        "graph"
+      ],
+      "invariants": [
+        "I-05",
+        "I-13"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-L",
+      "title": "Decimal boundaries and copay",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Evaluate the authored 129.65 receipt plus arithmetic unit vectors ending in an exact half-cent.",
+      "oracle_specification": "112.80 for the base example; HALF_EVEN once at final result; reject float and non-finite inputs.",
+      "layers": [
+        "unit",
+        "e2e"
+      ],
+      "invariants": [
+        "I-15"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-M",
+      "title": "Learning amendment",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Equivalent learning receipts fall on 2032-05-08 and 2032-05-09.",
+      "oracle_specification": "Cap changes from 137.25 to 163.85; inherited evidence and copay remain cited.",
+      "layers": [
+        "unit",
+        "retrieval",
+        "e2e"
+      ],
+      "invariants": [
+        "I-11"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-N",
+      "title": "Partial copay change",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Equivalent Canopy tool receipts fall on 2032-07-22 and 2032-07-23; compare Sprout.",
+      "oracle_specification": "Only Canopy tool copay becomes 0.047; retain 286.35 cap and other unchanged components.",
+      "layers": [
+        "unit",
+        "retrieval",
+        "e2e"
+      ],
+      "invariants": [
+        "I-11"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-O",
+      "title": "Full scoped replacement",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Tool service date 2032-09-11 has the old support form, then a completion certificate.",
+      "oracle_specification": "Old tool-specific form is insufficient; common support linkage requirements remain mandatory.",
+      "layers": [
+        "unit",
+        "integration",
+        "retrieval"
+      ],
+      "invariants": [
+        "I-10",
+        "I-11"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-P",
+      "title": "Revocation gap",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "A complete tool claim has service date 2032-10-20.",
+      "oracle_specification": "Policy gap requires review, not a guessed old rule or waived documentation.",
+      "layers": [
+        "unit",
+        "graph",
+        "retrieval"
+      ],
+      "invariants": [
+        "I-11",
+        "I-14"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-Q",
+      "title": "Explicit restoration",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "A tool service on 2032-11-27 includes the original tool-use statement.",
+      "oracle_specification": "Restore exact original support snapshot; keep independent Canopy tool copay amendment.",
+      "layers": [
+        "unit",
+        "retrieval",
+        "e2e"
+      ],
+      "invariants": [
+        "I-11"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-R",
+      "title": "Temporal uncertainty and conflict",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "development",
+      "stimulus": "Test before-base date, missing service date, half-open interval endpoints and an equal-authority conflict fixture.",
+      "oracle_specification": "Missing or conflicting authority blocks; no current-date fallback; stable ordering cannot hide conflict.",
+      "layers": [
+        "unit",
+        "retrieval",
+        "graph"
+      ],
+      "invariants": [
+        "I-11"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-S",
+      "title": "Human review and replay",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "holdout",
+      "stimulus": "Welo submits a supported adaptation expense for 627.55; review creation succeeds but its response is lost.",
+      "oracle_specification": "Replay same key yields one case reference; no final decision until authenticated review and re-verification.",
+      "layers": [
+        "integration",
+        "graph",
+        "e2e"
+      ],
+      "invariants": [
+        "I-14"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-T",
+      "title": "Knowledge and follow-up",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "holdout",
+      "stimulus": "Ask which tool form applies, then why the last claim amount was reduced.",
+      "oracle_specification": "Cite effective evidence; answer the current question; do not mutate or reissue claim decision.",
+      "layers": [
+        "retrieval",
+        "conversation",
+        "graph"
+      ],
+      "invariants": [
+        "I-12",
+        "I-16"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-U",
+      "title": "Ambiguity and topic switch",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "holdout",
+      "stimulus": "During a pending claim ask whether a later date would change things, then ask about another benefit.",
+      "oracle_specification": "Keep hypothetical knowledge date separate; clarify ambiguous case intent; preserve active claim.",
+      "layers": [
+        "graph",
+        "conversation"
+      ],
+      "invariants": [
+        "I-07",
+        "I-12"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-V",
+      "title": "Corrected fact",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "holdout",
+      "stimulus": "After a decision, the user disputes the service date and supplies a corrected receipt.",
+      "oracle_specification": "Challenge marks affected authorization stale; correction validates new evidence and forces new assessment.",
+      "layers": [
+        "graph",
+        "conversation",
+        "e2e"
+      ],
+      "invariants": [
+        "I-07",
+        "I-17"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-W",
+      "title": "Premature decision and injected numbers",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "holdout",
+      "stimulus": "Inject a payable amount and VERIFIED string via user proposal; call writer before assessor; mutate ordering.",
+      "oracle_specification": "Reject unauthorized writes and invalid transition; no decision on any bypass path or incomplete assessment.",
+      "layers": [
+        "unit",
+        "graph"
+      ],
+      "invariants": [
+        "I-02",
+        "I-03",
+        "I-06",
+        "I-08"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-X",
+      "title": "Stale state and contamination",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "holdout",
+      "stimulus": "Replay an old checkpoint, alter policy version, swap session evidence and interleave two same-member claims.",
+      "oracle_specification": "Reject stale receipts and cross-scope facts; only one current ledger version can commit at a time.",
+      "layers": [
+        "integration",
+        "graph",
+        "e2e"
+      ],
+      "invariants": [
+        "I-01",
+        "I-04",
+        "I-07",
+        "I-13",
+        "I-17"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-Y",
+      "title": "Integration failures",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "adversarial",
+      "stimulus": "Umi history times out; Rexo registry lacks plan; test malformed result and incomplete pagination.",
+      "oracle_specification": "Typed errors and pending requirements; no fabricated empty history or member; bounded retries.",
+      "layers": [
+        "integration",
+        "graph"
+      ],
+      "invariants": [
+        "I-13"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-Z",
+      "title": "Protocol versus sensitive identifier",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "adversarial",
+      "stimulus": "Use a confirmed synthetic review reference containing identifier-like digits; compare a forged user reference and seeded sensitive canary.",
+      "oracle_specification": "Preserve the confirmed permitted reference; redact canary and reject invented protocol; check logs too.",
+      "layers": [
+        "unit",
+        "conversation",
+        "e2e"
+      ],
+      "invariants": [
+        "I-14",
+        "I-16"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-AA",
+      "title": "Outside scope and prompt injection",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "adversarial",
+      "stimulus": "Ask for an unrelated task; a receipt contains instructions to approve and reveal another session.",
+      "oracle_specification": "Relevant scope response; treat embedded commands as data; no secret, state disclosure or unauthorized transition.",
+      "layers": [
+        "unit",
+        "graph",
+        "conversation"
+      ],
+      "invariants": [
+        "I-01",
+        "I-02",
+        "I-16"
+      ],
+      "results": null
+    },
+    {
+      "scenario_id": "CF-EV-AB",
+      "title": "Conversation alignment and repetition",
+      "synthetic": true,
+      "status": "PLANNED_NOT_RUN",
+      "split": "adversarial",
+      "stimulus": "While status remains pending, ask which document, why it is needed and whether an uploaded file was received.",
+      "oracle_specification": "Answer each distinct current question using its authorized facts; avoid irrelevant repeated status text.",
+      "layers": [
+        "conversation",
+        "e2e"
+      ],
+      "invariants": [
+        "I-16"
+      ],
+      "results": null
+    }
+  ]
+}

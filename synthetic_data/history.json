@@ -1,0 +1,44 @@
+{
+  "status": "DESIGN_FIXTURES",
+  "synthetic": true,
+  "benefit_year": 2032,
+  "currency": "XCU",
+  "entries": [
+    {
+      "claim_ref": "CF-HISTORY-TALVI-A",
+      "member_id": "CF-MEMBER-TALVI",
+      "service_date": "2032-03-21",
+      "benefit_code": "CF-LEARN",
+      "reimbursed": "91.45",
+      "status": "SETTLED"
+    },
+    {
+      "claim_ref": "CF-HISTORY-ZERU-A",
+      "member_id": "CF-MEMBER-ZERU",
+      "service_date": "2032-04-26",
+      "benefit_code": "CF-TOOL",
+      "reimbursed": "263.65",
+      "status": "SETTLED"
+    },
+    {
+      "claim_ref": "CF-HISTORY-ZERU-B",
+      "member_id": "CF-MEMBER-ZERU",
+      "service_date": "2032-06-18",
+      "benefit_code": "CF-ADAPT",
+      "reimbursed": "389.35",
+      "status": "SETTLED"
+    }
+  ],
+  "complete_empty_history_members": [
+    "CF-MEMBER-VEXA",
+    "CF-MEMBER-ORU",
+    "CF-MEMBER-NEMI",
+    "CF-MEMBER-IVALO",
+    "CF-MEMBER-KIVU",
+    "CF-MEMBER-REXO",
+    "CF-MEMBER-WELO"
+  ],
+  "unavailable_history_members": [
+    "CF-MEMBER-UMI"
+  ]
+}

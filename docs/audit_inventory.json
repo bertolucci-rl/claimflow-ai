@@ -1,0 +1,915 @@
+{
+  "scope": "Project artifacts, excluding VCS internals, virtual environment and bytecode caches. Private path mapping is intentionally outside this project.",
+  "files_reviewed": 129,
+  "file_classification_counts": {
+    "UNCERTAIN": 1,
+    "REMOVE": 60,
+    "REWRITE": 68
+  },
+  "safe_to_reuse_code_files": 0,
+  "items": [
+    {
+      "audit_id": "SRC-0001",
+      "family": "local_assistant_settings",
+      "classification": "UNCERTAIN",
+      "origin_evidence": "untracked_local_artifact",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0002",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "untracked_local_artifact",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0003",
+      "family": "root_assets",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0004",
+      "family": "root_assets",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0005",
+      "family": "supplied_attachments",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0006",
+      "family": "supplied_attachments",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0007",
+      "family": "supplied_attachments",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0008",
+      "family": "supplied_attachments",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0009",
+      "family": "supplied_attachments",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0010",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0011",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0012",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0013",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0014",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0015",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0016",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0017",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0018",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0019",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0020",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0021",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0022",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0023",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0024",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0025",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0026",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0027",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0028",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0029",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0030",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0031",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0032",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0033",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0034",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0035",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0036",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0037",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0038",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0039",
+      "family": "application",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0040",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0041",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0042",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0043",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0044",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0045",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0046",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0047",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0048",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0049",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0050",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0051",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0052",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0053",
+      "family": "application",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0054",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0055",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0056",
+      "family": "application",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0057",
+      "family": "supplied_evaluator",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0058",
+      "family": "supplied_evaluator",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0059",
+      "family": "supplied_evaluator",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0060",
+      "family": "supplied_evaluator",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0061",
+      "family": "supplied_evaluator",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0062",
+      "family": "supplied_evaluator",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0063",
+      "family": "supplied_evaluator",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0064",
+      "family": "supplied_evaluator",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0065",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0066",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0067",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0068",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0069",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0070",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0071",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0072",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0073",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0074",
+      "family": "supplied_scenarios",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0075",
+      "family": "root_assets",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0076",
+      "family": "root_assets",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0077",
+      "family": "ingestion",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0078",
+      "family": "ingestion",
+      "classification": "REWRITE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0079",
+      "family": "ingestion",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0080",
+      "family": "ingestion",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0081",
+      "family": "ingestion",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0082",
+      "family": "ingestion",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0083",
+      "family": "ingestion",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0084",
+      "family": "ingestion",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0085",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0086",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0087",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0088",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0089",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0090",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0091",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0092",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0093",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0094",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0095",
+      "family": "supplied_policy_documents",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0096",
+      "family": "supplied_server",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0097",
+      "family": "supplied_server",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0098",
+      "family": "supplied_server",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0099",
+      "family": "supplied_server",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0100",
+      "family": "supplied_server",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0101",
+      "family": "supplied_server",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0102",
+      "family": "supplied_server",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0103",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0104",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0105",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "present_in_initial_package",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0106",
+      "family": "derived_index",
+      "classification": "REMOVE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0107",
+      "family": "derived_index",
+      "classification": "REMOVE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0108",
+      "family": "derived_index",
+      "classification": "REMOVE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0109",
+      "family": "derived_index",
+      "classification": "REMOVE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0110",
+      "family": "derived_index",
+      "classification": "REMOVE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0111",
+      "family": "derived_index",
+      "classification": "REMOVE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0112",
+      "family": "derived_index",
+      "classification": "REMOVE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0113",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0114",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0115",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0116",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0117",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0118",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0119",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0120",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0121",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0122",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0123",
+      "family": "tests",
+      "classification": "REWRITE",
+      "origin_evidence": "later_tracked_addition",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0124",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "untracked_local_artifact",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0125",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "untracked_local_artifact",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0126",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "untracked_local_artifact",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0127",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "untracked_local_artifact",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0128",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "untracked_local_artifact",
+      "reuse_authorized": false
+    },
+    {
+      "audit_id": "SRC-0129",
+      "family": "root_assets",
+      "classification": "REMOVE",
+      "origin_evidence": "untracked_local_artifact",
+      "reuse_authorized": false
+    }
+  ]
+}

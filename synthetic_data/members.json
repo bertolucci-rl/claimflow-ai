@@ -1,0 +1,106 @@
+{
+  "status": "DESIGN_FIXTURES",
+  "synthetic": true,
+  "members": [
+    {
+      "member_id": "CF-MEMBER-VEXA",
+      "display_name": "Synthetic Member Vexa",
+      "synthetic": true,
+      "plan": "Sprout",
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "active_empty_history"
+    },
+    {
+      "member_id": "CF-MEMBER-ORU",
+      "display_name": "Synthetic Member Oru",
+      "synthetic": true,
+      "plan": "Sprout",
+      "active_from": "2032-02-17",
+      "active_to": "2032-06-13",
+      "registry_version": "registry-draft-a",
+      "scenario_role": "inactive_at_service"
+    },
+    {
+      "member_id": "CF-MEMBER-NEMI",
+      "display_name": "Synthetic Member Nemi",
+      "synthetic": true,
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "alternate_plan"
+    },
+    {
+      "member_id": "CF-MEMBER-TALVI",
+      "display_name": "Synthetic Member Talvi",
+      "synthetic": true,
+      "plan": "Sprout",
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "previous_claim"
+    },
+    {
+      "member_id": "CF-MEMBER-ZERU",
+      "display_name": "Synthetic Member Zeru",
+      "synthetic": true,
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "partially_consumed_cap"
+    },
+    {
+      "member_id": "CF-MEMBER-IVALO",
+      "display_name": "Synthetic Member Ivalo",
+      "synthetic": true,
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "identity_mismatch_fixture"
+    },
+    {
+      "member_id": "CF-MEMBER-KIVU",
+      "display_name": "Synthetic Member Kivu",
+      "synthetic": true,
+      "plan": "Sprout",
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "identity_inconclusive_fixture"
+    },
+    {
+      "member_id": "CF-MEMBER-REXO",
+      "display_name": "Synthetic Member Rexo",
+      "synthetic": true,
+      "plan": null,
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "missing_registry_field"
+    },
+    {
+      "member_id": "CF-MEMBER-UMI",
+      "display_name": "Synthetic Member Umi",
+      "synthetic": true,
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "integration_error_fixture"
+    },
+    {
+      "member_id": "CF-MEMBER-WELO",
+      "display_name": "Synthetic Member Welo",
+      "synthetic": true,
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null,
+      "registry_version": "registry-draft-a",
+      "scenario_role": "human_review_fixture"
+    }
+  ]
+}

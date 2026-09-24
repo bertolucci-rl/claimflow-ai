@@ -1,0 +1,31 @@
+{
+  "status": "DESIGN_ONLY",
+  "synthetic": true,
+  "faults": [
+    {
+      "member_id": "CF-MEMBER-UMI",
+      "operation": "get_claim_history",
+      "behavior": "timeout_then_same_request_retry"
+    },
+    {
+      "member_id": "CF-MEMBER-REXO",
+      "operation": "get_member",
+      "behavior": "missing_plan_is_invalid_response"
+    },
+    {
+      "member_id": "CF-MEMBER-IVALO",
+      "operation": "document_fixture",
+      "behavior": "receipt_identifies_a_different_synthetic_member"
+    },
+    {
+      "member_id": "CF-MEMBER-KIVU",
+      "operation": "document_fixture",
+      "behavior": "member_id_missing_name_incomplete"
+    },
+    {
+      "member_id": "CF-MEMBER-WELO",
+      "operation": "open_review_case",
+      "behavior": "CF-ADAPT_paid_627.55_requires_review"
+    }
+  ]
+}
