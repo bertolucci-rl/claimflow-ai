@@ -125,3 +125,15 @@ Mutation testing should remove candidate promotion checks, one receipt-version
 binding, atomic invalidation or the response capability boundary. The corresponding
 acceptance tests must detect that removal. Do not assert safety from enum presence,
 schema validity or graph diagrams alone.
+
+## P2 execution boundary
+
+Executable deterministic tests and observed results are documented in
+[p2_report.md](p2_report.md). They cover the core obligations, including explicit
+I-18/I-19/I-20/I-21 tests and five targeted guard-removal experiments. Hypothesis
+checks monetary bounds/monotonicity, rule-order independence and revision sequences.
+The tests include in-memory composition and a real two-thread allowance race.
+
+The 28 scenario catalog, real graph path tests, MCP integration/restarts, retrieval
+scores and conversation quality metrics remain planned. Core test counts are not
+scenario completion rates, and no latency or end-to-end benchmark is claimed.

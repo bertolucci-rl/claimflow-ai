@@ -317,3 +317,41 @@ rebuilds the context or returns a controlled response without stale claims.
 I-21: Conversation cannot write any protected decision compartment, directly or
 through a shared object, tool call, returned state patch, reducer or persisted
 summary. It answers the current user message using an authorized read-only view.
+
+## P2 executable coverage and scope
+
+The I-01 through I-21 requirements above are unchanged. P2 implements their
+deterministic subset; the coverage matrix in [p2_report.md](p2_report.md) distinguishes
+core enforcement from future authentication, transport, graph and response adapters.
+The opening statements about no runtime refer to the historical P1 checkpoint.
+
+`CandidateFact` and `VerifiedFact` are separate immutable records. Only promotion
+registers a FactValidationReceipt and accepts its typed fact atomically. A receipt
+constructor, hash, confidence value or status field is not authority. No mutation
+API accepts externally constructed verified facts or decision receipts.
+
+`evidence_revision` advances on relevant facts, documents, member data, corpus,
+history and pending member-year ledger changes. `workflow_version` advances on
+workflow commits. Fact receipts retain their source revision and can remain valid
+across unrelated promotions when their explicit source dependencies still match.
+Every policy/assessment/calculation/authorization chain binds the current revision
+and the complete dependency vector. This distinction prevents successive fact
+promotions from invalidating one another without allowing stale decisions.
+
+Central invalidation removes downstream current references and revokes issued
+permits in the same publication. Superseded decisions remain in the receipt store
+with separate lifecycle metadata. Reserving funds invalidates other affected
+pending claims atomically; later reservations do not revoke an already committed
+allocation. A superseded allocation stays reserved and blocks readjudication until
+explicit reconciliation, whose durable operation is deferred to P3.
+
+Read/load, checkpoint resume, gate, writer and response projection check freshness.
+Checkpoint simulation references the trusted in-memory store; it neither reloads
+serialized data nor rewinds state. A consumed permit may return only its current
+original record idempotently; after supersession it is rejected.
+
+ConversationProjection contains tuples and frozen views of verified facts,
+eligibility, calculation and decision, plus the current message and turn version.
+It omits names, raw documents, repositories, callbacks and executable permits.
+Revalidation before emission rejects an outdated or altered view. Generated prose,
+output validation and response draft handling are not implemented in P2.

@@ -20,7 +20,8 @@ Exit: no direct writer invocation can bypass receipt checks; corrections invalid
 authorization; half-open policy intervals, partial changes, revoke/restore gaps,
 exact cents, empty-vs-missing history, cross-claim cap races and adversarial injected
 numbers are tested. Mutating/removing a gate check must fail the relevant tests.
-These are future acceptance criteria, not P1 results.
+P2 implementation and checks are now recorded in [p2_report.md](p2_report.md).
+Human review is pending; P3 has not started. P1 records remain historical.
 
 ## P3 — Synthetic integrations and document facts
 

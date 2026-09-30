@@ -1,6 +1,8 @@
 # Public architecture
 
-P1 proposal, not implemented behavior. The LLM interprets. Deterministic systems
+The P1 design below now has a P2 deterministic implementation; see the appended
+implementation status and [P2 report](p2_report.md) for exact boundaries. Graphs
+and external adapters remain planned. The LLM interprets. Deterministic systems
 validate and decide. This is a synthetic benefit system, not a medical service.
 
 ## Boundaries and dependency direction
@@ -241,3 +243,27 @@ Failed promotion, missing provenance, mismatched receipt versions, stale depende
 heads, invalid authorization or attempted conversational mutation all fail closed.
 The response may ask for information or explain pending/review status, but may not
 present an implicit approval or manufacture a verified fact.
+
+## P2 implementation status
+
+The proposed graph and external adapters above remain future architecture.
+`runtime/core.py` composes a graph-independent deterministic implementation;
+`domain/` owns frozen facts, scopes, enums and receipt types. Pydantic validates
+strict incoming synthetic fixture contracts; immutable dataclasses model pure
+domain values. Services own promotion, assessment, calculation, gate and writer.
+
+The in-memory repository serializes commands under a shared RLock and publishes
+one complete database root. This provides the P2 equivalent of an atomic version
+check/commit; it is not a distributed compare-and-swap or durable database.
+Material commands compare the expected evidence revision. Workflow-only turns
+may advance without expiring an otherwise current authorization. The writer
+rechecks receipt/dependency heads while holding the same transaction lock.
+
+Stored object identity authenticates receipt issuance in this process. Copying,
+deserializing or constructing a receipt does not restore authority. A durable
+adapter must replace this rule with trusted schema/version/issuer reconstruction;
+no pickle or receipt import interface exists in P2. Arbitrary code with access
+to repository internals is outside the threat model. Future transports must bind
+ClaimScope from an authenticated principal and pass only role-owned capabilities.
+
+See [the P2 report](p2_report.md) for the implemented boundaries and deferred work.

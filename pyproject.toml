@@ -1,13 +1,49 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "claimflow-ai"
-version = "0.1.0.dev0"
-description = "Architecture foundation for synthetic document-based benefit decisions"
+version = "0.2.0.dev0"
+description = "Typed deterministic core for synthetic reimbursement decisions"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["pydantic==2.13.5"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "hypothesis==6.168.1", "ruff==0.16.9", "mypy==2.3.1", "pytest-cov==7.1.0"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["app"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".local"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+omit = ["*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
 
 [tool.claimflow]
-phase = "P1"
-runtime_implemented = false
+phase = "P2"
+deterministic_core_implemented = true
+service_implemented = false
 synthetic_only = true
-dependency_policy = "Choose compatible versions and commit a lockfile in P2; no inherited pins."

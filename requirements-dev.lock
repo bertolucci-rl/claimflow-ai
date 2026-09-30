@@ -1,0 +1,25 @@
+# Development/test environment validated on Windows, CPython 3.12.5.
+# Exact installed transitive versions; no editable project or private index.
+# Install with: python -m pip install -r requirements-dev.lock
+# Cross-platform and Python 3.11 execution have not been certified by this lock.
+annotated-types==0.8.0
+ast-serialize==0.11.2
+colorama==0.4.6
+coverage==7.16.1
+hypothesis==6.168.1
+iniconfig==2.3.0
+librt==0.15.0
+mypy==2.3.1
+mypy-extensions==1.1.0
+packaging==26.3
+pathspec==1.1.1
+pluggy==1.6.0
+pydantic==2.13.5
+pydantic-core==2.46.5
+Pygments==2.21.0
+pytest==9.1.1
+pytest-cov==7.1.0
+ruff==0.16.9
+sortedcontainers==2.4.0
+typing-extensions==4.16.0
+typing-inspection==0.4.4

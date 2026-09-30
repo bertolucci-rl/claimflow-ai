@@ -1,0 +1,512 @@
+{
+  "corpus_version": "lumenkit-normalized-v1",
+  "synthetic": true,
+  "events": [
+    {
+      "event_id": "CF-E-CHARTER-SPROUT",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "finances",
+      "source_sha256": "69f50fb2b8b8d2591c9804fd17c9b1d825cd528291dce9d24e7953030ee34515",
+      "rule_key": "plan_finances",
+      "authority": 100,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": "Sprout",
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "copay",
+          "value": "0.13"
+        },
+        {
+          "key": "annual_cap",
+          "value": "1743.85"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-CHARTER-CANOPY",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "finances",
+      "source_sha256": "69f50fb2b8b8d2591c9804fd17c9b1d825cd528291dce9d24e7953030ee34515",
+      "rule_key": "plan_finances",
+      "authority": 100,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": "Canopy",
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "copay",
+          "value": "0.07"
+        },
+        {
+          "key": "annual_cap",
+          "value": "2967.45"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-ROUND",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "finances",
+      "source_sha256": "69f50fb2b8b8d2591c9804fd17c9b1d825cd528291dce9d24e7953030ee34515",
+      "rule_key": "rounding",
+      "authority": 100,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "rounding",
+          "value": "ROUND_HALF_EVEN"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-MEMBER",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "membership",
+      "source_sha256": "69f50fb2b8b8d2591c9804fd17c9b1d825cd528291dce9d24e7953030ee34515",
+      "rule_key": "membership",
+      "authority": 100,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "membership_required",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-DELEGATION",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "evidence",
+      "source_sha256": "69f50fb2b8b8d2591c9804fd17c9b1d825cd528291dce9d24e7953030ee34515",
+      "rule_key": "delegation",
+      "authority": 100,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "delegated_authority",
+          "value": "60"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-REVIEW",
+      "policy_id": "CF-P-CHARTER",
+      "section_id": "review",
+      "source_sha256": "69f50fb2b8b8d2591c9804fd17c9b1d825cd528291dce9d24e7953030ee34515",
+      "rule_key": "review",
+      "authority": 100,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "review_threshold",
+          "value": "613.45"
+        },
+        {
+          "key": "review_benefit",
+          "value": "CF-ADAPT"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-LEARN",
+      "policy_id": "CF-P-CATALOG",
+      "section_id": "learn",
+      "source_sha256": "1d6206b2c609a0943d312bb86b381b0f095e046ee817c257d47cd4f8ab64345a",
+      "rule_key": "benefit.CF-LEARN",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-LEARN",
+      "target": null,
+      "components": [
+        {
+          "key": "item_cap",
+          "value": "137.25"
+        },
+        {
+          "key": "covered_plans",
+          "value": [
+            "Sprout",
+            "Canopy"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-TOOL",
+      "policy_id": "CF-P-CATALOG",
+      "section_id": "tool",
+      "source_sha256": "1d6206b2c609a0943d312bb86b381b0f095e046ee817c257d47cd4f8ab64345a",
+      "rule_key": "benefit.CF-TOOL",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-TOOL",
+      "target": null,
+      "components": [
+        {
+          "key": "item_cap",
+          "value": "286.35"
+        },
+        {
+          "key": "covered_plans",
+          "value": [
+            "Sprout",
+            "Canopy"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-ADAPT",
+      "policy_id": "CF-P-CATALOG",
+      "section_id": "adapt",
+      "source_sha256": "1d6206b2c609a0943d312bb86b381b0f095e046ee817c257d47cd4f8ab64345a",
+      "rule_key": "benefit.CF-ADAPT",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-ADAPT",
+      "target": null,
+      "components": [
+        {
+          "key": "item_cap",
+          "value": "418.65"
+        },
+        {
+          "key": "covered_plans",
+          "value": [
+            "Canopy"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-PRIMARY",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "primary",
+      "source_sha256": "6147ce20c3b4fb9f0c8f6979140331b9dd0f61785ae091f88618b942a490a297",
+      "rule_key": "primary_evidence",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "primary_fields",
+          "value": [
+            "member_id",
+            "member_name",
+            "provider_id",
+            "receipt_id",
+            "service_event_id",
+            "service_date",
+            "issue_date",
+            "benefit_code",
+            "amount_paid",
+            "currency"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-SUPPORT",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "support_common",
+      "source_sha256": "6147ce20c3b4fb9f0c8f6979140331b9dd0f61785ae091f88618b942a490a297",
+      "rule_key": "support_common",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "support_fields",
+          "value": [
+            "document_id",
+            "member_id",
+            "receipt_id",
+            "service_event_id",
+            "issue_date"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-ATTEND",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "learn_support",
+      "source_sha256": "6147ce20c3b4fb9f0c8f6979140331b9dd0f61785ae091f88618b942a490a297",
+      "rule_key": "learn_support",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-LEARN",
+      "target": null,
+      "components": [
+        {
+          "key": "required_support",
+          "value": "attendance_record"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-TOOL-DOC",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "tool_support",
+      "source_sha256": "6147ce20c3b4fb9f0c8f6979140331b9dd0f61785ae091f88618b942a490a297",
+      "rule_key": "tool_support",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-TOOL",
+      "target": null,
+      "components": [
+        {
+          "key": "required_support",
+          "value": "tool_use_statement"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-ADAPT-DOC",
+      "policy_id": "CF-P-EVIDENCE",
+      "section_id": "adapt_support",
+      "source_sha256": "6147ce20c3b4fb9f0c8f6979140331b9dd0f61785ae091f88618b942a490a297",
+      "rule_key": "adapt_support",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-ADAPT",
+      "target": null,
+      "components": [
+        {
+          "key": "required_support",
+          "value": "adaptation_note"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-EXCLUDE",
+      "policy_id": "CF-P-EXCLUSIONS",
+      "section_id": "excluded_purpose",
+      "source_sha256": "9b0ec4bf7105e1e78498f5d4b19a0f93475bd3f5df86ddea74168006e338973c",
+      "rule_key": "exclusions",
+      "authority": 100,
+      "source_type": "NORMATIVE",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": null,
+      "target": null,
+      "components": [
+        {
+          "key": "excluded_purposes",
+          "value": [
+            "resale",
+            "recurring_entertainment"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-LEARN-UP",
+      "policy_id": "CF-P-LEARNING-UPDATE",
+      "section_id": "learning_cap",
+      "source_sha256": "9158817a3e1092546eb9e5f7274fed88bfe804e2257b01077082937fe902797f",
+      "rule_key": "benefit.CF-LEARN",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "AMEND",
+      "effective_from": "2032-05-09",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-LEARN",
+      "target": "CF-E-LEARN",
+      "components": [
+        {
+          "key": "item_cap",
+          "value": "163.85"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-TOOL-SHARE",
+      "policy_id": "CF-P-TOOL-SHARE",
+      "section_id": "canopy_tool_copay",
+      "source_sha256": "79e46b10b654622fe079f475a542f0405615b3fe3aef773dd53e0a7f0dca864a",
+      "rule_key": "plan_finances",
+      "authority": 100,
+      "source_type": "NORMATIVE",
+      "action": "PARTIAL_AMEND",
+      "effective_from": "2032-07-23",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": "Canopy",
+      "benefit": "CF-TOOL",
+      "target": "CF-E-CHARTER-CANOPY",
+      "components": [
+        {
+          "key": "copay",
+          "value": "0.047"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-TOOL-REPLACE",
+      "policy_id": "CF-P-EVIDENCE-CYCLE",
+      "section_id": "replace_tool_support",
+      "source_sha256": "8b92eb39aa42f64eb0e80ef39a240aaba2bb60729a7f61760e81e814f86c2c56",
+      "rule_key": "tool_support",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "REPLACE",
+      "effective_from": "2032-09-11",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-TOOL",
+      "target": "CF-E-TOOL-DOC",
+      "components": [
+        {
+          "key": "required_support",
+          "value": "tool_completion_certificate"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-TOOL-REVOKE",
+      "policy_id": "CF-P-EVIDENCE-CYCLE",
+      "section_id": "revoke_tool_replacement",
+      "source_sha256": "8b92eb39aa42f64eb0e80ef39a240aaba2bb60729a7f61760e81e814f86c2c56",
+      "rule_key": "tool_support",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "REVOKE",
+      "effective_from": "2032-10-19",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-TOOL",
+      "target": "CF-E-TOOL-REPLACE",
+      "components": []
+    },
+    {
+      "event_id": "CF-E-TOOL-RESTORE",
+      "policy_id": "CF-P-EVIDENCE-CYCLE",
+      "section_id": "restore_tool_support",
+      "source_sha256": "8b92eb39aa42f64eb0e80ef39a240aaba2bb60729a7f61760e81e814f86c2c56",
+      "rule_key": "tool_support",
+      "authority": 60,
+      "source_type": "NORMATIVE",
+      "action": "RESTORE",
+      "effective_from": "2032-11-27",
+      "effective_to": null,
+      "published_at": "2032-02-10",
+      "plan": null,
+      "benefit": "CF-TOOL",
+      "target": "CF-E-TOOL-DOC",
+      "components": [
+        {
+          "key": "required_support",
+          "value": "tool_use_statement"
+        }
+      ]
+    },
+    {
+      "event_id": "CF-E-GUIDE",
+      "policy_id": "CF-P-GUIDE",
+      "section_id": "historical_tool_answer",
+      "source_sha256": "9e11a6e0d82abfc4f13cfda34d6bd4c15e4e6ffa9b61483ba33d03074f354d4c",
+      "rule_key": "tool_support",
+      "authority": 0,
+      "source_type": "INFORMATIONAL",
+      "action": "BASE",
+      "effective_from": "2032-02-17",
+      "published_at": "2032-02-10",
+      "benefit": "CF-TOOL",
+      "components": [
+        {
+          "key": "required_support",
+          "value": "tool_use_statement"
+        }
+      ]
+    }
+  ]
+}

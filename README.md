@@ -2,86 +2,107 @@
 
 **Multi-Agent Decision System for Document-Based Reimbursement Under Evolving Policies**
 
-Status: P1 architecture foundation. No executable claim service, trained model,
-running MCP server, or benchmark results are provided yet.
+Status: **P2 deterministic core implemented; awaiting human review.** The multi-agent
+system remains planned. There is no running API, MCP transport, LLM integration,
+retrieval pipeline, conversational generator or end-to-end benchmark.
 
-ClaimFlow AI explores how a conversational system can interpret documents while
-keeping policy validation and reimbursement decisions auditable and deterministic.
-It is a newly authored portfolio project. Policies, members, documents and
-evaluation scenarios are synthetic. No real health data is used.
+Policies, members, documents and scenarios are synthetic. No real health data is
+used. ClaimFlow AI is an independently authored portfolio project.
 
 ## Problem
 
-The fictional Velmora Cooperative offers LumenKit learning and tool benefits.
-Members submit receipts and supporting evidence across several conversation turns.
-The applicable policy depends on the service date, plan and policy history.
+The fictional Velmora Cooperative offers LumenKit learning and workshop benefits.
+Members provide receipts and supporting evidence across turns. Policy applicability
+depends on service date, plan and explicit policy history; later corrections must
+invalidate earlier assessments and authorizations.
 
 ## Why this is hard
 
-An attachment may arrive before member identification. A supporting document may
-belong to another receipt. A later policy may change only one financial component.
-A user may correct a fact or ask a general question halfway through a claim.
-Fluent explanations cannot substitute for a verified decision.
+Extraction can be plausible without being supported. Supporting evidence can refer
+to another receipt. Amendments can change one component while others remain valid.
+Two claims can compete for one annual allowance. A fluent explanation proves none
+of these conditions.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    U[Current turn] --> I[Interpret and route]
-    I --> K[Knowledge evidence]
-    I --> F[Member and document facts]
-    F --> P[Policy resolution]
-    P --> V[Deterministic verification]
-    V --> C[Calculation or justified inapplicability]
-    C --> G[Decision gate]
-    G --> D[Decision record]
-    K --> R[Conversation generation]
-    D --> R
-    V --> W[Pending or human review]
-    W --> R
+    C[Untrusted candidate] --> V[Deterministic promotion]
+    E[Versioned synthetic source] --> V
+    V --> F[Verified facts and receipts]
+    F --> P[Temporal policy resolution]
+    P --> A[Document and eligibility assessment]
+    A --> N[Calculation or justified inapplicability]
+    N --> G[Decision gate]
+    G --> AU[Stored decision authorization]
+    AU --> W[Atomic decision writer and reservation]
+    W --> R[Immutable conversation projection]
+    A --> R
 ```
 
-The detailed [architecture](docs/architecture.md) specifies the conditional paths,
-trust boundaries and revision checks omitted from this overview.
+This diagram describes the implemented graph-independent core. The planned graph,
+knowledge flow and agents are in [architecture](docs/architecture.md).
 
 ## Core engineering principles
 
 - **The LLM interprets. Deterministic systems validate and decide.**
-- Final decisions require a current verification verdict and gate authorization.
-- Facts carry evidence and provenance; a numeric value alone proves nothing.
-- State stores facts and requirements, not the sentence to send next.
-- Knowledge answers cannot create or modify claim decisions.
-- Every component has an explicit owner and a bounded interface.
+- Candidate facts cannot satisfy proof obligations without validation receipts.
+- Authorization binds scope, evidence revision, dependency heads and receipt lineage.
+- Relevant corrections atomically invalidate downstream authority.
+- Exact Decimal arithmetic follows the authored policy and final half-even rounding.
+- Conversation receives a detached immutable view, never a writer capability.
 
 ## Safety
 
-Only synthetic fixtures are in scope. Member identity is bound to an authorized
-session; uploaded text is untrusted. Restricted extraction data stays outside
-conversation prompts, checkpoints and logs. Review cases use idempotent writes.
-See [state invariants](docs/state_invariants.md) and
-[public sanitization](docs/public_sanitization.md).
+P2 uses a trusted in-process composition root and normalized synthetic evidence.
+It checks claim scope and source linkage but does not authenticate real users or
+prove document authenticity. Frozen objects and private methods are API boundaries,
+not a sandbox against arbitrary Python execution. Receipts gain authority only
+when registered by the owning service; a matching hash is not authentication.
+The in-memory repository is not durable or suitable for distributed workers.
+See [state invariants](docs/state_invariants.md) and [P2 limitations](docs/p2_report.md).
+
+## Run the core checks
+
+Python >=3.11 is declared; this P2 execution validates CPython 3.12.5 on Windows.
+From the repository root, create and activate a virtual environment, then run:
+
+```text
+python -m pip install -r requirements-dev.lock
+python -m pytest --cov --cov-report=term-missing -q
+python -m mypy app
+python -m ruff check .
+python -m ruff format --check .
+python scripts/check_safety_mutants.py
+```
+
+The dependency lock pins the tested development environment, including transitive
+packages. It is not a universal platform lock or a hash-verified supply-chain lock.
+No credentials, model calls or external services are needed by these checks.
 
 ## Evaluation
 
-[28 planned scenarios](evals/scenarios.json) cover decision ordering, document
-identity, temporal policy resolution, numerical correctness and current-turn
-relevance. Deterministic assertions and conversational rubrics are evaluated
-separately. Benchmark status: **not run**. Metrics and release criteria are in the
-[evaluation plan](docs/evaluation_plan.md); no performance claims are made.
+P2 tests cover promotion, temporal rules, assessment, arithmetic, revision races,
+forged/stale receipts, replay and response immutability. Hypothesis exercises
+financial bounds, rule ordering and sequences of corrections. Five targeted guard
+removal experiments run in disposable copies. See [measured P2 results](docs/p2_report.md).
+
+The [28 scenario families](evals/scenarios.json) remain the future integration,
+graph, retrieval and conversation evaluation plan. **No end-to-end or LLM benchmark
+has run.** Passing core tests is not a production-readiness claim.
 
 ## Roadmap
 
-P1 establishes this foundation. P2 implements typed contracts and the deterministic
-core. P3 adds synthetic MCP and document processing. P4 adds orchestration and
-retrieval. P5 adds conversation evaluation. P6 prepares a reviewed portfolio demo.
-See [roadmap](docs/roadmap.md) for acceptance criteria.
+P1 established the public foundation. P2 implements typed domain and decision
+safety. P3 is proposed for synthetic integrations, document processing and durable
+state, subject to review. P4/P5 add graph/retrieval and conversation evaluation;
+P6 prepares reviewed portfolio packaging. See [roadmap](docs/roadmap.md).
 
-## Navigating this foundation
+## Project guide
 
-Start with [the domain](docs/domain.md), [policy design](docs/policy_corpus.md),
-[MCP contracts](docs/mcp_contracts.md) and [the P1 report](docs/p1_report.md).
-`app/` contains package boundaries only. `policies/drafts/` contains authored
-design drafts; its registry is not an executable rules engine. Dependencies and
-container runtime will be locked after compatibility validation in later phases.
-There is no server command to run in P1. License selection remains with the owner;
-see [LICENSE](LICENSE). Nothing has been published.
+Start with [the P2 report](docs/p2_report.md), [the domain](docs/domain.md),
+[policy design](docs/policy_corpus.md), [MCP plans](docs/mcp_contracts.md) and the
+historical [P1 report](docs/p1_report.md). `policies/normalized.json` is generated
+from the authored P1 registry by `scripts/normalize_policy_design.py`; it is not
+parsed from free text. License selection remains with the owner; see [LICENSE](LICENSE).
+Nothing is published by this phase.

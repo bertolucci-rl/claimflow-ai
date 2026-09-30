@@ -45,3 +45,16 @@ Publication requires owner review of provenance, license choice and scan results
 This is a future publication gate, not a request to change the read-only source.
 P1 makes no assertion that a string scan proves absence of all proprietary ideas
 or legal restrictions. See the scoped [scan report](sanitization_scan.md).
+
+## P2 implementation provenance
+
+P2 code and tests were authored independently from the approved public design.
+No private source was consulted or copied for implementation. Structured policy
+fixtures derive only from this project's P1 registry and drafts; their source
+hashes and regeneration test provide a public lineage. Development dependencies
+are third-party packages pinned separately, not vendored implementation code.
+
+P2 scan scope/results are in [sanitization_p2.md](sanitization_p2.md). The P1 report,
+original scan and P1 manifest are retained as historical artifacts; they are not
+rewritten to imply they measured P2. Review dependency notices and license selection
+before any later public release.

@@ -66,3 +66,24 @@ An adversarial evaluation variant introduces an equal-authority conflicting even
 at the same effective instant. It belongs in test fixtures, not the canonical
 corpus. Informational sources may be retrieved for explanation but cannot satisfy
 a normative proof obligation.
+
+## P2 normalization and resolver choices
+
+`normalized.json` is now executable structured input to the deterministic resolver.
+The source drafts and P1 registry remain unchanged. A deterministic script maps
+their component paths, plan scopes and relationships; a reproducibility test checks
+the exact output and LF-normalized source digests. Each event records a source
+policy/section reference. Full source spans remain a later ingestion concern.
+
+Normative authority is constrained to this synthetic corpus: board 100, delegated
+schedule/evidence 60. Delegated components cannot set copay, annual allowance or
+other charter rules. Informational events never enter authoritative closure.
+Malformed values, unknown component semantics, invalid targets, inconsistent
+intervals and cycles produce INVALID; competing equal-precedence events produce
+CONFLICT. Both block finalization. No rule number or array position resolves ties.
+
+An expired transformation conservatively leaves its affected components unresolved;
+it does not silently resurrect an earlier version. This extends the explicit
+non-resurrection choice used for REVOKE. RESTORE must target the exact historical
+snapshot; independently amended components survive. Future temporary amendments
+that automatically revert would need a separately specified, tested policy action.
