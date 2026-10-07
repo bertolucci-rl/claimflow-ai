@@ -1,0 +1,75 @@
+{
+  "phase": "P3",
+  "executed_on": "2026-10-07",
+  "python": "3.12.5",
+  "platform": "Windows",
+  "offline_tests": {
+    "passed": 221,
+    "failed": 0,
+    "skipped": 0,
+    "p2_existing": 125,
+    "p3_added": 96
+  },
+  "real_model_tests": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "guard_removal": {
+    "detected": 5,
+    "total": 5
+  },
+  "coverage": {
+    "offline": {
+      "covered_lines": 1959,
+      "num_statements": 2058,
+      "percent_covered": 93.02501895375285,
+      "percent_covered_display": "93",
+      "missing_lines": 99,
+      "excluded_lines": 11,
+      "percent_statements_covered": 95.18950437317784,
+      "percent_statements_covered_display": "95",
+      "num_branches": 580,
+      "num_partial_branches": 77,
+      "covered_branches": 495,
+      "missing_branches": 85,
+      "percent_branches_covered": 85.34482758620689,
+      "percent_branches_covered_display": "85"
+    },
+    "combined": {
+      "covered_lines": 1982,
+      "num_statements": 2058,
+      "percent_covered": 94.12433661865049,
+      "percent_covered_display": "94",
+      "missing_lines": 76,
+      "excluded_lines": 11,
+      "percent_statements_covered": 96.30709426627794,
+      "percent_statements_covered_display": "96",
+      "num_branches": 580,
+      "num_partial_branches": 75,
+      "covered_branches": 501,
+      "missing_branches": 79,
+      "percent_branches_covered": 86.37931034482759,
+      "percent_branches_covered_display": "86"
+    }
+  },
+  "mypy": {
+    "strict": true,
+    "source_files": 53,
+    "errors": 0
+  },
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "git_diff_check": "passed",
+  "real_retrieval_queries": 32,
+  "repeat_rankings_and_metrics_identical": true,
+  "not_executed": [
+    "reranker ablation",
+    "LLM generation",
+    "agent end-to-end benchmark",
+    "Python 3.11 runtime",
+    "other operating systems",
+    "original private-source phrase comparison"
+  ],
+  "git_writes": false
+}

@@ -1,0 +1,312 @@
+{
+  "phase": "P3",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "README.md",
+      "change": "modified",
+      "sha256": "021013a6e4970d946c322571c2ebdbaf95df6daa9f3b87f0037600c95c571388",
+      "bytes": 6590
+    },
+    {
+      "path": "app/README.md",
+      "change": "modified",
+      "sha256": "9f7087c42073d179c98c3e792ebc60086f94755f6c036ba3609cb56e2c976b04",
+      "bytes": 652
+    },
+    {
+      "path": "docs/architecture.md",
+      "change": "modified",
+      "sha256": "e56f32e072e99d464cdbca0a6c47d333261b565e38b710eb9fe9773d4178a8a2",
+      "bytes": 17409
+    },
+    {
+      "path": "docs/evaluation_plan.md",
+      "change": "modified",
+      "sha256": "063a1d64f519a1c8b8642204daf0a8c6fa173c4fd1f6441a2f39372aa9992d8f",
+      "bytes": 12121
+    },
+    {
+      "path": "docs/public_sanitization.md",
+      "change": "modified",
+      "sha256": "0e4f6a1cc80b94cecc17e7ed30718e8554f7f75d4a479de9e4d59d0123b9808d",
+      "bytes": 3845
+    },
+    {
+      "path": "docs/roadmap.md",
+      "change": "modified",
+      "sha256": "56eb813b6e32afc4f505499f280c3cb1d01441871d4e3abcc12a401192692da8",
+      "bytes": 5260
+    },
+    {
+      "path": "docs/state_invariants.md",
+      "change": "modified",
+      "sha256": "c2e3cebf8d08479fb731b86fcf825a011cf6a1f876e39c7146c033a29908d4b7",
+      "bytes": 23558
+    },
+    {
+      "path": "ingest/README.md",
+      "change": "modified",
+      "sha256": "38cee775c22677610592fde6870b91ad31e0cc64992cac45d3f982735a2b5d61",
+      "bytes": 413
+    },
+    {
+      "path": "policies/README.md",
+      "change": "modified",
+      "sha256": "c94f818dc0d9d861b4dbeb8a3040872278e9ec1c0aa21e85662c06226d0376b0",
+      "bytes": 1099
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "modified",
+      "sha256": "4812d70070fd4d492254eb3b2c6a7eb9efae85a8a880b5ff2903ca119c6683b8",
+      "bytes": 1237
+    },
+    {
+      "path": "tests/retrieval/README.md",
+      "change": "modified",
+      "sha256": "f3f365c3e45fd366bc0677edeb8dc25fdf38c6094c85744cc6cc5b810b8ce3b0",
+      "bytes": 515
+    },
+    {
+      "path": "app/policy/registry.py",
+      "change": "created",
+      "sha256": "dc9e535cdbcab2d0db4d68c1a2d6d6bfc10b8497f093add6e6d9aa519163dec8",
+      "bytes": 10588
+    },
+    {
+      "path": "app/policy/retrieval_boundary.py",
+      "change": "created",
+      "sha256": "0e082dd039ec6a476d804541df018acddb054cec728b45f164ae2fa995ab97d9",
+      "bytes": 828
+    },
+    {
+      "path": "app/rag/codec.py",
+      "change": "created",
+      "sha256": "321f1052a3354a4c38c598ee2e2b5155e3897358c92dbbdd27de50a5028ad961",
+      "bytes": 1051
+    },
+    {
+      "path": "app/rag/contracts.py",
+      "change": "created",
+      "sha256": "4e8f8b134a3160431a5f0cdab8d57a67404794bbc31c419c2e6f830edf3636cd",
+      "bytes": 2651
+    },
+    {
+      "path": "app/rag/dense.py",
+      "change": "created",
+      "sha256": "b3d3091d353db9ec9c08c2330251e542b05e0d045a3961ca0f50db227a64e44f",
+      "bytes": 5898
+    },
+    {
+      "path": "app/rag/evaluation.py",
+      "change": "created",
+      "sha256": "fd47f549daa98d528af9d59475c8624b5dde36636c3aa3d7381da7935fa09de1",
+      "bytes": 4451
+    },
+    {
+      "path": "app/rag/hybrid.py",
+      "change": "created",
+      "sha256": "46ca9e508600b249b73de3ac79eff9c9211912efcbd012e6e75c016f4ed50494",
+      "bytes": 3383
+    },
+    {
+      "path": "app/rag/knowledge.py",
+      "change": "created",
+      "sha256": "29e405fec1cfd9bf7b8f6500ddc04899046ffa27bed5935fbc60c1fc9e03e121",
+      "bytes": 3392
+    },
+    {
+      "path": "app/rag/lifecycle.py",
+      "change": "created",
+      "sha256": "79edafa5cc3f31d48e500cfc354b4f1fd7d896033246603df0749871000762ae",
+      "bytes": 4140
+    },
+    {
+      "path": "app/rag/sparse.py",
+      "change": "created",
+      "sha256": "0aea79ced8cacecd3d544484236f7386c8a5f4c40c4ba9fe201a1d1db96c56a8",
+      "bytes": 2689
+    },
+    {
+      "path": "docs/p3_report.md",
+      "change": "created",
+      "sha256": "fc07d281e79e69152af5c686b63c8e436414c63e5157ab5b51499409729a7156",
+      "bytes": 17462
+    },
+    {
+      "path": "docs/p3_verification.json",
+      "change": "created",
+      "sha256": "6a2459195eec0a599f76a5192683712ce177b03ace8d581d735c139f33202537",
+      "bytes": 1953
+    },
+    {
+      "path": "docs/policy_ingestion.md",
+      "change": "created",
+      "sha256": "9526d4b56f9887ae92159c137a87c86ec2f3e1c1082633f2eac884600488ea58",
+      "bytes": 5231
+    },
+    {
+      "path": "docs/retrieval_architecture.md",
+      "change": "created",
+      "sha256": "45dc81e239fcefbbc2d6c7c92898306cdb6d3dc2b23e18c027f2b6c2d529f66e",
+      "bytes": 6047
+    },
+    {
+      "path": "docs/retrieval_evaluation.md",
+      "change": "created",
+      "sha256": "1b3d4965721849b10436223b9e90b12645557c88899a033a73abc89e901f3206",
+      "bytes": 3954
+    },
+    {
+      "path": "docs/sanitization_p3.md",
+      "change": "created",
+      "sha256": "bf4d4c9a5437f3e213d6e800d9ac5f8bc3dd8253031f5dd6a9a08b6d28156a9a",
+      "bytes": 2865
+    },
+    {
+      "path": "evals/retrieval/queries.json",
+      "change": "created",
+      "sha256": "050b9fed38349e7d816e78b448fed4d1496d36319b96d3535699ad3ba602ac80",
+      "bytes": 21745
+    },
+    {
+      "path": "evals/retrieval/results.json",
+      "change": "created",
+      "sha256": "c793e85a94189d0c5ee02bbdfbff7aa0b7ca55772757916061835d09464e7bee",
+      "bytes": 71999
+    },
+    {
+      "path": "evals/retrieval/test_model_runtime.py",
+      "change": "created",
+      "sha256": "0c1def34bd28b6d30de43be9cde700d2fc72514724bc00289f0ddf85b2688774",
+      "bytes": 1157
+    },
+    {
+      "path": "ingest/build.py",
+      "change": "created",
+      "sha256": "ec174348380a52bd45fb395a01c209a0df3ddc4326e75ae351ad1346f0772294",
+      "bytes": 1171
+    },
+    {
+      "path": "ingest/chunking.py",
+      "change": "created",
+      "sha256": "9c1d00446c4f00cabbefc6082f39682b8022022b1f6093ae40dc9381c8c2c8af",
+      "bytes": 2366
+    },
+    {
+      "path": "ingest/normalize.py",
+      "change": "created",
+      "sha256": "7cb584496f5119085c2aa6e64e4ec1a6eb32915e79dce5407b33b8453c7e1ada",
+      "bytes": 1212
+    },
+    {
+      "path": "ingest/parser.py",
+      "change": "created",
+      "sha256": "2c193e51e954eb3ce1a373e12cb5982a7eb1d56ff1dc28dce7c734777f94fc74",
+      "bytes": 3183
+    },
+    {
+      "path": "ingest/schema.py",
+      "change": "created",
+      "sha256": "e6eb29f028297d0fadd4244757dcb9dfadd5721f37d201ea6a18226d1b95ca40",
+      "bytes": 1476
+    },
+    {
+      "path": "policies/corpus/catalog.md",
+      "change": "created",
+      "sha256": "a2528a80d6e53972afad627f9c8039378897a6dd7807ea801e99997fc668cb81",
+      "bytes": 2800
+    },
+    {
+      "path": "policies/corpus/charter.md",
+      "change": "created",
+      "sha256": "01121245def29864340e9579ccfa3ac8b515695e6c5713ecd70f040505768949",
+      "bytes": 4610
+    },
+    {
+      "path": "policies/corpus/evidence.md",
+      "change": "created",
+      "sha256": "a4cbc66dc82e6a72cab0121d0117e5bdd86fc2ffe76c46fd3b0775f4e92589fa",
+      "bytes": 4258
+    },
+    {
+      "path": "policies/corpus/evidence_cycle.md",
+      "change": "created",
+      "sha256": "b829ebaa07d1dbc2e3f83f25d3e2820fdc0864b55385b9b2bdff8a344b4a2ccb",
+      "bytes": 3068
+    },
+    {
+      "path": "policies/corpus/exclusions.md",
+      "change": "created",
+      "sha256": "48a23ce1ead37b9846f7ca70bd4762a19ad40e6d8bd5a4904b4f3943a57fc9aa",
+      "bytes": 1406
+    },
+    {
+      "path": "policies/corpus/guide.md",
+      "change": "created",
+      "sha256": "46a7c3b247ee10736e9b9f094bacd649a8531ee873a8b68ad2c56e42d50b78f8",
+      "bytes": 1146
+    },
+    {
+      "path": "policies/corpus/learning_update.md",
+      "change": "created",
+      "sha256": "287a665ed37ca088f20eace840b55d28a24d4aef6febcd7758b0a607a166fd01",
+      "bytes": 1627
+    },
+    {
+      "path": "policies/corpus/tool_share.md",
+      "change": "created",
+      "sha256": "15bcf8e1f56e6b7d22ed235ad4721c4583b98ffabc16e4ddc6071ce08ac1d506",
+      "bytes": 1381
+    },
+    {
+      "path": "requirements-retrieval.lock",
+      "change": "created",
+      "sha256": "b8c44837fe94d25fdf2555693fdc540ca32d1be9ffe3e364a9c05d679cd3b7a9",
+      "bytes": 544
+    },
+    {
+      "path": "scripts/download_embedding_model.py",
+      "change": "created",
+      "sha256": "bc7acd7f2492371f1ff4fb79b777f201b47b35e5b32161ec9e9169472f09b5ef",
+      "bytes": 1206
+    },
+    {
+      "path": "scripts/evaluate_retrieval.py",
+      "change": "created",
+      "sha256": "099799f5b4bf8a3719452510b27ac128306ed1a6a203f504b34b61d985d83ec0",
+      "bytes": 3670
+    },
+    {
+      "path": "scripts/scan_public_tree.py",
+      "change": "created",
+      "sha256": "3674a9906fa2f9a04f64ac3d556b0475d247a255af504c62de6cc15f84e6a146",
+      "bytes": 3694
+    },
+    {
+      "path": "tests/retrieval/conftest.py",
+      "change": "created",
+      "sha256": "4619a0beb81dd13425075a219426ad554b39ad215cc4943012f5afa24cbbef3c",
+      "bytes": 250
+    },
+    {
+      "path": "tests/retrieval/test_ingestion_registry.py",
+      "change": "created",
+      "sha256": "fcfa81d0ed86efceeda8c6447075ba98d91b056f826814cbc6e75d13483e3e09",
+      "bytes": 9344
+    },
+    {
+      "path": "tests/retrieval/test_safety_evaluation.py",
+      "change": "created",
+      "sha256": "12c894d3acc3502aa01825ddebd931f4496f5269e2b9818dd309b100a48a5469",
+      "bytes": 8636
+    },
+    {
+      "path": "tests/retrieval/test_search_lifecycle.py",
+      "change": "created",
+      "sha256": "c1d16779c18c91e902e7728fd2e1bfdaa935ce0623ebc9db1c4930c3f931662a",
+      "bytes": 7633
+    }
+  ]
+}

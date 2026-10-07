@@ -1,0 +1,2259 @@
+{
+  "measured_at": "2026-10-07T20:08:38.792323+00:00",
+  "python": "3.12.5",
+  "platform": "Windows",
+  "dataset": "evals/retrieval/queries.json",
+  "dataset_fingerprint": "050b9fed38349e7d816e78b448fed4d1496d36319b96d3535699ad3ba602ac80",
+  "corpus_fingerprint": "df18ade7a0c7a1e21f4d474a76969e8ada1f6951dccc765bd903193e41350571",
+  "queries": 32,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "backend_fingerprint": "dd7b2f686990f6cf8380d8401f1951c541bda0fadd42ca58bc2381c96b27586a",
+  "top_k": 5,
+  "candidate_k": 10,
+  "rrf_constant": 60,
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "reranking": "not implemented; no measured benefit established",
+  "methods": {
+    "bm25": {
+      "metrics": {
+        "recall@1": {
+          "mean": 0.625,
+          "eligible_queries": 32
+        },
+        "recall@3": {
+          "mean": 0.8020833333333334,
+          "eligible_queries": 32
+        },
+        "recall@5": {
+          "mean": 0.8333333333333334,
+          "eligible_queries": 32
+        },
+        "mrr@5": {
+          "mean": 0.8619791666666666,
+          "eligible_queries": 32
+        },
+        "hit_rate@5": {
+          "mean": 0.9375,
+          "eligible_queries": 32
+        },
+        "ndcg@5": {
+          "mean": 0.7993840648360268,
+          "eligible_queries": 32
+        },
+        "provenance_coverage": {
+          "mean": 1.0,
+          "eligible_queries": 32
+        },
+        "authoritative_evidence_recall@5": {
+          "mean": 0.8091397849462365,
+          "eligible_queries": 31
+        },
+        "normative_closure_recall": {
+          "mean": 0.8851766513056836,
+          "eligible_queries": 31
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "P3-Q01",
+          "section_ranking": [
+            "CF-P-CATALOG/learn",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CATALOG/tool",
+            "CF-P-TOOL-SHARE/canopy_tool_copay"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 3.7042000330984592
+        },
+        {
+          "query_id": "P3-Q02",
+          "section_ranking": [
+            "CF-P-CATALOG/adapt",
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-CHARTER/review",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-CHARTER/membership"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.13830000534653664
+        },
+        {
+          "query_id": "P3-Q03",
+          "section_ranking": [
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CATALOG/learn",
+            "CF-P-LEARNING-UPDATE/learning_cap"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.0654000323265791
+        },
+        {
+          "query_id": "P3-Q04",
+          "section_ranking": [
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/review",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CATALOG/tool"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.12560002505779266
+        },
+        {
+          "query_id": "P3-Q05",
+          "section_ranking": [
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-GUIDE/overview",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.2741999924182892
+        },
+        {
+          "query_id": "P3-Q06",
+          "section_ranking": [
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-CATALOG/learn",
+            "CF-P-CHARTER/evidence"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.12630003038793802
+        },
+        {
+          "query_id": "P3-Q07",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-GUIDE/questions",
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-CHARTER/evidence",
+            "CF-P-CATALOG/adapt"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.3333333333333333,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.5,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.09119999594986439
+        },
+        {
+          "query_id": "P3-Q08",
+          "section_ranking": [
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-CHARTER/membership",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-TOOL-SHARE/canopy_tool_copay"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.07120007649064064
+        },
+        {
+          "query_id": "P3-Q09",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-CATALOG/learn",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/learn_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.11519994586706161
+        },
+        {
+          "query_id": "P3-Q10",
+          "section_ranking": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-CHARTER/finances",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.10069995187222958
+        },
+        {
+          "query_id": "P3-Q11",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-CATALOG/tool",
+            "CF-P-TOOL-SHARE/canopy_tool_copay"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.1023999648168683
+        },
+        {
+          "query_id": "P3-Q12",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-GUIDE/overview",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.11740007903426886
+        },
+        {
+          "query_id": "P3-Q13",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-TOOL-SHARE/canopy_tool_copay"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.1078000059351325
+        },
+        {
+          "query_id": "P3-Q14",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-GUIDE/historical_tool_answer"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.4035000456497073
+        },
+        {
+          "query_id": "P3-Q15",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CHARTER/review",
+            "CF-P-GUIDE/historical_tool_answer"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6309297535714575,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.09330001194030046
+        },
+        {
+          "query_id": "P3-Q16",
+          "section_ranking": [
+            "CF-P-GUIDE/questions",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": null,
+            "normative_closure_recall": null
+          },
+          "search_ms": 0.11600006837397814
+        },
+        {
+          "query_id": "P3-Q17",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-GUIDE/questions",
+            "CF-P-CHARTER/review",
+            "CF-P-CHARTER/evidence",
+            "CF-P-GUIDE/historical_tool_answer"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.3333333333333333,
+            "recall@5": 0.3333333333333333,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.46927872602275644,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.0,
+            "normative_closure_recall": 0.0
+          },
+          "search_ms": 0.09119999594986439
+        },
+        {
+          "query_id": "P3-Q18",
+          "section_ranking": [
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE/tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 0.25,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.38364913903790027,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 0.8333333333333334
+          },
+          "search_ms": 0.05789997521787882
+        },
+        {
+          "query_id": "P3-Q19",
+          "section_ranking": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/membership",
+            "CF-P-EXCLUSIONS/excluded_purpose"
+          ],
+          "metrics": {
+            "recall@1": 0.25,
+            "recall@3": 0.25,
+            "recall@5": 0.25,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.3903800499921017,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.25,
+            "normative_closure_recall": 0.8571428571428571
+          },
+          "search_ms": 0.12640003114938736
+        },
+        {
+          "query_id": "P3-Q20",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-GUIDE/questions"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "hit_rate@5": 0.0,
+            "ndcg@5": 0.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.0,
+            "normative_closure_recall": 0.0
+          },
+          "search_ms": 0.12400001287460327
+        },
+        {
+          "query_id": "P3-Q21",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-GUIDE/questions",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-EXCLUSIONS/excluded_purpose"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "hit_rate@5": 0.0,
+            "ndcg@5": 0.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.0,
+            "normative_closure_recall": 0.0
+          },
+          "search_ms": 0.10180007666349411
+        },
+        {
+          "query_id": "P3-Q22",
+          "section_ranking": [
+            "CF-P-CATALOG/learn",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-GUIDE/overview",
+            "CF-P-GUIDE/questions"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.6666666666666666,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.7039180890341347,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 0.75
+          },
+          "search_ms": 0.20739994943141937
+        },
+        {
+          "query_id": "P3-Q23",
+          "section_ranking": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6131471927654584,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.5,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.11989998165518045
+        },
+        {
+          "query_id": "P3-Q24",
+          "section_ranking": [
+            "CF-P-CHARTER/evidence",
+            "CF-P-CHARTER/finances",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-GUIDE/questions",
+            "CF-P-GUIDE/overview"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.12199999764561653
+        },
+        {
+          "query_id": "P3-Q25",
+          "section_ranking": [
+            "CF-P-CHARTER/review",
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-CATALOG/adapt",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-EVIDENCE/primary"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.9197207891481876,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.0950000248849392
+        },
+        {
+          "query_id": "P3-Q26",
+          "section_ranking": [
+            "CF-P-CHARTER/finances",
+            "CF-P-CHARTER/review",
+            "CF-P-CHARTER/evidence",
+            "CF-P-CATALOG/tool",
+            "CF-P-CATALOG/adapt"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.08789997082203627
+        },
+        {
+          "query_id": "P3-Q27",
+          "section_ranking": [
+            "CF-P-CHARTER/membership",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-CHARTER/finances",
+            "CF-P-EXCLUSIONS/excluded_purpose"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.10599999222904444
+        },
+        {
+          "query_id": "P3-Q28",
+          "section_ranking": [
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-GUIDE/questions",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-TOOL-SHARE/canopy_tool_copay"
+          ],
+          "metrics": {
+            "recall@1": 0.25,
+            "recall@3": 0.25,
+            "recall@5": 0.25,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.3903800499921017,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.13510009739547968
+        },
+        {
+          "query_id": "P3-Q29",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-CHARTER/finances",
+            "CF-P-EVIDENCE/support_common"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.6666666666666666,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.8854598815714874,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.13360008597373962
+        },
+        {
+          "query_id": "P3-Q30",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/review"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.10360009036958218
+        },
+        {
+          "query_id": "P3-Q31",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-CATALOG/adapt",
+            "CF-P-GUIDE/questions",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6934264036172708,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.16679998952895403
+        },
+        {
+          "query_id": "P3-Q32",
+          "section_ranking": [
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 0.09489990770816803
+        }
+      ],
+      "mean_search_ms": 0.23831876387703232
+    },
+    "dense": {
+      "metrics": {
+        "recall@1": {
+          "mean": 0.546875,
+          "eligible_queries": 32
+        },
+        "recall@3": {
+          "mean": 0.7760416666666666,
+          "eligible_queries": 32
+        },
+        "recall@5": {
+          "mean": 0.8723958333333334,
+          "eligible_queries": 32
+        },
+        "mrr@5": {
+          "mean": 0.8072916666666666,
+          "eligible_queries": 32
+        },
+        "hit_rate@5": {
+          "mean": 0.9375,
+          "eligible_queries": 32
+        },
+        "ndcg@5": {
+          "mean": 0.7977467180078753,
+          "eligible_queries": 32
+        },
+        "provenance_coverage": {
+          "mean": 1.0,
+          "eligible_queries": 32
+        },
+        "authoritative_evidence_recall@5": {
+          "mean": 0.8629032258064516,
+          "eligible_queries": 31
+        },
+        "normative_closure_recall": {
+          "mean": 0.9228110599078341,
+          "eligible_queries": 31
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "P3-Q01",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn",
+            "CF-P-CATALOG/tool",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CHARTER/review"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 13.185699936002493
+        },
+        {
+          "query_id": "P3-Q02",
+          "section_ranking": [
+            "CF-P-CATALOG/adapt",
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/finances"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.339800009503961
+        },
+        {
+          "query_id": "P3-Q03",
+          "section_ranking": [
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-LEARNING-UPDATE/learning_cap"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.109000067226589
+        },
+        {
+          "query_id": "P3-Q04",
+          "section_ranking": [
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-CHARTER/finances",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.933599943295121
+        },
+        {
+          "query_id": "P3-Q05",
+          "section_ranking": [
+            "CF-P-EVIDENCE/primary",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE/learn_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.801400031894445
+        },
+        {
+          "query_id": "P3-Q06",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6309297535714575,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 13.859799946658313
+        },
+        {
+          "query_id": "P3-Q07",
+          "section_ranking": [
+            "CF-P-CATALOG/tool",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "hit_rate@5": 0.0,
+            "ndcg@5": 0.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.0,
+            "normative_closure_recall": 0.0
+          },
+          "search_ms": 7.5523999985307455
+        },
+        {
+          "query_id": "P3-Q08",
+          "section_ranking": [
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-CATALOG/learn",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CHARTER/review",
+            "CF-P-CHARTER/evidence"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.529799895361066
+        },
+        {
+          "query_id": "P3-Q09",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 10.344599955715239
+        },
+        {
+          "query_id": "P3-Q10",
+          "section_ranking": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/finances",
+            "CF-P-CATALOG/adapt",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.081400020979345
+        },
+        {
+          "query_id": "P3-Q11",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-CATALOG/tool",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.325599948875606
+        },
+        {
+          "query_id": "P3-Q12",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-GUIDE/historical_tool_answer"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 10.784799931570888
+        },
+        {
+          "query_id": "P3-Q13",
+          "section_ranking": [
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CATALOG/tool"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.25,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.43067655807339306,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.809799979440868
+        },
+        {
+          "query_id": "P3-Q14",
+          "section_ranking": [
+            "CF-P-CATALOG/tool",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE/tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "hit_rate@5": 0.0,
+            "ndcg@5": 0.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.067000027745962
+        },
+        {
+          "query_id": "P3-Q15",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6309297535714575,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 5.322100012563169
+        },
+        {
+          "query_id": "P3-Q16",
+          "section_ranking": [
+            "CF-P-GUIDE/questions",
+            "CF-P-GUIDE/overview",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE/support_common"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": null,
+            "normative_closure_recall": null
+          },
+          "search_ms": 5.596900009550154
+        },
+        {
+          "query_id": "P3-Q17",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-CHARTER/review",
+            "CF-P-GUIDE/questions"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.6666666666666666,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.7653606369886217,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.5,
+            "normative_closure_recall": 0.5
+          },
+          "search_ms": 5.7125999592244625
+        },
+        {
+          "query_id": "P3-Q18",
+          "section_ranking": [
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-CHARTER/membership",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE/adapt_support"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.3333333333333333,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 0.3333333333333333,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.41618115554873086,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.773900102823973
+        },
+        {
+          "query_id": "P3-Q19",
+          "section_ranking": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-CHARTER/finances",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CATALOG/tool"
+          ],
+          "metrics": {
+            "recall@1": 0.25,
+            "recall@3": 0.5,
+            "recall@5": 0.75,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.787702056960637,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.75,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.989200064912438
+        },
+        {
+          "query_id": "P3-Q20",
+          "section_ranking": [
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-GUIDE/overview",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.081799976527691
+        },
+        {
+          "query_id": "P3-Q21",
+          "section_ranking": [
+            "CF-P-CHARTER/finances",
+            "CF-P-CHARTER/review",
+            "CF-P-CHARTER/evidence",
+            "CF-P-CATALOG/learn",
+            "CF-P-CATALOG/adapt"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 5.280700046569109
+        },
+        {
+          "query_id": "P3-Q22",
+          "section_ranking": [
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CATALOG/learn",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-CHARTER/evidence"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.6666666666666666,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.7653606369886217,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 0.75
+          },
+          "search_ms": 16.288099926896393
+        },
+        {
+          "query_id": "P3-Q23",
+          "section_ranking": [
+            "CF-P-CHARTER/finances",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-CHARTER/membership",
+            "CF-P-CATALOG/adapt",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 9.782199980691075
+        },
+        {
+          "query_id": "P3-Q24",
+          "section_ranking": [
+            "CF-P-CHARTER/finances",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CHARTER/evidence",
+            "CF-P-CATALOG/tool"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.25,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.43067655807339306,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 11.3472999073565
+        },
+        {
+          "query_id": "P3-Q25",
+          "section_ranking": [
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CHARTER/review",
+            "CF-P-CATALOG/tool",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6934264036172708,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 10.258800000883639
+        },
+        {
+          "query_id": "P3-Q26",
+          "section_ranking": [
+            "CF-P-CHARTER/finances",
+            "CF-P-CATALOG/tool",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CHARTER/review",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.152099977247417
+        },
+        {
+          "query_id": "P3-Q27",
+          "section_ranking": [
+            "CF-P-CHARTER/membership",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-GUIDE/questions",
+            "CF-P-CATALOG/learn",
+            "CF-P-CHARTER/finances"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.66589997895062
+        },
+        {
+          "query_id": "P3-Q28",
+          "section_ranking": [
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.25,
+            "recall@3": 0.5,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.9047172294870751,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 19.606799934990704
+        },
+        {
+          "query_id": "P3-Q29",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CHARTER/finances"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.6666666666666666,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.7653606369886217,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 0.8571428571428571
+          },
+          "search_ms": 10.993300005793571
+        },
+        {
+          "query_id": "P3-Q30",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CATALOG/adapt",
+            "CF-P-EVIDENCE/adapt_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.858600001782179
+        },
+        {
+          "query_id": "P3-Q31",
+          "section_ranking": [
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6131471927654584,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.5,
+            "normative_closure_recall": 0.5
+          },
+          "search_ms": 14.389600022695959
+        },
+        {
+          "query_id": "P3-Q32",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE/support_common"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6934264036172708,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.272600010968745
+        }
+      ],
+      "mean_search_ms": 9.065537487913389
+    },
+    "hybrid": {
+      "metrics": {
+        "recall@1": {
+          "mean": 0.5625,
+          "eligible_queries": 32
+        },
+        "recall@3": {
+          "mean": 0.90625,
+          "eligible_queries": 32
+        },
+        "recall@5": {
+          "mean": 0.9244791666666666,
+          "eligible_queries": 32
+        },
+        "mrr@5": {
+          "mean": 0.859375,
+          "eligible_queries": 32
+        },
+        "hit_rate@5": {
+          "mean": 1.0,
+          "eligible_queries": 32
+        },
+        "ndcg@5": {
+          "mean": 0.8379301432140513,
+          "eligible_queries": 32
+        },
+        "provenance_coverage": {
+          "mean": 1.0,
+          "eligible_queries": 32
+        },
+        "authoritative_evidence_recall@5": {
+          "mean": 0.9086021505376345,
+          "eligible_queries": 31
+        },
+        "normative_closure_recall": {
+          "mean": 0.9504608294930876,
+          "eligible_queries": 31
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "P3-Q01",
+          "section_ranking": [
+            "CF-P-CATALOG/learn",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CATALOG/tool",
+            "CF-P-CHARTER/finances"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.588499971665442
+        },
+        {
+          "query_id": "P3-Q02",
+          "section_ranking": [
+            "CF-P-CATALOG/adapt",
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/review"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.798799943178892
+        },
+        {
+          "query_id": "P3-Q03",
+          "section_ranking": [
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CATALOG/learn",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE/support_common"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.579799926839769
+        },
+        {
+          "query_id": "P3-Q04",
+          "section_ranking": [
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CATALOG/tool",
+            "CF-P-CATALOG/learn",
+            "CF-P-CHARTER/finances"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.803300093859434
+        },
+        {
+          "query_id": "P3-Q05",
+          "section_ranking": [
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 13.361999997869134
+        },
+        {
+          "query_id": "P3-Q06",
+          "section_ranking": [
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 12.128699920140207
+        },
+        {
+          "query_id": "P3-Q07",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-CHARTER/evidence",
+            "CF-P-TOOL-SHARE/canopy_tool_copay"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.3333333333333333,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.5,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.07470001745969
+        },
+        {
+          "query_id": "P3-Q08",
+          "section_ranking": [
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CHARTER/membership",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.793399923481047
+        },
+        {
+          "query_id": "P3-Q09",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 12.54909997805953
+        },
+        {
+          "query_id": "P3-Q10",
+          "section_ranking": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/finances",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.071099990047514
+        },
+        {
+          "query_id": "P3-Q11",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-CATALOG/tool",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.828899960964918
+        },
+        {
+          "query_id": "P3-Q12",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE/adapt_support"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.991499966010451
+        },
+        {
+          "query_id": "P3-Q13",
+          "section_ranking": [
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-CATALOG/tool"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.3333333333333333,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.5,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.979999947361648
+        },
+        {
+          "query_id": "P3-Q14",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-TOOL-SHARE/canopy_tool_copay"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6309297535714575,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 9.024699917063117
+        },
+        {
+          "query_id": "P3-Q15",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-CATALOG/tool"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6309297535714575,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 9.717099950648844
+        },
+        {
+          "query_id": "P3-Q16",
+          "section_ranking": [
+            "CF-P-GUIDE/questions",
+            "CF-P-GUIDE/overview",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CHARTER/finances"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": null,
+            "normative_closure_recall": null
+          },
+          "search_ms": 8.118800004012883
+        },
+        {
+          "query_id": "P3-Q17",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-GUIDE/questions",
+            "CF-P-CHARTER/review",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-CHARTER/evidence"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.3333333333333333,
+            "recall@5": 0.3333333333333333,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.46927872602275644,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.0,
+            "normative_closure_recall": 0.0
+          },
+          "search_ms": 7.79920001514256
+        },
+        {
+          "query_id": "P3-Q18",
+          "section_ranking": [
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE/adapt_support"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.3333333333333333,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 0.3333333333333333,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.41618115554873086,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.125599960796535
+        },
+        {
+          "query_id": "P3-Q19",
+          "section_ranking": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/finances",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CHARTER/membership"
+          ],
+          "metrics": {
+            "recall@1": 0.25,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.5855700749881525,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.5,
+            "normative_closure_recall": 0.8571428571428571
+          },
+          "search_ms": 8.162499987520278
+        },
+        {
+          "query_id": "P3-Q20",
+          "section_ranking": [
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6309297535714575,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.848999997600913
+        },
+        {
+          "query_id": "P3-Q21",
+          "section_ranking": [
+            "CF-P-CHARTER/finances",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-GUIDE/questions",
+            "CF-P-CHARTER/evidence",
+            "CF-P-EVIDENCE/primary"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 19.600699888542295
+        },
+        {
+          "query_id": "P3-Q22",
+          "section_ranking": [
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-CHARTER/evidence",
+            "CF-P-GUIDE/overview",
+            "CF-P-LEARNING-UPDATE/learning_cap"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.6666666666666666,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.7653606369886217,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 0.75
+          },
+          "search_ms": 15.737200039438903
+        },
+        {
+          "query_id": "P3-Q23",
+          "section_ranking": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CHARTER/finances",
+            "CF-P-CHARTER/membership",
+            "CF-P-CHARTER/evidence"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.9197207891481876,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 15.786800067871809
+        },
+        {
+          "query_id": "P3-Q24",
+          "section_ranking": [
+            "CF-P-CHARTER/finances",
+            "CF-P-CHARTER/evidence",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-CATALOG/tool",
+            "CF-P-CATALOG/adapt"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6309297535714575,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.896700059063733
+        },
+        {
+          "query_id": "P3-Q25",
+          "section_ranking": [
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-CHARTER/review",
+            "CF-P-CATALOG/adapt",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.6934264036172708,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.443100028671324
+        },
+        {
+          "query_id": "P3-Q26",
+          "section_ranking": [
+            "CF-P-CHARTER/finances",
+            "CF-P-CATALOG/tool",
+            "CF-P-CHARTER/review",
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 7.821900071576238
+        },
+        {
+          "query_id": "P3-Q27",
+          "section_ranking": [
+            "CF-P-CHARTER/membership",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-EVIDENCE/support_common",
+            "CF-P-CHARTER/finances",
+            "CF-P-EXCLUSIONS/excluded_purpose"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 9.664700017310679
+        },
+        {
+          "query_id": "P3-Q28",
+          "section_ranking": [
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-EVIDENCE/tool_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-GUIDE/questions",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support"
+          ],
+          "metrics": {
+            "recall@1": 0.25,
+            "recall@3": 0.5,
+            "recall@5": 0.75,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.7365896932159578,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 9.122599964030087
+        },
+        {
+          "query_id": "P3-Q29",
+          "section_ranking": [
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+            "CF-P-TOOL-SHARE/canopy_tool_copay",
+            "CF-P-CHARTER/finances",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+          ],
+          "metrics": {
+            "recall@1": 0.3333333333333333,
+            "recall@3": 0.6666666666666666,
+            "recall@5": 0.6666666666666666,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 0.7039180890341347,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 0.6666666666666666,
+            "normative_closure_recall": 0.8571428571428571
+          },
+          "search_ms": 9.145800024271011
+        },
+        {
+          "query_id": "P3-Q30",
+          "section_ranking": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CATALOG/learn",
+            "CF-P-EVIDENCE/learn_support",
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+            "CF-P-CATALOG/adapt"
+          ],
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 6.34720001835376
+        },
+        {
+          "query_id": "P3-Q31",
+          "section_ranking": [
+            "CF-P-EVIDENCE/adapt_support",
+            "CF-P-CATALOG/adapt",
+            "CF-P-CATALOG/learn",
+            "CF-P-GUIDE/historical_tool_answer",
+            "CF-P-GUIDE/overview"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.475500042550266
+        },
+        {
+          "query_id": "P3-Q32",
+          "section_ranking": [
+            "CF-P-EXCLUSIONS/excluded_purpose",
+            "CF-P-EVIDENCE/primary",
+            "CF-P-GUIDE/overview",
+            "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+            "CF-P-CATALOG/learn"
+          ],
+          "metrics": {
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "hit_rate@5": 1.0,
+            "ndcg@5": 1.0,
+            "provenance_coverage": 1.0,
+            "authoritative_evidence_recall@5": 1.0,
+            "normative_closure_recall": 1.0
+          },
+          "search_ms": 8.48970003426075
+        }
+      ],
+      "mean_search_ms": 9.30870624142699
+    }
+  }
+}

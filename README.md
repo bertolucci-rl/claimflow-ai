@@ -2,9 +2,10 @@
 
 **Multi-Agent Decision System for Document-Based Reimbursement Under Evolving Policies**
 
-Status: **P2 deterministic core implemented; awaiting human review.** The multi-agent
-system remains planned. There is no running API, MCP transport, LLM integration,
-retrieval pipeline, conversational generator or end-to-end benchmark.
+Status: **P3 synthetic policy intelligence and hybrid retrieval implemented;
+awaiting human review.** The P2 deterministic core remains intact. The multi-agent
+system, API, MCP transport, LLM integration, conversational generator and end-to-end
+benchmark remain planned.
 
 Policies, members, documents and scenarios are synthetic. No real health data is
 used. ClaimFlow AI is an independently authored portfolio project.
@@ -46,6 +47,7 @@ knowledge flow and agents are in [architecture](docs/architecture.md).
 ## Core engineering principles
 
 - **The LLM interprets. Deterministic systems validate and decide.**
+- **Retrieval finds evidence. Retrieval does not decide.**
 - Candidate facts cannot satisfy proof obligations without validation receipts.
 - Authorization binds scope, evidence revision, dependency heads and receipt lineage.
 - Relevant corrections atomically invalidate downstream authority.
@@ -70,7 +72,7 @@ From the repository root, create and activate a virtual environment, then run:
 ```text
 python -m pip install -r requirements-dev.lock
 python -m pytest --cov --cov-report=term-missing -q
-python -m mypy app
+python -m mypy app ingest
 python -m ruff check .
 python -m ruff format --check .
 python scripts/check_safety_mutants.py
@@ -79,6 +81,34 @@ python scripts/check_safety_mutants.py
 The dependency lock pins the tested development environment, including transitive
 packages. It is not a universal platform lock or a hash-verified supply-chain lock.
 No credentials, model calls or external services are needed by these checks.
+
+## Synthetic policy retrieval
+
+P3 adds eight authored Markdown policies with structured metadata, deterministic
+ingestion, validated policy registry, BM25, local MiniLM embeddings, RRF fusion,
+normative closure and exact authoritative reconciliation. Knowledge mode returns
+an evidence bundle only. Temporal resolution uses P2's structured rules; retrieval
+scores cannot create verified facts, eligibility or decision authorization.
+
+```text
+python -m pip install -r requirements-retrieval.lock
+python -m scripts.download_embedding_model
+python -m ingest.build build
+python -m ingest.build validate
+python -m scripts.evaluate_retrieval
+python -m pytest evals/retrieval/test_model_runtime.py -q
+```
+
+The explicit model download needs network access; inference is local and free of
+paid API dependencies. Models and indices stay in ignored `.local/` storage.
+Use `python -m ingest.build rebuild` intentionally after corpus/backend changes.
+Default tests remain offline and use a deterministic backend only for contracts.
+
+On the 32-query synthetic dataset, measured Recall@5 is **0.8333 BM25**, **0.8724
+dense**, **0.9245 hybrid**. BM25 has higher Recall@1; hybrid is not uniformly best.
+No reranker or LLM benchmark was run. See [evaluation](docs/retrieval_evaluation.md),
+[ingestion](docs/policy_ingestion.md), [retrieval architecture](docs/retrieval_architecture.md)
+and the [P3 report](docs/p3_report.md) for metrics, boundaries and limitations.
 
 ## Evaluation
 
@@ -94,9 +124,10 @@ has run.** Passing core tests is not a production-readiness claim.
 ## Roadmap
 
 P1 established the public foundation. P2 implements typed domain and decision
-safety. P3 is proposed for synthetic integrations, document processing and durable
-state, subject to review. P4/P5 add graph/retrieval and conversation evaluation;
-P6 prepares reviewed portfolio packaging. See [roadmap](docs/roadmap.md).
+safety. P3 implements synthetic policy intelligence and hybrid retrieval under the
+revised phase scope. P4 is recommended for synthetic integrations and durable state;
+graph/conversation and release work remain later, separately reviewed phases.
+See [roadmap](docs/roadmap.md). No P4 work is included here.
 
 ## Project guide
 
@@ -105,4 +136,5 @@ Start with [the P2 report](docs/p2_report.md), [the domain](docs/domain.md),
 historical [P1 report](docs/p1_report.md). `policies/normalized.json` is generated
 from the authored P1 registry by `scripts/normalize_policy_design.py`; it is not
 parsed from free text. License selection remains with the owner; see [LICENSE](LICENSE).
-Nothing is published by this phase.
+The P3 source of truth is `policies/corpus/`; historical P2 fixtures stay unchanged.
+Nothing is committed or published by this phase.

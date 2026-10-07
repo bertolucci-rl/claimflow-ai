@@ -1,5 +1,10 @@
 # State contracts and invariants
 
+P3 preserves the P2 source and contracts. Retrieved evidence is reconciled against
+the authoritative registry and cannot promote claim facts or authorize decisions.
+Corpus activation uses the existing atomic invalidation path; knowledge bundles
+contain no repository capability. See [retrieval architecture](retrieval_architecture.md).
+
 Design specifications for P2. No runtime enforcement exists in P1. The final
 P1 review below defines the trust boundaries and acceptance obligations; it does
 not claim that those guarantees have already been implemented or tested.

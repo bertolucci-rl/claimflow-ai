@@ -1,5 +1,10 @@
 # Public evaluation plan
 
+Current P3 retrieval results are in [retrieval_evaluation.md](retrieval_evaluation.md).
+The 32 retrieval queries are separate from the historical 28 agent scenario families.
+P3 reports real CPU embeddings and pre-complement retrieval/closure metrics;
+it does not claim that the planned agent evaluations below have run.
+
 P1 defines 28 synthetic scenario families, not 28 passing tests. Results are
 absent. Each family may expand into boundary/adversarial cases; report the actual
 number of executed cases and turns rather than multiplying the planned count.

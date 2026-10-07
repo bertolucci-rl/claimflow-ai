@@ -1,5 +1,10 @@
 # Synthetic policy designs and normalized P2 fixture
 
+P3's finalized source is `corpus/`: eight synthetic Markdown documents with strict
+JSON front matter and stable sections. Its registry is compiled independently of
+retrieval indices. See [ingestion](../docs/policy_ingestion.md). The files described
+below are retained historical inputs for the unchanged P2 regression suite.
+
 The eight authored drafts and `registry.plan.json` remain unchanged P1 sources.
 `normalized.json` is the strict structured corpus consumed by the P2 resolver.
 Reproduce it with `python scripts/normalize_policy_design.py` from the root.

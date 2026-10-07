@@ -2,7 +2,9 @@
 
 P2 implements `domain`, `documents` input validation/promotion, `policy`,
 `verification`, `calculation`, `decision`, `state`, `runtime/core` and the immutable
-`conversation/projection`. Other packages remain P1 boundaries.
+`conversation/projection`. P3 adds `rag`, `policy/registry` and a trusted
+`policy/retrieval_boundary` adapter without modifying P2 core source.
+Other packages remain P1 boundaries.
 
 Compose `ClaimCore(Repository(corpus))` only in trusted application code.
 `tests/conftest.py` demonstrates the synthetic setup and explicit sequence.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "claimflow-ai"
-version = "0.2.0.dev0"
+version = "0.3.0.dev0"
 description = "Typed deterministic core for synthetic reimbursement decisions"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,9 +12,10 @@ dependencies = ["pydantic==2.13.5"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.1.1", "hypothesis==6.168.1", "ruff==0.16.9", "mypy==2.3.1", "pytest-cov==7.1.0"]
+retrieval = ["onnxruntime==1.23.2", "tokenizers==0.22.1", "numpy==2.3.4"]
 
 [tool.setuptools.packages.find]
-include = ["app*"]
+include = ["app*", "ingest*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -23,7 +24,7 @@ addopts = "-ra --strict-markers --strict-config"
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["app"]
+files = ["app", "ingest"]
 
 [tool.ruff]
 target-version = "py311"
@@ -35,7 +36,7 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
 
 [tool.coverage.run]
 branch = true
-source = ["app"]
+source = ["app", "ingest"]
 omit = ["*/__init__.py"]
 
 [tool.coverage.report]
@@ -43,7 +44,8 @@ show_missing = true
 fail_under = 85
 
 [tool.claimflow]
-phase = "P2"
+phase = "P3"
+retrieval_implemented = true
 deterministic_core_implemented = true
 service_implemented = false
 synthetic_only = true

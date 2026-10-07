@@ -1,0 +1,789 @@
+{
+  "schema_version": "retrieval-eval/v1",
+  "synthetic": true,
+  "origin": "independently-authored-p3",
+  "publication_intent": "public-synthetic-review",
+  "queries": [
+    {
+      "query_id": "P3-Q01",
+      "category": "terminology",
+      "query": {
+        "text": "What is the per-item cap for CF-LEARN?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CATALOG",
+        "CF-P-LEARNING-UPDATE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CATALOG/learn",
+        "CF-P-LEARNING-UPDATE/learning_cap"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CATALOG/learn",
+        "CF-P-LEARNING-UPDATE/learning_cap"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CATALOG/learn",
+        "CF-P-LEARNING-UPDATE/learning_cap"
+      ]
+    },
+    {
+      "query_id": "P3-Q02",
+      "category": "exact_benefit",
+      "query": {
+        "text": "CF-ADAPT Canopy workbench adaptation",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CATALOG"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CATALOG/adapt"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CATALOG/adapt"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CATALOG/adapt"
+      ]
+    },
+    {
+      "query_id": "P3-Q03",
+      "category": "short",
+      "query": {
+        "text": "attendance record",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CATALOG",
+        "CF-P-EVIDENCE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-CATALOG/learn"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-CATALOG/learn"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-CATALOG/learn"
+      ]
+    },
+    {
+      "query_id": "P3-Q04",
+      "category": "policy_id",
+      "query": {
+        "text": "CF-P-EXCLUSIONS",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EXCLUSIONS"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ]
+    },
+    {
+      "query_id": "P3-Q05",
+      "category": "document_requirement",
+      "query": {
+        "text": "Which fields identify a primary receipt?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE/primary"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE/primary"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/primary"
+      ]
+    },
+    {
+      "query_id": "P3-Q06",
+      "category": "document_requirement",
+      "query": {
+        "text": "What must link a supporting artifact to the original receipt?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE/support_common"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE/support_common"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/support_common"
+      ]
+    },
+    {
+      "query_id": "P3-Q07",
+      "category": "exclusion",
+      "query": {
+        "text": "Can I claim tools purchased for resale?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EXCLUSIONS"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ]
+    },
+    {
+      "query_id": "P3-Q08",
+      "category": "exclusion",
+      "query": {
+        "text": "Are recurring entertainment subscriptions covered?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EXCLUSIONS"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EXCLUSIONS/excluded_purpose"
+      ]
+    },
+    {
+      "query_id": "P3-Q09",
+      "category": "amendment",
+      "query": {
+        "text": "What changed in the learning cap on 2032-05-09?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-LEARNING-UPDATE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-LEARNING-UPDATE/learning_cap"
+      ],
+      "authoritative_requirements": [
+        "CF-P-LEARNING-UPDATE/learning_cap"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-LEARNING-UPDATE/learning_cap",
+        "CF-P-CATALOG/learn"
+      ]
+    },
+    {
+      "query_id": "P3-Q10",
+      "category": "partial_amendment",
+      "query": {
+        "text": "Canopy tool copay from 2032-07-23",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-TOOL-SHARE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-TOOL-SHARE/canopy_tool_copay"
+      ],
+      "authoritative_requirements": [
+        "CF-P-TOOL-SHARE/canopy_tool_copay"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-TOOL-SHARE/canopy_tool_copay",
+        "CF-P-CHARTER/finances"
+      ]
+    },
+    {
+      "query_id": "P3-Q11",
+      "category": "replacement",
+      "query": {
+        "text": "When is a tool completion certificate needed?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE-CYCLE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ]
+    },
+    {
+      "query_id": "P3-Q12",
+      "category": "revocation",
+      "query": {
+        "text": "What happens after the tool support replacement is withdrawn?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE-CYCLE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ]
+    },
+    {
+      "query_id": "P3-Q13",
+      "category": "restoration",
+      "query": {
+        "text": "When does the original tool-use statement return?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE-CYCLE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ]
+    },
+    {
+      "query_id": "P3-Q14",
+      "category": "historical_date",
+      "query": {
+        "text": "Tool support for service on 2032-10-20",
+        "top_k": 5,
+        "reference_date": "2032-10-20",
+        "plan": "Canopy",
+        "benefit": "CF-TOOL"
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE-CYCLE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ]
+    },
+    {
+      "query_id": "P3-Q15",
+      "category": "historical_date",
+      "query": {
+        "text": "Learning session cap before May 2032",
+        "top_k": 5,
+        "reference_date": "2032-04-28",
+        "plan": "Canopy",
+        "benefit": "CF-LEARN"
+      },
+      "relevant_policy_ids": [
+        "CF-P-CATALOG"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CATALOG/learn"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CATALOG/learn"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CATALOG/learn",
+        "CF-P-LEARNING-UPDATE/learning_cap"
+      ]
+    },
+    {
+      "query_id": "P3-Q16",
+      "category": "faq",
+      "query": {
+        "text": "Can I ask about rules without starting a claim?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-GUIDE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-GUIDE/questions"
+      ],
+      "authoritative_requirements": [],
+      "optional_supporting_evidence": [
+        "CF-P-GUIDE/questions"
+      ],
+      "closure_requirements": []
+    },
+    {
+      "query_id": "P3-Q17",
+      "category": "faq_distractor",
+      "query": {
+        "text": "What can I send first before identification?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CHARTER",
+        "CF-P-EVIDENCE",
+        "CF-P-GUIDE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-GUIDE/overview",
+        "CF-P-EVIDENCE/primary",
+        "CF-P-CHARTER/membership"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE/primary",
+        "CF-P-CHARTER/membership"
+      ],
+      "optional_supporting_evidence": [
+        "CF-P-GUIDE/overview"
+      ],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/primary",
+        "CF-P-CHARTER/membership"
+      ]
+    },
+    {
+      "query_id": "P3-Q18",
+      "category": "ambiguous",
+      "query": {
+        "text": "support",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE/adapt_support"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE/adapt_support"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-EVIDENCE/adapt_support",
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ]
+    },
+    {
+      "query_id": "P3-Q19",
+      "category": "multiple_sections",
+      "query": {
+        "text": "What are the tool limit, copay and supporting documents for Canopy?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CATALOG",
+        "CF-P-CHARTER",
+        "CF-P-EVIDENCE",
+        "CF-P-TOOL-SHARE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CATALOG/tool",
+        "CF-P-TOOL-SHARE/canopy_tool_copay",
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-CHARTER/finances"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CATALOG/tool",
+        "CF-P-TOOL-SHARE/canopy_tool_copay",
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-CHARTER/finances"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CATALOG/tool",
+        "CF-P-TOOL-SHARE/canopy_tool_copay",
+        "CF-P-CHARTER/finances",
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ]
+    },
+    {
+      "query_id": "P3-Q20",
+      "category": "lexical_mismatch",
+      "query": {
+        "text": "Evidence that I actually participated in the class",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE/learn_support"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE/learn_support"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/learn_support"
+      ]
+    },
+    {
+      "query_id": "P3-Q21",
+      "category": "lexical_mismatch",
+      "query": {
+        "text": "Yearly budget and the portion I pay myself",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CHARTER"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CHARTER/finances"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CHARTER/finances"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CHARTER/finances",
+        "CF-P-TOOL-SHARE/canopy_tool_copay"
+      ]
+    },
+    {
+      "query_id": "P3-Q22",
+      "category": "long_query",
+      "query": {
+        "text": "I attended a hands-on class and have proof of the session. Which plan can cover this learning benefit and which supporting record connects my participation to my receipt?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CATALOG",
+        "CF-P-EVIDENCE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CATALOG/learn",
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-EVIDENCE/support_common"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CATALOG/learn",
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-EVIDENCE/support_common"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CATALOG/learn",
+        "CF-P-LEARNING-UPDATE/learning_cap",
+        "CF-P-EVIDENCE/learn_support",
+        "CF-P-EVIDENCE/support_common"
+      ]
+    },
+    {
+      "query_id": "P3-Q23",
+      "category": "specific_general",
+      "query": {
+        "text": "Does the reduced Canopy tool contribution change Sprout or annual allowances?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CHARTER",
+        "CF-P-TOOL-SHARE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-TOOL-SHARE/canopy_tool_copay",
+        "CF-P-CHARTER/finances"
+      ],
+      "authoritative_requirements": [
+        "CF-P-TOOL-SHARE/canopy_tool_copay",
+        "CF-P-CHARTER/finances"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-TOOL-SHARE/canopy_tool_copay",
+        "CF-P-CHARTER/finances"
+      ]
+    },
+    {
+      "query_id": "P3-Q24",
+      "category": "authority",
+      "query": {
+        "text": "Can the schedule change the general annual allowance?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CHARTER"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CHARTER/evidence"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CHARTER/evidence"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CHARTER/evidence"
+      ]
+    },
+    {
+      "query_id": "P3-Q25",
+      "category": "review",
+      "query": {
+        "text": "Workbench adaptation expense above the review threshold",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CATALOG",
+        "CF-P-CHARTER"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CHARTER/review",
+        "CF-P-CATALOG/adapt"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CHARTER/review",
+        "CF-P-CATALOG/adapt"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CHARTER/review",
+        "CF-P-CATALOG/adapt"
+      ]
+    },
+    {
+      "query_id": "P3-Q26",
+      "category": "rounding",
+      "query": {
+        "text": "ROUND_HALF_EVEN XCU final rounding",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CHARTER"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CHARTER/finances"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CHARTER/finances"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CHARTER/finances",
+        "CF-P-TOOL-SHARE/canopy_tool_copay"
+      ]
+    },
+    {
+      "query_id": "P3-Q27",
+      "category": "membership",
+      "query": {
+        "text": "Must membership be active on the service date?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CHARTER"
+      ],
+      "relevant_section_ids": [
+        "CF-P-CHARTER/membership"
+      ],
+      "authoritative_requirements": [
+        "CF-P-CHARTER/membership"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-CHARTER/membership"
+      ]
+    },
+    {
+      "query_id": "P3-Q28",
+      "category": "historical_faq",
+      "query": {
+        "text": "The old guide says tool-use statements; can I still rely on that answer?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE-CYCLE",
+        "CF-P-GUIDE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-GUIDE/historical_tool_answer",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ],
+      "optional_supporting_evidence": [
+        "CF-P-GUIDE/historical_tool_answer"
+      ],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+      ]
+    },
+    {
+      "query_id": "P3-Q29",
+      "category": "independent_components",
+      "query": {
+        "text": "After restoration do the common linkage fields and Canopy tool copay still apply?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE",
+        "CF-P-EVIDENCE-CYCLE",
+        "CF-P-TOOL-SHARE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+        "CF-P-EVIDENCE/support_common",
+        "CF-P-TOOL-SHARE/canopy_tool_copay"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+        "CF-P-EVIDENCE/support_common",
+        "CF-P-TOOL-SHARE/canopy_tool_copay"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/tool_support",
+        "CF-P-EVIDENCE-CYCLE/replace_tool_support",
+        "CF-P-EVIDENCE-CYCLE/revoke_tool_replacement",
+        "CF-P-EVIDENCE-CYCLE/restore_tool_support",
+        "CF-P-EVIDENCE/support_common",
+        "CF-P-TOOL-SHARE/canopy_tool_copay",
+        "CF-P-CHARTER/finances"
+      ]
+    },
+    {
+      "query_id": "P3-Q30",
+      "category": "short_identifier",
+      "query": {
+        "text": "CF-P-LEARNING-UPDATE",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-LEARNING-UPDATE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-LEARNING-UPDATE/learning_cap"
+      ],
+      "authoritative_requirements": [
+        "CF-P-LEARNING-UPDATE/learning_cap"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-LEARNING-UPDATE/learning_cap",
+        "CF-P-CATALOG/learn"
+      ]
+    },
+    {
+      "query_id": "P3-Q31",
+      "category": "semantic_distractor",
+      "query": {
+        "text": "I changed my workbench rather than attended a class; what supporting note is needed?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-CATALOG",
+        "CF-P-EVIDENCE"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EVIDENCE/adapt_support",
+        "CF-P-CATALOG/adapt"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EVIDENCE/adapt_support",
+        "CF-P-CATALOG/adapt"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EVIDENCE/adapt_support",
+        "CF-P-CATALOG/adapt"
+      ]
+    },
+    {
+      "query_id": "P3-Q32",
+      "category": "missing_evidence",
+      "query": {
+        "text": "Does an unreadable receipt prove an excluded purpose?",
+        "top_k": 5
+      },
+      "relevant_policy_ids": [
+        "CF-P-EVIDENCE",
+        "CF-P-EXCLUSIONS"
+      ],
+      "relevant_section_ids": [
+        "CF-P-EXCLUSIONS/excluded_purpose",
+        "CF-P-EVIDENCE/primary"
+      ],
+      "authoritative_requirements": [
+        "CF-P-EXCLUSIONS/excluded_purpose",
+        "CF-P-EVIDENCE/primary"
+      ],
+      "optional_supporting_evidence": [],
+      "closure_requirements": [
+        "CF-P-EXCLUSIONS/excluded_purpose",
+        "CF-P-EVIDENCE/primary"
+      ]
+    }
+  ]
+}

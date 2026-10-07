@@ -21,9 +21,22 @@ authorization; half-open policy intervals, partial changes, revoke/restore gaps,
 exact cents, empty-vs-missing history, cross-claim cap races and adversarial injected
 numbers are tested. Mutating/removing a gate check must fail the relevant tests.
 P2 implementation and checks are now recorded in [p2_report.md](p2_report.md).
-Human review is pending; P3 has not started. P1 records remain historical.
+P1/P2 records remain historical; the user authorized the revised P3 scope below.
 
-## P3 — Synthetic integrations and document facts
+## P3 — Synthetic Policy Intelligence & Hybrid Retrieval
+
+The 2026-10-07 instruction supersedes the original phase allocation: retrieval is
+P3, and integrations/durable state are deferred. Implemented: eight finalized
+synthetic documents, strict parsing, authoritative registry, BM25, local dense
+retrieval, RRF, closure, reconciliation, knowledge evidence, temporal integration,
+index lifecycle and a 32-query quantitative evaluation. No reranker was justified
+by measured evidence and none was added. See [P3 report](p3_report.md).
+
+Exit: offline regression/type/lint gates, real-model evaluation, explicit stale
+index failure, safe P2 integration and sanitization review. Stop for human review;
+no automatic commit, publication or next-phase implementation.
+
+## P4 — Recommended synthetic integrations and document facts
 
 Build claimflow_mcp from scratch with get_member, get_claim_history and idempotent
 open_review_case. Generate watermarked document fixtures from the manifest; build
@@ -36,13 +49,13 @@ Exit: all ten member roles supported without member-specific business logic;
 timeouts, malformed responses, missing fields, ambiguous links and lost write
 responses handled without inventing facts or duplicate review cases.
 
-## P4 — Graph and retrieval
+## Later graph milestone — scope to be approved after P4
 
 Implement the proposed StateGraph with scoped specialist handoffs and actual gate
 dominance tests. Add checkpoint resume, schema migration failure handling, knowledge
-flow and bounded review interrupts. Implement reproducible ingestion, BM25/dense
-fusion, reranking, mandatory category/policy complements and normative closure.
-Benchmark simple retrieval first; justify additional complexity with ablations.
+flow and bounded review interrupts. Integrate the P3 evidence layer through its
+existing safety boundaries. Any later reranker requires an independently measured
+ablation; it is not a prerequisite for graph orchestration.
 
 Exit: real graph tests demonstrate session isolation, ordering, attachment-only
 turns, corrections and topic switching; retrieval reports pre-closure Recall@K and

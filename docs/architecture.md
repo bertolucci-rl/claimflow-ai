@@ -1,5 +1,10 @@
 # Public architecture
 
+Current status: P3 implements the retrieval/registry boundaries described in
+[retrieval architecture](retrieval_architecture.md). The graph below remains a
+future design. Earlier recommendations to add reranking are conditional on
+measured justification; P3 implements BM25 + local dense + RRF without reranking.
+
 The P1 design below now has a P2 deterministic implementation; see the appended
 implementation status and [P2 report](p2_report.md) for exact boundaries. Graphs
 and external adapters remain planned. The LLM interprets. Deterministic systems

@@ -58,3 +58,8 @@ P2 scan scope/results are in [sanitization_p2.md](sanitization_p2.md). The P1 re
 original scan and P1 manifest are retained as historical artifacts; they are not
 rewritten to imply they measured P2. Review dependency notices and license selection
 before any later public release.
+
+P3 corpus and retrieval evaluation inputs are independently authored from the
+public P1/P2 foundation. Their explicit synthetic provenance declarations and
+new scan scope are documented in [sanitization_p3.md](sanitization_p3.md). Large
+model/index artifacts remain ignored local execution inputs, not public source.
