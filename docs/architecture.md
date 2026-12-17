@@ -1,14 +1,15 @@
 # Public architecture
 
-Current status: P3 implements the retrieval/registry boundaries described in
+P4 provides the local MCP, document and SQLite adapters described below. P3
+implements the retrieval/registry boundaries described in
 [retrieval architecture](retrieval_architecture.md). The graph below remains a
 future design. Earlier recommendations to add reranking are conditional on
 measured justification; P3 implements BM25 + local dense + RRF without reranking.
 
 The P1 design below now has a P2 deterministic implementation; see the appended
-implementation status and [P2 report](p2_report.md) for exact boundaries. Graphs
-and external adapters remain planned. The LLM interprets. Deterministic systems
-validate and decide. This is a synthetic benefit system, not a medical service.
+implementation status and [P2 report](p2_report.md) for exact boundaries. The graph
+remains planned. Interpretation produces candidates. Deterministic services verify
+evidence, calculate amounts, authorize the outcome and commit the decision.
 
 ## Boundaries and dependency direction
 
@@ -147,10 +148,10 @@ use a typed graph envelope containing references and owned sections. P2 must
 choose and lock compatible dependencies. A schema is not a capability boundary:
 the command dispatcher checks each writer's role independently.
 
-An authorized `(principal, session, claim)` maps to a server-owned checkpoint
-thread. Guessing a thread ID grants no access. A local durable checkpoint adapter
-is planned for the single-process demo; in-memory adapters are test-only.
-Cross-process operation is deferred until transactional concurrency is tested.
+The trusted local runtime binds each MCP process to a principal, session, claim
+and member. Durable checkpoint lookup checks the exact claim scope and dependency
+heads. SQLite serializes independent local connections through a transaction on
+the database root. A future graph can map each authorized scope to a graph thread.
 Use separate evidence_revision and workflow_version counters: evidence mutations
 invalidate receipts; workflow metadata does not invalidate its own assessment.
 Per-claim workflow compare-and-swap serializes updates. Member-year ledger versions
@@ -163,8 +164,24 @@ An externally mutable payment ledger would require its own atomic reservation
 contract; the planned three MCP tools cannot provide that guarantee.
 
 Do not stream raw state, private channels, tool payloads or unrestricted traces.
-Attachments and raw OCR live in an ephemeral restricted store with scoped opaque
-references. PII cannot be made safe merely by renaming a state channel.
+P4 stores normalized synthetic document records and provenance per session.
+The safe document view exposes lifecycle and verified fact IDs. Future raw uploads
+and OCR require an ephemeral restricted store with scoped opaque references.
+
+## P4 composition
+
+`open_synthetic_runtime` wires the P3 registry corpus to the durable repository,
+the P2 core, a local MCP client and the document service. Claim intake, member
+lookup, reconciliation, promotion, policy resolution, assessment, calculation,
+gate issuance and writing remain explicit operations. A registry lookup supplies
+mandatory rules through `resolve_claim_policy`.
+
+SQLite stores a versioned, allowlisted JSON snapshot with an integrity digest.
+A local write takes the SQLite write lock, reloads the current root, applies the
+P2 state transition and commits the updated root with a version check.
+Review uses a separate SQLite file and a stable request key to reconcile a
+response lost after the server commit. Confirmed review references are scoped to
+the active claim revision. See [P4 report](p4_report.md).
 
 ## Retrieval and policy authority
 

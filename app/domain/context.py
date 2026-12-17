@@ -56,6 +56,7 @@ class DocumentEvidence:
     kind: str
     currency: str
     fields: tuple[EvidenceField, ...]
+    support_target: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,16 +113,17 @@ class VerifiedFact:
     status: FactStatus = FactStatus.VERIFIED
 
 
+def canonical_name(name: str) -> str:
+    return " ".join(name.casefold().split())
+
+
 def match_identity(member: MemberContext | None, document: DocumentEvidence) -> IdentityStatus:
     if member is None:
         return IdentityStatus.UNKNOWN
     if not document.member_id or not document.member_name:
         return IdentityStatus.INCONCLUSIVE
 
-    def canonical(name: str) -> str:
-        return " ".join(name.casefold().split())
-
-    if member.member_id != document.member_id or canonical(member.name) != canonical(
+    if member.member_id != document.member_id or canonical_name(member.name) != canonical_name(
         document.member_name
     ):
         return IdentityStatus.MISMATCH

@@ -44,6 +44,7 @@ class ClaimCore:
         expected_revision: int,
         *,
         primary: bool = False,
+        support_target: str | None = None,
     ) -> ClaimState:
         document = DocumentInput.model_validate(data.model_dump()).to_evidence()
         if len({f.field for f in document.fields}) != len(document.fields):
@@ -54,6 +55,10 @@ class ClaimCore:
         with repo.lock:
             state = repo._claim(scope)
             repo.expect(state, expected_revision)
+            if support_target is not None:
+                if document.kind == "PRIMARY_RECEIPT" or state.primary_id != support_target:
+                    raise SafetyError("Invalid support target")
+                document = replace(document, support_target=support_target)
             old = next((d for d in state.documents if d.document_id == document.document_id), None)
             if old == document and (not primary or state.primary_id == document.document_id):
                 return state

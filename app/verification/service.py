@@ -150,6 +150,7 @@ class AssessmentService:
                 for doc in state.documents:
                     if (
                         doc.kind == required_kind
+                        and doc.support_target in {None, primary.document_id}
                         and doc.receipt_id == primary.receipt_id
                         and doc.service_event_id == primary.service_event_id
                         and match_identity(state.member, doc) == IdentityStatus.MATCH

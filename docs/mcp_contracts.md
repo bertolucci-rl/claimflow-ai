@@ -1,29 +1,31 @@
-# Independent MCP and data plan
+# Synthetic MCP contracts
 
-`claimflow_mcp` is a future small server over locally owned synthetic fixtures.
-Default demo transport is stdio; a later local HTTP adapter may use independent
-scoped credentials. There is no private endpoint, inherited tool schema or live
-credential. P1 contains specifications and seeds, not a running server.
+`claimflow_mcp` serves locally authored synthetic fixtures over UTF-8 stdio.
+The client negotiates MCP 2025-11-25. The server advertises typed input and
+output schemas through `tools/list` and supplies structured results.
 
 | Tool | Input | Validated output | Effects |
 | --- | --- | --- | --- |
-| get_member | member_id, as_of_date | member ID, display name, plan, active interval, registry version | Read only |
-| get_claim_history | member_id, benefit_year, optional cursor | scoped entries, currency, completeness, next cursor, history version | Read only |
-| open_review_case | claim_ref, revision, reason_code, evidence_refs, idempotency_key | review_case_ref, OPEN status, accepted revision | Idempotent synthetic write |
+| get_member | Member ID and reference date | Registry record, status and versioned provenance | Read only |
+| get_claim_history | Member ID, benefit year, optional cursor and page size | Scoped entries, currency, completeness, next cursor and versioned provenance | Read only |
+| open_review_case | Principal, session, claim, member, revision, one reason, evidence references and idempotency key | Protocol, OPEN status, correlated request and creation time | Idempotent synthetic write |
 
-Transport identity/scope is server-owned context, never a trusted user-supplied
-member assertion. Inputs and outputs reject extra fields and enforce types,
-bounded lengths, enum values and matching member scope. A history result is
-usable only after all pages arrive and consistency/version checks succeed.
-Errors are distinct: NOT_FOUND, UNAUTHORIZED, TIMEOUT, UNAVAILABLE, INVALID_RESPONSE,
-CONFLICT and UNKNOWN_WRITE_OUTCOME. No exception maps to a fabricated member,
-empty history, approval or confirmed review reference.
+The trusted launcher supplies the authorized scope when starting the server.
+Review arguments must match all four scope fields. Read arguments must match the
+member. The application validates response schema, request correlation and the
+pinned source revision. Only complete, consistent history is published.
+Member lookup distinguishes FOUND, NOT_FOUND, INACTIVE and PARTIAL. History
+distinguishes complete empty results, unavailable data and malformed responses.
+Tool errors carry a code and disposition. Lost or uncorrelated write responses
+can produce UNKNOWN_WRITE_OUTCOME. Review confirmation requires the saved request
+and a valid correlated result for the current revision.
 
-Read operations may retry transient failures with bounded backoff. Writes retry
-only with the same idempotency key; changed arguments under that key are rejected.
-The server maintains a durable uniqueness record. If a response is lost after
-write success, replay returns the original reference. Opening review never
-adjudicates the claim or changes the payment ledger. No payment tool is planned.
+The stdio client bounds each tool call. The caller controls retries. The app
+persists a stable request before calling the review tool and reuses it on retry.
+The server guarantees a unique case per scoped claim revision and reason in
+SQLite. Changed arguments under the same key produce IDEMPOTENCY_CONFLICT.
+Replay returns the original reference and creation timestamp. Case creation
+records a review operation with no authority over assessment or payment.
 
 The app's local decision ledger overlays committed reservations on complete MCP
 history and deduplicates by claim reference. Decision commit checks the observed
@@ -36,7 +38,7 @@ that looks like a reference remains untrusted. PII filters must consider field
 provenance as well as shape; they must neither redact every legitimate protocol
 nor allow an arbitrary sensitive identifier through a protocol-shaped field.
 
-## Planned member scenarios
+## Synthetic member scenarios
 
 Vexa: active, empty history. Oru: membership ended before a later claim. Nemi:
 Canopy plan comparison. Talvi: prior settled claim. Zeru: annual allowance partly
@@ -44,8 +46,9 @@ used. Ivalo: receipt with another member's identity. Kivu: incomplete identity.
 Rexo: missing plan in registry response. Umi: unavailable history. Welo: high-cost
 adaptation review. These are scenario roles, not special-case runtime logic.
 
-## MCP reference
+## Protocol references
 
-Tool schemas and structured tool results will follow the selected SDK/protocol
-version. Compatibility and capability negotiation must be tested in P3.
-[Official MCP tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools).
+The implementation covers the lifecycle, stdio and tools needed by the local demo.
+See the [MCP lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle),
+[stdio transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+and [tool contracts](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).

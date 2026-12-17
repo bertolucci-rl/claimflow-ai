@@ -139,6 +139,12 @@ I-18/I-19/I-20/I-21 tests and five targeted guard-removal experiments. Hypothesi
 checks monetary bounds/monotonicity, rule-order independence and revision sequences.
 The tests include in-memory composition and a real two-thread allowance race.
 
-The 28 scenario catalog, real graph path tests, MCP integration/restarts, retrieval
-scores and conversation quality metrics remain planned. Core test counts are not
-scenario completion rates, and no latency or end-to-end benchmark is claimed.
+P3 measured retrieval on 32 independent synthetic queries. P4 exercises the local
+MCP and SQLite boundaries with running subprocesses, restart, crash recovery,
+competing connections, revision changes and controlled malformed responses.
+Coverage includes branches and the local MCP server. See [P3 report](p3_report.md)
+and [P4 report](p4_report.md).
+
+The 28 scenario families, real graph paths and conversation quality metrics remain
+part of the planned public evaluation. The test totals describe the executed
+checks for each phase.

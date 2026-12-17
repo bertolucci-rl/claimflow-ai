@@ -1,0 +1,173 @@
+{
+  "schema_version": "synthetic-integrations/v1",
+  "synthetic": true,
+  "origin": "independently-authored-public-p1-p4",
+  "publication_intent": "public-synthetic-review",
+  "members": [
+    {
+      "member_id": "CF-MEMBER-VEXA",
+      "display_name": "Synthetic Member Vexa",
+      "plan": "Sprout",
+      "active_from": "2032-02-17",
+      "active_to": null
+    },
+    {
+      "member_id": "CF-MEMBER-ORU",
+      "display_name": "Synthetic Member Oru",
+      "plan": "Sprout",
+      "active_from": "2032-02-17",
+      "active_to": "2032-06-13"
+    },
+    {
+      "member_id": "CF-MEMBER-NEMI",
+      "display_name": "Synthetic Member Nemi",
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null
+    },
+    {
+      "member_id": "CF-MEMBER-TALVI",
+      "display_name": "Synthetic Member Talvi",
+      "plan": "Sprout",
+      "active_from": "2032-02-17",
+      "active_to": null
+    },
+    {
+      "member_id": "CF-MEMBER-ZERU",
+      "display_name": "Synthetic Member Zeru",
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null
+    },
+    {
+      "member_id": "CF-MEMBER-IVALO",
+      "display_name": "Synthetic Member Ivalo",
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null
+    },
+    {
+      "member_id": "CF-MEMBER-KIVU",
+      "display_name": "Synthetic Member Kivu",
+      "plan": "Sprout",
+      "active_from": "2032-02-17",
+      "active_to": null
+    },
+    {
+      "member_id": "CF-MEMBER-REXO",
+      "display_name": "Synthetic Member Rexo",
+      "plan": null,
+      "active_from": "2032-02-17",
+      "active_to": null
+    },
+    {
+      "member_id": "CF-MEMBER-UMI",
+      "display_name": "Synthetic Member Umi",
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null
+    },
+    {
+      "member_id": "CF-MEMBER-WELO",
+      "display_name": "Synthetic Member Welo",
+      "plan": "Canopy",
+      "active_from": "2032-02-17",
+      "active_to": null
+    }
+  ],
+  "histories": [
+    {
+      "member_id": "CF-MEMBER-VEXA",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": []
+    },
+    {
+      "member_id": "CF-MEMBER-ORU",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": []
+    },
+    {
+      "member_id": "CF-MEMBER-NEMI",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": []
+    },
+    {
+      "member_id": "CF-MEMBER-TALVI",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": [
+        {
+          "claim_id": "CF-HISTORY-TALVI-A",
+          "service_date": "2032-03-21",
+          "benefit_code": "CF-LEARN",
+          "reimbursed": "91.45",
+          "status": "SETTLED"
+        }
+      ]
+    },
+    {
+      "member_id": "CF-MEMBER-ZERU",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": [
+        {
+          "claim_id": "CF-HISTORY-ZERU-A",
+          "service_date": "2032-04-26",
+          "benefit_code": "CF-TOOL",
+          "reimbursed": "263.65",
+          "status": "SETTLED"
+        },
+        {
+          "claim_id": "CF-HISTORY-ZERU-B",
+          "service_date": "2032-06-18",
+          "benefit_code": "CF-ADAPT",
+          "reimbursed": "389.35",
+          "status": "SETTLED"
+        }
+      ]
+    },
+    {
+      "member_id": "CF-MEMBER-IVALO",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": []
+    },
+    {
+      "member_id": "CF-MEMBER-KIVU",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": []
+    },
+    {
+      "member_id": "CF-MEMBER-REXO",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": []
+    },
+    {
+      "member_id": "CF-MEMBER-UMI",
+      "benefit_year": 2032,
+      "available": false,
+      "complete": false,
+      "entries": []
+    },
+    {
+      "member_id": "CF-MEMBER-WELO",
+      "benefit_year": 2032,
+      "available": true,
+      "complete": true,
+      "entries": []
+    }
+  ]
+}

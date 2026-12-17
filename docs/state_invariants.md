@@ -360,3 +360,23 @@ eligibility, calculation and decision, plus the current message and turn version
 It omits names, raw documents, repositories, callbacks and executable permits.
 Revalidation before emission rejects an outdated or altered view. Generated prose,
 output validation and response draft handling are not implemented in P2.
+
+## P4 durable enforcement
+
+- Session quarantine is persisted separately from claim facts. Explicit primary
+  selection or unambiguous reconciliation precedes promotion. Supporting
+  documents bind to the current primary using identity, receipt, event, date and
+  policy-required document kind. Removing a primary removes its bound support
+  from the claim in the same transaction.
+- The integration service stores validated response evidence with scoped request
+  provenance. A complete page chain is required before publishing history.
+  Deliberate source activation atomically invalidates dependent state.
+- The durable adapter rehydrates receipts through the trusted store. Scoped
+  checkpoint and permit lookups check current heads. Decisions, reservations
+  and permit consumption share the same SQLite commit.
+- Review retries reuse the stored request. A confirmed case reference is
+  available only for its scope, reason and evidence revision. Review retains
+  its own operation lifecycle and leaves adjudication to the decision core.
+
+The P4 trust model assumes access control over the local process and files.
+The [P4 report](p4_report.md) records tested invariants and remaining limits.

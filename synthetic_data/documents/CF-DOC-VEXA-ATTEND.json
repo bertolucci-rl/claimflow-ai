@@ -1,0 +1,15 @@
+{
+  "schema_version": "synthetic-document/v1",
+  "synthetic": true,
+  "watermark": "SYNTHETIC - CLAIMFLOW AI",
+  "origin": "independently-authored-p4",
+  "publication_intent": "public-synthetic-review",
+  "document_id": "CF-DOC-VEXA-ATTEND",
+  "kind": "ATTENDANCE_RECORD",
+  "member_id": "CF-MEMBER-VEXA",
+  "member_name": "Synthetic Member Vexa",
+  "provider_id": "CF-VENDOR-ORBIT",
+  "receipt_id": "CF-RECEIPT-VEXA-A",
+  "service_event_id": "CF-SERVICE-VEXA-A",
+  "issue_date": "2032-04-08"
+}

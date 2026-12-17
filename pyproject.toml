@@ -15,7 +15,7 @@ dev = ["pytest==9.1.1", "hypothesis==6.168.1", "ruff==0.16.9", "mypy==2.3.1", "p
 retrieval = ["onnxruntime==1.23.2", "tokenizers==0.22.1", "numpy==2.3.4"]
 
 [tool.setuptools.packages.find]
-include = ["app*", "ingest*"]
+include = ["app*", "ingest*", "mcp_server*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -24,7 +24,7 @@ addopts = "-ra --strict-markers --strict-config"
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["app", "ingest"]
+files = ["app", "ingest", "mcp_server"]
 
 [tool.ruff]
 target-version = "py311"
@@ -36,7 +36,7 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
 
 [tool.coverage.run]
 branch = true
-source = ["app", "ingest"]
+source = ["app", "ingest", "mcp_server"]
 omit = ["*/__init__.py"]
 
 [tool.coverage.report]
@@ -44,7 +44,7 @@ show_missing = true
 fail_under = 85
 
 [tool.claimflow]
-phase = "P3"
+phase = "P4"
 retrieval_implemented = true
 deterministic_core_implemented = true
 service_implemented = false

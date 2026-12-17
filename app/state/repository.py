@@ -4,7 +4,8 @@ Private repository methods are capabilities for trusted core services, not API
 endpoints. Arbitrary Python execution in this process is outside the threat model.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from decimal import Decimal, localcontext
@@ -40,6 +41,7 @@ class Database:
     corpus: PolicyCorpus
     checkpoints: dict[str, Checkpoint]
     decision_statuses: dict[str, DecisionStatus] = field(default_factory=dict)
+    resources: dict[str, str] = field(default_factory=dict)
 
 
 class Repository:
@@ -50,10 +52,21 @@ class Repository:
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
         ids: Callable[[], str] = lambda: uuid4().hex,
     ) -> None:
-        self.lock = RLock()
+        self.lock: AbstractContextManager[object] = RLock()
         self._clock = clock
         self._ids = ids
         self._db = Database({}, {}, {}, {}, {}, {}, corpus, {})
+
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        """Group trusted service mutations with rollback in both repository adapters."""
+        with self.lock:
+            original = self._db
+            try:
+                yield
+            except BaseException:
+                self._db = original
+                raise
 
     def _publish(self, database: Database) -> None:
         statuses = dict(database.decision_statuses)

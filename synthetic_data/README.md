@@ -1,10 +1,15 @@
 # Synthetic fixture foundation
 
-Ten synthetic members and a small authored history support the MCP design.
-`documents.plan.json` describes future generated artifacts, not PDFs. `faults.plan.json`
-specifies adapter faults; faults are injected by an isolated test fixture, never
-inferred from a person's name or production member attributes. History outage is
-distinct from a complete empty ledger. Missing plan is deliberate invalid data.
-All fixtures use fictional accounting units and synthetic identifiers. Do not
-substitute real people or source documents. P3 will generate deterministic files
-with provenance manifests and an obvious SYNTHETIC watermark.
+Ten synthetic members and a small authored history support the local MCP server.
+The member and history seeds generate `integrations.json`. The document manifest
+generates normalized JSON artifacts under `documents/` with the
+`SYNTHETIC - CLAIMFLOW AI` watermark. The files use fictional accounting units and
+synthetic identifiers. Regenerate them with the project virtual environment.
+
+```text
+python -m scripts.build_p4_fixtures
+```
+
+`faults.plan.json` describes the roles of controlled test cases. History
+availability and missing registry fields are represented explicitly in the
+fixtures. The provider applies the same logic to every member.

@@ -36,18 +36,18 @@ Exit: offline regression/type/lint gates, real-model evaluation, explicit stale
 index failure, safe P2 integration and sanitization review. Stop for human review;
 no automatic commit, publication or next-phase implementation.
 
-## P4 — Recommended synthetic integrations and document facts
+## P4 — Synthetic integrations and document facts
 
-Build claimflow_mcp from scratch with get_member, get_claim_history and idempotent
-open_review_case. Generate watermarked document fixtures from the manifest; build
-decoder/extractor/validator interfaces, candidate provenance, quarantine and primary/
-support reconciliation. Start with deterministic extraction fixtures; add constrained
-model extraction only behind that contract. Implement a local durable state and
-ledger adapter, scoped authorization, failure injection and restart tests.
+P4 implements `claimflow_mcp` over stdio, watermarked document fixtures,
+deterministic extraction and promotion, quarantine and primary/support reconciliation.
+The local SQLite repository persists the P2 receipt chain, checkpoint references
+and ledger. The P3 registry continues to supply temporal policy evidence.
+See [P4 report](p4_report.md) for the implementation and measured checks.
 
 Exit: all ten member roles supported without member-specific business logic;
 timeouts, malformed responses, missing fields, ambiguous links and lost write
-responses handled without inventing facts or duplicate review cases.
+responses handled without inventing facts or duplicate review cases. Review the
+local P4 adapters before approving the graph milestone.
 
 ## Later graph milestone — scope to be approved after P4
 

@@ -2,10 +2,9 @@
 
 **Multi-Agent Decision System for Document-Based Reimbursement Under Evolving Policies**
 
-Status: **P3 synthetic policy intelligence and hybrid retrieval implemented;
-awaiting human review.** The P2 deterministic core remains intact. The multi-agent
-system, API, MCP transport, LLM integration, conversational generator and end-to-end
-benchmark remain planned.
+Status: **P4 synthetic MCP integrations, document lifecycle and durable SQLite
+state implemented and ready for review.** The graph, API and conversational
+evaluation are planned milestones. See the [P4 report](docs/p4_report.md).
 
 Policies, members, documents and scenarios are synthetic. No real health data is
 used. ClaimFlow AI is an independently authored portfolio project.
@@ -56,23 +55,21 @@ knowledge flow and agents are in [architecture](docs/architecture.md).
 
 ## Safety
 
-P2 uses a trusted in-process composition root and normalized synthetic evidence.
-It checks claim scope and source linkage but does not authenticate real users or
-prove document authenticity. Frozen objects and private methods are API boundaries,
-not a sandbox against arbitrary Python execution. Receipts gain authority only
-when registered by the owning service; a matching hash is not authentication.
-The in-memory repository is not durable or suitable for distributed workers.
-See [state invariants](docs/state_invariants.md) and [P2 limitations](docs/p2_report.md).
+P4 uses a trusted local composition root and watermarked synthetic evidence.
+Claim ownership and document linkage are checked before promotion. The trust
+model assumes controlled access to the local process and database files. Receipt
+authority comes from registration by the owning service and current dependency
+versions. See [state invariants](docs/state_invariants.md).
 
 ## Run the core checks
 
-Python >=3.11 is declared; this P2 execution validates CPython 3.12.5 on Windows.
+Python >=3.11 is declared. P4 was validated with CPython 3.12.5 on Windows.
 From the repository root, create and activate a virtual environment, then run:
 
 ```text
 python -m pip install -r requirements-dev.lock
 python -m pytest --cov --cov-report=term-missing -q
-python -m mypy app ingest
+python -m mypy app ingest mcp_server
 python -m ruff check .
 python -m ruff format --check .
 python scripts/check_safety_mutants.py
@@ -80,7 +77,16 @@ python scripts/check_safety_mutants.py
 
 The dependency lock pins the tested development environment, including transitive
 packages. It is not a universal platform lock or a hash-verified supply-chain lock.
-No credentials, model calls or external services are needed by these checks.
+These checks run locally with synthetic fixtures and a stdio subprocess.
+
+## Synthetic integrations and state
+
+The `claimflow_mcp` server provides member lookup, paginated history and
+idempotent review cases. `app.runtime.synthetic.open_synthetic_runtime` composes
+the MCP client, document service and SQLite repository with a P3 policy registry.
+The [server quick start](mcp_server/README.md) shows scoped stdio startup and the
+[runtime test](tests/integration/test_p4_runtime.py) shows the service calls
+from quarantined documents through policy, assessment and decision.
 
 ## Synthetic policy retrieval
 
@@ -123,18 +129,16 @@ has run.** Passing core tests is not a production-readiness claim.
 
 ## Roadmap
 
-P1 established the public foundation. P2 implements typed domain and decision
-safety. P3 implements synthetic policy intelligence and hybrid retrieval under the
-revised phase scope. P4 is recommended for synthetic integrations and durable state;
-graph/conversation and release work remain later, separately reviewed phases.
-See [roadmap](docs/roadmap.md). No P4 work is included here.
+P1 established the public foundation. P2 implemented the typed decision core.
+P3 added policy intelligence and hybrid retrieval. P4 connects synthetic documents
+and MCP evidence to that core and persists its state across restarts. The
+[roadmap](docs/roadmap.md) defines the graph, conversation and release milestones.
 
 ## Project guide
 
 Start with [the P2 report](docs/p2_report.md), [the domain](docs/domain.md),
-[policy design](docs/policy_corpus.md), [MCP plans](docs/mcp_contracts.md) and the
+[policy design](docs/policy_corpus.md), [MCP contracts](docs/mcp_contracts.md) and the
 historical [P1 report](docs/p1_report.md). `policies/normalized.json` is generated
 from the authored P1 registry by `scripts/normalize_policy_design.py`; it is not
 parsed from free text. License selection remains with the owner; see [LICENSE](LICENSE).
 The P3 source of truth is `policies/corpus/`; historical P2 fixtures stay unchanged.
-Nothing is committed or published by this phase.
