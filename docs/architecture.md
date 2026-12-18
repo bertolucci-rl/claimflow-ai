@@ -1,9 +1,30 @@
 # Public architecture
 
-P5 implements a local LangGraph turn graph over the P2 decision core, P3
+P6 provides a local FastAPI and browser workspace. P5 supplies the LangGraph turn graph over the P2 decision core, P3
 retrieval and registry, and P4 MCP, documents and SQLite adapters. Interpretation
 produces candidates. Deterministic services verify evidence, calculate amounts,
 authorize the outcome and commit the decision. See the [P5 report](p5_report.md).
+
+## P6 application boundary
+
+Uvicorn runs one worker. The FastAPI lifespan constructs a registry, retriever,
+LangGraph, SQLite repository and MCP client once. Optional MiniLM weights load
+locally from a verified manifest. The browser loads static HTML, CSS and JavaScript
+from the same origin and submits the same typed HTTP commands as other callers.
+
+A server-generated cookie capability maps the browser to its own random session
+IDs. SQLite stores a hash of the capability in the claim scope. The cookie is
+HttpOnly and SameSite Strict. Mutations require JSON, a local host and, when
+present, a matching Origin. Limits apply before schema decoding, including
+streamed uploads. Each upload is already a normalized synthetic document.
+
+The HTTP journal stores bounded public responses and sanitized trace summaries
+per session. The domain record remains authoritative. P5 supplies a publication
+revision and workflow version, which the HTTP adapter checks again before saving
+the turn. Historical responses are labeled and their old values and citations
+are suppressed. The inspector reads current public facts, effective provenance,
+confirmed review and issued decisions. It does not serialize source data, model
+prompts, receipts or authorization objects. See [operations](operations.md).
 
 ## Boundaries and dependency direction
 

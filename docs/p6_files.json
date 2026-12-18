@@ -1,0 +1,277 @@
+{
+  "phase": "P6",
+  "base_commit": "0d468b8220e96752cac574ae7de6fe4fd758de7e",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": ".dockerignore",
+      "change": "created",
+      "sha256": "e14868f16a78ea9c91ae8116979b84a99184e668db22edd2280441eb88b7eef7",
+      "bytes": 313
+    },
+    {
+      "path": ".env.example",
+      "change": "modified",
+      "sha256": "14fb42667af9afe87c55f32b8c403b0c827a701ad74c138f6a363623a71b0103",
+      "bytes": 672
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "change": "created",
+      "sha256": "19cd51faab8a086446d28912f4b5605b4d5fbb2c2d9fd79ce84274eb0edf9b5f",
+      "bytes": 1210
+    },
+    {
+      "path": "Dockerfile",
+      "change": "modified",
+      "sha256": "cf1064b4b2c06a4953ca11c724866835d1bae82334c4e3c15ebe0037dd488e62",
+      "bytes": 1280
+    },
+    {
+      "path": "README.md",
+      "change": "modified",
+      "sha256": "3c06eb20c58d83d57cf23c38b4bd46eab49d6809eae314954cebf7a075f6128c",
+      "bytes": 8276
+    },
+    {
+      "path": "app/agents/provider.py",
+      "change": "modified",
+      "sha256": "7d509b4f540ebc029773b7ebcd904ea07140920c9e7e1cef0637d13f969e9fc5",
+      "bytes": 9338
+    },
+    {
+      "path": "app/api/__main__.py",
+      "change": "created",
+      "sha256": "55cdebde6b3be16a688c14388f35664ea37710439dbf92b80951a08aee089eaa",
+      "bytes": 508
+    },
+    {
+      "path": "app/api/config.py",
+      "change": "created",
+      "sha256": "cedd1a8053f4542367caa86d97269dec7b9e89e5ace50b189623a8f6f8105858",
+      "bytes": 3126
+    },
+    {
+      "path": "app/api/contracts.py",
+      "change": "created",
+      "sha256": "3fade3ff579a5a33edaba2eb6e88d2c03ea7afa5d02409e7ce7df8f0528201d1",
+      "bytes": 3942
+    },
+    {
+      "path": "app/api/main.py",
+      "change": "created",
+      "sha256": "2e8da994d15c0ddaadc23c64e0a76ea08820d7eaae76401c44db0085543b8dad",
+      "bytes": 13394
+    },
+    {
+      "path": "app/api/runtime.py",
+      "change": "created",
+      "sha256": "f33146bcc6c470bbdfe2f3d22d2b93ab11f037bb460515ba4a89829fdc4cfc8e",
+      "bytes": 5602
+    },
+    {
+      "path": "app/api/service.py",
+      "change": "created",
+      "sha256": "f80dfc3bc94066f72b027093a12b4c77436531c14d055035914d553557ec1824",
+      "bytes": 14709
+    },
+    {
+      "path": "app/conversation/contracts.py",
+      "change": "modified",
+      "sha256": "f00ad8a942ece8d50cdf3323a8031f82b0295b89d026cdec0a7b5a44e0d0833b",
+      "bytes": 3492
+    },
+    {
+      "path": "app/integrations/mcp.py",
+      "change": "modified",
+      "sha256": "282eabbefd5973446b440c863c85068d7652c19fddb1cdb50592713bf4cb0dea",
+      "bytes": 6916
+    },
+    {
+      "path": "app/orchestration/graph.py",
+      "change": "modified",
+      "sha256": "25f8454a608299c047351801627838cde0eb0f8c35a11a183c5e51f13991a0a0",
+      "bytes": 30291
+    },
+    {
+      "path": "app/runtime/synthetic.py",
+      "change": "modified",
+      "sha256": "9fa79bec8380a3bdaeab89e96a2ab0d2ceeaf7025578164fe882552d0583100b",
+      "bytes": 1409
+    },
+    {
+      "path": "docker-compose.yml",
+      "change": "modified",
+      "sha256": "d704a585e92e3bd051bc8e5c545be303651ec70f421897fd9e3305812b71aad4",
+      "bytes": 1087
+    },
+    {
+      "path": "docs/architecture.md",
+      "change": "modified",
+      "sha256": "6744b4b88d42c2c62ba01ff635c55ed44a7903e99f63dfd79d044a0036761c39",
+      "bytes": 19139
+    },
+    {
+      "path": "docs/evaluation_plan.md",
+      "change": "modified",
+      "sha256": "01ecd5898645f54d63cc28c973201ef3aca04e8690e1dd7a9f17dfa1b2ee9cd5",
+      "bytes": 14016
+    },
+    {
+      "path": "docs/operations.md",
+      "change": "created",
+      "sha256": "c05653d86cf55563de2e132f79d607843b0def13f369b3db9b23117fe9d662fb",
+      "bytes": 6969
+    },
+    {
+      "path": "docs/p6_report.md",
+      "change": "created",
+      "sha256": "c0d4f93f57685b3b030d6a1a3b70c44b85983ed47e7485f6cfb03f908795178a",
+      "bytes": 15295
+    },
+    {
+      "path": "docs/roadmap.md",
+      "change": "modified",
+      "sha256": "f7ac6bc21c5c3ab74404fd183c6edf1702a5878e1ef7fbca581ddcfc31bdbd83",
+      "bytes": 4630
+    },
+    {
+      "path": "docs/screenshots/p6-desktop.png",
+      "change": "created",
+      "sha256": "38ae796c36c9abc7d24ee52d10142f009377d39b69d092959bcae24a60c169f3",
+      "bytes": 116905
+    },
+    {
+      "path": "docs/screenshots/p6-mobile.png",
+      "change": "created",
+      "sha256": "1f5664a28337d1f86ab3372449db5aec1cf9fbf545073a0f010dcf406319c412",
+      "bytes": 35560
+    },
+    {
+      "path": "docs/state_invariants.md",
+      "change": "modified",
+      "sha256": "e2532651f5f00c4a7a04108955e039c1705f8f0d34e5eec8651ca0e012a6974f",
+      "bytes": 26705
+    },
+    {
+      "path": "evals/application/RUBRIC.md",
+      "change": "created",
+      "sha256": "4261256f16c18dae2df73f6dd87449fff9c984b3a220f1efe57134cdd0e8a61e",
+      "bytes": 3958
+    },
+    {
+      "path": "evals/application/holdout_v1.json",
+      "change": "created",
+      "sha256": "6681127b1d612b4b96cf6eec577cc1eb8bacd258b18b52c3c0d5f61d434289df",
+      "bytes": 14705
+    },
+    {
+      "path": "evals/application/local_model.py",
+      "change": "created",
+      "sha256": "1ced8a37a697d19eecb94cae5c3d64dc7b39d68d7bba3074e0369afe6b3ecfca",
+      "bytes": 4611
+    },
+    {
+      "path": "evals/application/run.py",
+      "change": "created",
+      "sha256": "6301df3bd671d54522b2c16ec24193ef04438382a07d3f43ac2aba8dd9bae0b7",
+      "bytes": 20628
+    },
+    {
+      "path": "evals/retrieval/test_model_runtime.py",
+      "change": "modified",
+      "sha256": "7258f3ce880d14304db59843297a5e37eec5ba88731efd68902be8f0983640d8",
+      "bytes": 1190
+    },
+    {
+      "path": "evals/retrieval/test_p5_runtime.py",
+      "change": "modified",
+      "sha256": "4b074bd81cfb0750205081c7e2cabf8dc223a3142859d9646c55e39281b74bb7",
+      "bytes": 2425
+    },
+    {
+      "path": "evals/retrieval/test_p6_http_runtime.py",
+      "change": "created",
+      "sha256": "a23f9ded8ae298b7236fbc49dc23f512f26b2ceb150ddcf4ed98fa9fd63ae043",
+      "bytes": 1094
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "modified",
+      "sha256": "00935ea9382109c16199f8c63ddabacbc522eaefb7eac26a44655f121ac33137",
+      "bytes": 1480
+    },
+    {
+      "path": "requirements-app.lock",
+      "change": "created",
+      "sha256": "7f9b33d229eadfe11ea9222abf961b34c141e8e85dad0118ec1fd8e435d0a66f",
+      "bytes": 422
+    },
+    {
+      "path": "requirements-browser.lock",
+      "change": "created",
+      "sha256": "18a8f9446ab2cafe395624f2a8f4fdff066e706f10f8216139376645850a1529",
+      "bytes": 124
+    },
+    {
+      "path": "scripts/check_browser.py",
+      "change": "created",
+      "sha256": "51c67449d95092f257af784648eb067c9d4d6b088ec4df4a5d0b90d9de3b7f0d",
+      "bytes": 11484
+    },
+    {
+      "path": "scripts/smoke_api.py",
+      "change": "created",
+      "sha256": "389472de21ec614e693d10c1c7824944ef15f30d54eaabae26d5bbbe5cd3372e",
+      "bytes": 4944
+    },
+    {
+      "path": "tests/integration/test_p6_api.py",
+      "change": "created",
+      "sha256": "09f92e06d27dfe4e725f51bf409008153e7398ea73a9a6669adf7d3db6f4ee5a",
+      "bytes": 12986
+    },
+    {
+      "path": "tests/unit/test_p6_provider_config.py",
+      "change": "created",
+      "sha256": "4bd393151058a6a19f8484e6e9929750cfbc5284b1fcc4d2dd0de0cc26af104e",
+      "bytes": 2216
+    },
+    {
+      "path": "web/app.js",
+      "change": "created",
+      "sha256": "6e563fa39862718e325dcd8ff285e9654c829a83921a858ef4c514bafc1cd6c3",
+      "bytes": 14414
+    },
+    {
+      "path": "web/favicon.png",
+      "change": "created",
+      "sha256": "52b551ecdef251daeaee4c59a12c29d3fec315a56d5a0f8df9c6249b97c7defa",
+      "bytes": 163
+    },
+    {
+      "path": "web/index.html",
+      "change": "created",
+      "sha256": "b2240d681bf17d7fd61704c61854c8a97ffc1cb9e5c47dab74d27c7e44a35bc5",
+      "bytes": 6724
+    },
+    {
+      "path": "web/scenarios.js",
+      "change": "created",
+      "sha256": "e344799f2a276610ba53cb545dd14189c39b1ae494f19f291d24a8c0cbcd1e91",
+      "bytes": 2835
+    },
+    {
+      "path": "web/styles.css",
+      "change": "created",
+      "sha256": "ef44d302a9ed9329b2a2da9bd75a7d69eacd7ceda2e7cd903dfad450acb264db",
+      "bytes": 18920
+    },
+    {
+      "path": "web/view.js",
+      "change": "created",
+      "sha256": "29194e12b8ac3f9edbaa86e8d2b938b09618fef7da5f55e6b49a780c74d3ef8e",
+      "bytes": 11376
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 """Bounded local stdio transport for the three synthetic MCP tools."""
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -46,7 +47,15 @@ class MCPClient:
         sent = False
         try:
             with subprocess.Popen(
-                command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+                command,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                env={
+                    key: value
+                    for key, value in os.environ.items()
+                    if key != "CLAIMFLOW_LLM_API_KEY"
+                },
             ) as process:
                 assert process.stdin is not None and process.stdout is not None
                 stdin, stdout = process.stdin, process.stdout

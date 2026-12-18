@@ -10,6 +10,8 @@ from app.rag.contracts import RetrievalQuery
 from app.rag.dense import MiniLMBackend
 from ingest.parser import parse_directory
 
+pytestmark = pytest.mark.minilm
+
 
 def test_real_cpu_embeddings_and_persistence(tmp_path):
     registry = PolicyRegistry(parse_directory(Path("policies/corpus")))

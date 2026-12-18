@@ -1,10 +1,10 @@
 # ClaimFlow AI
 
-**Multi-Agent Decision System for Document-Based Reimbursement Under Evolving Policies**
+**Evidence-driven claims orchestration**
 
-**P5 implements a conversational LangGraph workflow over the deterministic
-decision core, policy registry and durable synthetic MCP integrations.**
-The terminal demo runs offline. See the [P5 report](docs/p5_report.md).
+**P6 adds a local FastAPI application, an operational workspace and a Docker
+demo over the LangGraph workflow and deterministic decision core.** The app runs
+offline with synthetic documents and a simulated dialogue provider.
 
 Policies, members, documents and scenarios are synthetic. No real health data is
 used. ClaimFlow AI is an independently authored portfolio project.
@@ -61,24 +61,37 @@ model assumes controlled access to the local process and database files. Receipt
 authority comes from registration by the owning service and current dependency
 versions. See [state invariants](docs/state_invariants.md).
 
-## Run the core checks
+## Run the application
 
-Python >=3.11 is declared. P5 was validated with CPython 3.12.5 on Windows.
-From the repository root, create and activate a virtual environment, then run:
+From the repository root, create and activate a Python virtual environment.
+The following commands install the pinned application stack and start the demo.
 
 ```text
-python -m pip install -r requirements-dev.lock
-python -m pip install -r requirements-orchestration.lock
+python -m pip install -r requirements-app.lock
+python -m app.api
+```
+
+Open the loopback address printed by Uvicorn (port 8000 by default). Choose a
+synthetic scenario in the sidebar or create a session and upload a JSON fixture.
+The inspection tabs show the actual evidence, current decision and graph trace.
+Restart the application with the same SQLite directory and browser to resume.
+See the [operational guide](docs/operations.md) and [P6 report](docs/p6_report.md).
+
+## Run the checks
+
+```text
+python -m pip install -r requirements-dev.lock -r requirements-app.lock
 python -m pytest --cov --cov-report=term-missing -q
 python -m mypy app ingest mcp_server
 python -m ruff check .
 python -m ruff format --check .
 python scripts/check_safety_mutants.py
+python -m scripts.smoke_api
 ```
 
-The dependency lock pins the tested development environment, including transitive
-packages. It is not a universal platform lock or a hash-verified supply-chain lock.
-These checks run locally with synthetic fixtures and a stdio subprocess.
+The default tests use synthetic fixtures and MCP stdio. Optional MiniLM and
+browser tests are documented separately. The public evaluation distinguishes
+simulated dialogue, real local retrieval and local model inference.
 
 ## Terminal demo
 
@@ -142,19 +155,19 @@ forged/stale receipts, replay and response immutability. Hypothesis exercises
 financial bounds, rule ordering and sequences of corrections. Five targeted guard
 removal experiments run in disposable copies. See [measured P2 results](docs/p2_report.md).
 
-P5 runs [12 development conversations](evals/conversation/dev_v1.json) through
-the graph and separates deterministic outcomes from checks of the simulated
-responses. The [reserved set](evals/conversation/holdout_v1.json) is for later
-linguistic evaluation. The historical [28 scenario families](evals/scenarios.json)
-remain a broader acceptance catalog. See [P5 results](docs/p5_report.md).
+The [P6 reserved evaluation](evals/application/holdout_v1.json) runs 14
+conversations through the HTTP API and real graph. The [rubric](evals/application/RUBRIC.md)
+separates business and safety checks from simulated conversational assertions.
+See observed results and the limits of the local model sample in the [P6 report](docs/p6_report.md).
 
 ## Roadmap
 
 P1 established the public foundation. P2 implemented the typed decision core.
 P3 added policy intelligence and hybrid retrieval. P4 connects synthetic documents
 and MCP evidence to that core and persists its state across restarts. P5 adds
-orchestration, multi-turn response composition and evaluation. The
-[roadmap](docs/roadmap.md) defines the remaining release milestone.
+orchestration and multi-turn response composition. P6 adds the local application
+and E2E verification. The [roadmap](docs/roadmap.md) defines the P7 presentation
+and publication review.
 
 ## Project guide
 

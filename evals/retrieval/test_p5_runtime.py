@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from app.agents.simulated import SimulatedProvider
 from app.conversation.contracts import TurnInput
 from app.documents.service import DocumentService
@@ -17,6 +19,8 @@ from app.runtime.synthetic import SyntheticRuntime
 from app.state.durable import DurableRepository
 from evals.conversation.run import DAY, FixtureClient, attachment
 from ingest.parser import parse_directory
+
+pytestmark = pytest.mark.minilm
 
 
 def test_graph_runs_rerank_free_real_hybrid_retrieval(tmp_path):

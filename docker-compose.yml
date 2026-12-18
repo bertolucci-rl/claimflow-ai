@@ -1,2 +1,27 @@
-# P1 placeholder. P6 will add isolated local app and MCP services.
-services: {}
+services:
+  claimflow:
+    build:
+      context: .
+      args:
+        INSTALL_MINILM: ${CLAIMFLOW_DOCKER_MINILM:-0}
+    ports:
+      - "127.0.0.1:${CLAIMFLOW_HOST_PORT:-8000}:8000"
+    environment:
+      CLAIMFLOW_MODE: ${CLAIMFLOW_MODE:-offline}
+      CLAIMFLOW_RETRIEVAL: ${CLAIMFLOW_RETRIEVAL:-fixture}
+      CLAIMFLOW_LOG_LEVEL: ${CLAIMFLOW_LOG_LEVEL:-info}
+      CLAIMFLOW_MCP_TIMEOUT: ${CLAIMFLOW_MCP_TIMEOUT:-10}
+      CLAIMFLOW_LLM_PROVIDER: ${CLAIMFLOW_LLM_PROVIDER:-ollama}
+      CLAIMFLOW_MODEL: ${CLAIMFLOW_MODEL:-}
+      CLAIMFLOW_MODEL_ENDPOINT: ${CLAIMFLOW_MODEL_ENDPOINT:-}
+      CLAIMFLOW_MODEL_TIMEOUT: ${CLAIMFLOW_MODEL_TIMEOUT:-10}
+      CLAIMFLOW_MODEL_GPU_LAYERS: ${CLAIMFLOW_MODEL_GPU_LAYERS:-}
+      CLAIMFLOW_MODEL_CONTEXT_SIZE: ${CLAIMFLOW_MODEL_CONTEXT_SIZE:-}
+      CLAIMFLOW_MODEL_EXTRACTION: ${CLAIMFLOW_MODEL_EXTRACTION:-false}
+      CLAIMFLOW_LLM_API_KEY: ${CLAIMFLOW_LLM_API_KEY:-}
+    volumes:
+      - claimflow_data:/var/lib/claimflow
+      - ./.local/models:/models:ro
+    stop_grace_period: 50s
+volumes:
+  claimflow_data:

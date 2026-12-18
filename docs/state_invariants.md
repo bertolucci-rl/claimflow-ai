@@ -397,3 +397,18 @@ The [P4 report](p4_report.md) records tested invariants and remaining limits.
 - SQLite is authoritative across restarts. Turn traces and drafts are transient.
   The scope-bound conversation memory contains intent and typed context without
   raw turn or document content. Updating it confers no decision authority.
+
+## P6 HTTP enforcement
+
+- A random browser capability and a server-generated session ID identify the
+  authorized scope. A foreign browser receives the same absence response for
+  session, trace and turn operations. The local demo assumes control of the
+  machine and does not authenticate people for public access.
+- HTTP validates media type, limit, schema and origin. Document filenames are
+  never storage paths. Each mutation invokes the existing P5 graph.
+- The HTTP adapter compares both publication versions again inside the domain
+  repository lock. Responses belonging to older revisions are retained as
+  historical entries without their superseded financial claims.
+- The public inspector includes approved values only from the current decision.
+  Traces show stage names, timings, safe reasons and revisions without raw model
+  or MCP data.

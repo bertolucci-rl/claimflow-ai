@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12263c">
+  <meta name="description" content="ClaimFlow AI — Evidence-driven claims orchestration.">
+  <title>ClaimFlow AI</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conversation">Ir para o atendimento</a>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <strong>ClaimFlow <span>AI</span></strong>
+          <p lang="en">Evidence-driven claims orchestration</p>
+        </div>
+      </div>
+      <div class="topbar-end">
+        <span id="service-status" class="health"><i aria-hidden="true"></i> Verificando serviço</span>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <span class="workspace-name">Velmora Cooperative</span>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" aria-label="Áreas do atendimento">
+      <a href="#sessions">Sessões</a><a href="#conversation">Atendimento</a><a href="#inspection">Inspeção</a>
+    </nav>
+
+    <aside class="sidebar" id="sessions" aria-label="Sessões e cenários">
+      <button id="new-session" type="button" class="button button-primary new-session"><span aria-hidden="true">＋</span> Nova sessão</button>
+      <section class="side-section">
+        <div class="section-label"><h2>Sessões</h2><span id="session-count" class="count">0</span></div>
+        <div id="session-list" class="session-list"><p class="side-empty">Nenhuma sessão aberta.</p></div>
+      </section>
+      <section class="side-section">
+        <div class="section-label"><h2>Cenários sintéticos</h2></div>
+        <div class="scenario-list" id="scenarios"></div>
+      </section>
+      <div class="sidebar-footer">
+        <span class="footer-mark" aria-hidden="true"></span>
+        <div><strong id="runtime-mode">Modo de execução</strong><span id="retrieval-mode">Conectando à aplicação</span></div>
+      </div>
+    </aside>
+
+    <main class="conversation" id="conversation" aria-labelledby="case-title">
+      <header class="case-header">
+        <div>
+          <p class="context-label">Área de trabalho <span aria-hidden="true">/</span> Solicitações</p>
+          <h1 id="case-title">Atendimento</h1>
+          <p id="case-subtitle">Velmora Cooperative · LumenKit</p>
+        </div>
+        <p id="case-status" class="badge badge-neutral">Sem sessão</p>
+      </header>
+      <div class="conversation-toolbar">
+        <h2><span class="conversation-icon" aria-hidden="true"></span> Conversa</h2>
+        <span id="message-count">0 turnos</span>
+      </div>
+      <div id="transcript" class="transcript" role="log" aria-label="Histórico do atendimento" aria-live="polite"></div>
+      <div id="request-status" class="request-status" role="status" hidden></div>
+      <div id="error" class="error" role="alert" hidden>
+        <p id="error-message"></p>
+        <button id="clear-error" class="button button-quiet" type="button">Dispensar</button>
+      </div>
+      <div class="composer" id="composer" hidden>
+        <div class="claim-actions">
+          <button id="identify" type="button" class="button button-small"><span aria-hidden="true">✓</span> Confirmar membro</button>
+          <button id="continue" type="button" class="button button-small" hidden>Retomar análise <span aria-hidden="true">→</span></button>
+        </div>
+        <form id="message-form" class="message-form">
+          <label for="message" class="sr-only">Mensagem</label>
+          <textarea id="message" rows="2" maxlength="2000" placeholder="Escreva uma mensagem sobre a solicitação…" required></textarea>
+          <div class="composer-actions">
+            <button id="choose-file" type="button" class="button button-quiet attach"><span aria-hidden="true">↥</span> Anexar JSON</button>
+            <button id="send-message" type="submit" class="button button-primary">Enviar <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <form id="upload-form" class="upload-form" hidden>
+          <div><strong id="filename"></strong><label><input id="replace-primary" type="checkbox"> Substituir o comprovante principal</label></div>
+          <button id="cancel-upload" type="button" class="button button-quiet">Cancelar</button>
+          <button id="upload" type="submit" class="button button-primary">Enviar documento</button>
+        </form>
+      </div>
+    </main>
+
+    <aside class="inspector" id="inspection" aria-label="Inspeção da solicitação">
+      <header class="inspector-header">
+        <div class="inspector-symbol" aria-hidden="true">▤</div>
+        <div><h2>Inspeção</h2><p id="revision">Sem revisão de evidência</p></div>
+      </header>
+      <div class="tabs" role="tablist" aria-label="Seções da inspeção">
+        <button id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview" type="button">Resumo</button>
+        <button id="tab-evidence" role="tab" aria-selected="false" aria-controls="panel-evidence" data-tab="evidence" tabindex="-1" type="button">Evidências</button>
+        <button id="tab-trace" role="tab" aria-selected="false" aria-controls="panel-trace" data-tab="trace" tabindex="-1" type="button">Trace</button>
+      </div>
+      <div id="panel-overview" class="inspector-content" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div>
+      <div id="panel-evidence" class="inspector-content" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0" hidden></div>
+      <div id="panel-trace" class="inspector-content" role="tabpanel" aria-labelledby="tab-trace" tabindex="0" hidden></div>
+    </aside>
+  </div>
+
+  <dialog id="session-dialog" aria-labelledby="session-dialog-title">
+    <form id="session-form">
+      <h2 id="session-dialog-title">Nova sessão</h2>
+      <label for="member-id">Membro sintético</label>
+      <select id="member-id">
+        <option value="CF-MEMBER-VEXA">Vexa</option>
+        <option value="CF-MEMBER-WELO">Welo</option>
+      </select>
+      <div class="dialog-actions">
+        <button id="close-dialog" type="button" class="button button-quiet">Cancelar</button>
+        <button type="submit" class="button button-primary">Criar sessão</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

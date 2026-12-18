@@ -7,7 +7,7 @@ from pathlib import Path
 
 from app.documents.service import DocumentService
 from app.integrations.mcp import MCPClient
-from app.integrations.service import IntegrationService
+from app.integrations.service import IntegrationService, ToolClient
 from app.policy.registry import PolicyRegistry
 from app.runtime.core import ClaimCore
 from app.state.durable import DurableRepository
@@ -23,7 +23,12 @@ class SyntheticRuntime:
 
 @contextmanager
 def open_synthetic_runtime(
-    registry: PolicyRegistry, *, database: Path, dataset: Path, review_database: Path
+    registry: PolicyRegistry,
+    *,
+    database: Path,
+    dataset: Path,
+    review_database: Path,
+    tools: ToolClient | None = None,
 ) -> Iterator[SyntheticRuntime]:
     if database.resolve() == review_database.resolve():
         raise ValueError("Claim and review stores need distinct files")
@@ -34,7 +39,9 @@ def open_synthetic_runtime(
             repository,
             core,
             DocumentService(core),
-            IntegrationService(core, MCPClient(dataset, review_database)),
+            IntegrationService(
+                core, tools if tools is not None else MCPClient(dataset, review_database)
+            ),
         )
     finally:
         repository.close()

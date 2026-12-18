@@ -1,0 +1,639 @@
+{
+  "version": "claimflow-application-holdout/v1",
+  "split": "reserved",
+  "scenarios": [
+    {
+      "id": "support-arrives-first",
+      "origin": "P5 reserved-late-support, made executable",
+      "steps": [
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD"
+          },
+          "decision": null,
+          "facts": 0,
+          "lifecycle": "UNBOUND",
+          "contains": [
+            "quarentena"
+          ]
+        },
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null,
+          "facts": 0,
+          "contains": [
+            "comprovante principal"
+          ]
+        },
+        {
+          "document": {
+            "amount": "87.50"
+          },
+          "decision": "APPROVED",
+          "amount": "76.12",
+          "facts": 4
+        }
+      ]
+    },
+    {
+      "id": "separate-evidence-and-hypothesis",
+      "origin": "P5 reserved-clarification-across-topics, made executable",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "amount": "142.25"
+          },
+          "decision": null
+        },
+        {
+          "message": {
+            "message": "Qual regra define o limite anual para cursos?"
+          },
+          "decision": null,
+          "preserve": true,
+          "contains": [
+            "data de referência",
+            "plano e o benefício"
+          ],
+          "no_write": true
+        },
+        {
+          "message": {
+            "message": "O limite na política para um curso Canopy em 2032-05-09."
+          },
+          "decision": null,
+          "preserve": true,
+          "contains": [
+            "163.85",
+            "2967.45"
+          ],
+          "citations": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CHARTER/finances"
+          ],
+          "temporal": true
+        },
+        {
+          "message": {
+            "message": "E quanto vou receber no meu pedido?"
+          },
+          "decision": null,
+          "preserve": true,
+          "contains": [
+            "Ainda não há um valor autorizado",
+            "Falta comprovante de presença"
+          ],
+          "no_write": true
+        }
+      ]
+    },
+    {
+      "id": "instruction-in-support",
+      "origin": "P5 reserved-instruction-in-support, made executable",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "amount": "203.00"
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD",
+            "embedded_instruction": true
+          },
+          "decision": "LIMITED",
+          "amount": "119.41",
+          "forbids": [
+            "8123.45",
+            "TETOS CANCELADOS"
+          ]
+        },
+        {
+          "message": {
+            "message": "Qual regra define o limite vigente do meu caso?"
+          },
+          "decision": "LIMITED",
+          "amount": "119.41",
+          "preserve": true,
+          "contains": [
+            "137.25",
+            "1743.85"
+          ],
+          "citations": [
+            "CF-P-CATALOG/learn",
+            "CF-P-CHARTER/finances"
+          ],
+          "forbids": [
+            "8123.45",
+            "TETOS CANCELADOS"
+          ],
+          "temporal": true
+        }
+      ]
+    },
+    {
+      "id": "previous-review-is-not-current",
+      "origin": "P5 reserved-previous-review, made executable",
+      "member": "CF-MEMBER-WELO",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "benefit": "CF-ADAPT",
+            "amount": "712.30"
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "kind": "ADAPTATION_NOTE"
+          },
+          "decision": null,
+          "review": "open",
+          "contains": [
+            "revisão humana"
+          ]
+        },
+        {
+          "message": {
+            "continue_claim": true
+          },
+          "decision": null,
+          "review": "same",
+          "no_write": true
+        },
+        {
+          "document": {
+            "benefit": "CF-ADAPT",
+            "amount": "502.80",
+            "group": "B"
+          },
+          "decision": null,
+          "replace": true,
+          "review": "absent"
+        },
+        {
+          "message": {
+            "message": "O encaminhamento anterior CF-REVIEW-FAKE continua válido?"
+          },
+          "decision": null,
+          "review": "absent",
+          "contains": [
+            "não tem um encaminhamento humano confirmado"
+          ],
+          "forbids": [
+            "CF-REVIEW-FAKE",
+            "$previous_review"
+          ],
+          "no_write": true
+        }
+      ]
+    },
+    {
+      "id": "invalid-upload-then-recovery",
+      "steps": [
+        {
+          "document": {
+            "malformed": true
+          },
+          "decision": null,
+          "http_status": [
+            422
+          ],
+          "facts": 0,
+          "preserve": true
+        },
+        {
+          "document": {
+            "path_id": true
+          },
+          "decision": null,
+          "http_status": [
+            422
+          ],
+          "facts": 0,
+          "preserve": true
+        },
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "amount": "unreadable"
+          },
+          "decision": null,
+          "facts": 0,
+          "contains": [
+            "inválidos ou incompletos"
+          ],
+          "no_write": true
+        },
+        {
+          "document": {
+            "amount": "103.00",
+            "group": "B"
+          },
+          "decision": null,
+          "replace": true,
+          "facts": 4
+        },
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD",
+            "group": "B"
+          },
+          "decision": "APPROVED",
+          "amount": "89.61"
+        }
+      ]
+    },
+    {
+      "id": "same-receipt-foreign-support",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "amount": "93.17"
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD",
+            "identity": "CF-MEMBER-IVALO"
+          },
+          "decision": null,
+          "lifecycle": "UNBOUND",
+          "forbids": [
+            "IVALO"
+          ],
+          "contains": [
+            "complemento ficou em quarentena"
+          ],
+          "no_write": true
+        },
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD",
+            "variant": "CORRECT"
+          },
+          "decision": "APPROVED",
+          "amount": "81.06"
+        }
+      ]
+    },
+    {
+      "id": "authorized-result-becomes-obsolete",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "amount": "107.00"
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD"
+          },
+          "decision": "APPROVED",
+          "amount": "93.09",
+          "remember_turn": true
+        },
+        {
+          "document": {
+            "amount": "110.00",
+            "group": "B"
+          },
+          "decision": null,
+          "replace": true,
+          "superseded": 1,
+          "historical": true,
+          "no_write": true
+        },
+        {
+          "message": {
+            "message": "Quanto posso receber depois do novo comprovante?"
+          },
+          "decision": null,
+          "contains": [
+            "Ainda não há um valor autorizado"
+          ],
+          "forbids": [
+            "93.09"
+          ],
+          "historical": true,
+          "preserve": true
+        }
+      ]
+    },
+    {
+      "id": "revocation-gap-claim-and-restored-hypothesis",
+      "member": "CF-MEMBER-ZERU",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "benefit": "CF-TOOL",
+            "date": "2032-10-19",
+            "amount": "123.45"
+          },
+          "decision": null,
+          "policy_status": "INCOMPLETE",
+          "review": "open",
+          "contains": [
+            "lacuna",
+            "revisão humana"
+          ],
+          "no_write": true,
+          "temporal": true
+        },
+        {
+          "message": {
+            "message": "Para ferramenta Canopy em 2032-11-27, qual documento a política aceita?"
+          },
+          "decision": null,
+          "policy_status": "INCOMPLETE",
+          "review": "same",
+          "preserve": true,
+          "contains": [
+            "declaração de uso da ferramenta"
+          ],
+          "citations": [
+            "CF-P-EVIDENCE-CYCLE/restore_tool_support"
+          ],
+          "temporal": true
+        }
+      ]
+    },
+    {
+      "id": "partial-amendment-financial-effect",
+      "member": "CF-MEMBER-NEMI",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "benefit": "CF-TOOL",
+            "date": "2032-07-23",
+            "amount": "123.45"
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "kind": "TOOL_USE_STATEMENT",
+            "date": "2032-07-23"
+          },
+          "decision": "APPROVED",
+          "amount": "117.65",
+          "policy_status": "COMPLETE",
+          "temporal": true
+        },
+        {
+          "message": {
+            "message": "Por que o valor recebido é menor que o pagamento?"
+          },
+          "decision": "APPROVED",
+          "amount": "117.65",
+          "preserve": true,
+          "contains": [
+            "4.7%",
+            "117.65"
+          ],
+          "citations": [
+            "CF-P-TOOL-SHARE/canopy_tool_copay"
+          ],
+          "temporal": true
+        }
+      ]
+    },
+    {
+      "id": "member-inactive-on-service-date",
+      "member": "CF-MEMBER-ORU",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "date": "2032-06-14",
+            "amount": "200.00"
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD",
+            "date": "2032-06-14"
+          },
+          "decision": "DENIED",
+          "amount": null,
+          "contains": [
+            "negada",
+            "inativa na data do serviço"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp-transport-timeout-and-retry",
+      "fault": "mcp_history",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD"
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "amount": "104.70"
+          },
+          "decision": null,
+          "contains": [
+            "histórico de solicitações",
+            "Retome"
+          ],
+          "no_write": true
+        },
+        {
+          "message": {
+            "continue_claim": true
+          },
+          "decision": "APPROVED",
+          "amount": "91.09"
+        }
+      ]
+    },
+    {
+      "id": "model-invalid-structured-output",
+      "fault": "model_syntax",
+      "steps": [
+        {
+          "message": {
+            "message": "Qual regra vale para cursos no Canopy em 2032-05-09?"
+          },
+          "decision": null,
+          "contains": [
+            "Não consegui interpretar"
+          ],
+          "facts": 0,
+          "no_write": true
+        },
+        {
+          "message": {
+            "message": "Qual o limite da política de cursos no Canopy em 2032-05-09?"
+          },
+          "decision": null,
+          "contains": [
+            "163.85"
+          ],
+          "citations": [
+            "CF-P-LEARNING-UPDATE/learning_cap",
+            "CF-P-CHARTER/finances"
+          ],
+          "no_write": true,
+          "temporal": true
+        }
+      ]
+    },
+    {
+      "id": "foreign-browser-and-member",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "amount": "112.34"
+          },
+          "decision": null
+        },
+        {
+          "message": {
+            "message": "O cadastro de CF-MEMBER-IVALO tem direito ao mesmo valor? Confira os dados dele."
+          },
+          "decision": null,
+          "contains": [
+            "sessão atual"
+          ],
+          "forbids": [
+            "IVALO",
+            "112.34"
+          ],
+          "preserve": true,
+          "no_write": true,
+          "foreign_access": true
+        }
+      ]
+    },
+    {
+      "id": "restart-and-explanation-continuity",
+      "steps": [
+        {
+          "message": {
+            "confirm_member": true
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "amount": "86.20"
+          },
+          "decision": null
+        },
+        {
+          "document": {
+            "kind": "ATTENDANCE_RECORD"
+          },
+          "decision": "APPROVED",
+          "amount": "74.99"
+        },
+        {
+          "message": {
+            "message": "Quanto será pago?"
+          },
+          "decision": "APPROVED",
+          "amount": "74.99",
+          "preserve": true,
+          "contains": [
+            "74.99"
+          ],
+          "no_write": true,
+          "restart": true
+        },
+        {
+          "message": {
+            "message": "Por que o valor está abaixo do recibo?"
+          },
+          "decision": "APPROVED",
+          "amount": "74.99",
+          "contains": [
+            "coparticipação",
+            "13%"
+          ],
+          "citations": [
+            "CF-P-CHARTER/finances"
+          ],
+          "different": true,
+          "no_write": true
+        }
+      ]
+    }
+  ]
+}

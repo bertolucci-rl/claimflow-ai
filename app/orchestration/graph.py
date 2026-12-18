@@ -463,6 +463,11 @@ class ClaimFlow:
         )
         topic = choice.topic
         if state["intent"] == Intent.CONTEXTUAL_POLICY:
+            explicit_query_scope = (
+                when is not None
+                or plan is not None
+                or (benefit is not None and benefit.lower() in message.lower())
+            )
             if current.facts:
                 facts = {fact.field: fact.value for fact in current.facts}
                 when = when or next(
@@ -474,7 +479,9 @@ class ClaimFlow:
                     None,
                 )
                 saved_benefit = facts.get(FactField.BENEFIT_CODE)
-                if saved_benefit in {"CF-LEARN", "CF-TOOL", "CF-ADAPT"}:
+                if saved_benefit in {"CF-LEARN", "CF-TOOL", "CF-ADAPT"} and (
+                    benefit is None or not explicit_query_scope
+                ):
                     benefit = PolicyQuestion.model_validate({"benefit": saved_benefit}).benefit
             if plan is None and current.member and current.member.plan in {"Sprout", "Canopy"}:
                 plan = PolicyQuestion.model_validate({"plan": current.member.plan}).plan
@@ -716,6 +723,8 @@ class ClaimFlow:
                     decision.outcome if decision else None,
                     f"{decision.amount:.2f}" if decision and decision.amount is not None else None,
                     answer.review_ref,
+                    publication_revision=current.evidence_revision,
+                    publication_workflow=current.workflow_version,
                 ),
                 "reason_codes": reason_codes,
             }

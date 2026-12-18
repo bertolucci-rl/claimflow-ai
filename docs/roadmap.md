@@ -61,14 +61,19 @@ the real graph, gate dominance, local MCP, restart and evidence races. The
 reserved conversations and broader historical catalog support later linguistic
 evaluation with an authorized model. See [P5 report](p5_report.md).
 
-## P6 — Portfolio packaging and release review
+## P6 — Application, deployment and end-to-end evaluation
 
-Implement the API composition and runnable container files after the runtime exists.
-Use a pinned image, non-root execution, minimal permissions, safe tracing, dependency
-notices and documented local start/stop. Prepare a synthetic demonstration and honest
-measured results. Repeat artifact-level sanitization, choose the license and review
-names/attribution with the owner. Git initialization, remote repository creation,
-publishing and deployment remain separate later tasks requiring user instruction.
+Add the local FastAPI workspace and browser interface over the P5 runtime. Run
+HTTP, browser and container tests, preserve the SQLite domain authority, and
+measure the reserved evaluation separately from a limited local inference sample.
+See [the P6 report](p6_report.md).
+
+## P7 — Portfolio presentation and publication review
+
+Review licensing and attribution with the owner, select screenshots and prepare
+the presentation and reproducible demo. Public repository publication and any
+deployment need separate authorization. Review the authentication boundary
+before considering a network-accessible service.
 
 ## Deliberately deferred
 

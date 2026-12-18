@@ -124,3 +124,5 @@ class TurnResult:
     review_ref: str | None = None
     trace: tuple[Stage, ...] = ()
     model_calls: tuple[ModelCall, ...] = ()
+    publication_revision: int | None = None
+    publication_workflow: int | None = None

@@ -161,3 +161,17 @@ isolation and review idempotency come from explicit assertions. Expected operati
 answers and the amount-versus-explanation comparison are checks of the simulated
 provider and renderer. Prose quality, semantic hallucination rate and generalization
 to the historical catalog remain unevaluated. See [P5 report](p5_report.md).
+
+## P6 reserved HTTP evaluation
+
+Use `python -m evals.application.run --output .local/p6-evaluation.json` for
+the frozen [14-scenario holdout](../evals/application/holdout_v1.json) and
+[rubric](../evals/application/RUBRIC.md). The runner uses HTTP via ASGI with
+the real graph and SQLite. It uses actual synthetic MCP stdio except for one
+injected timeout, and simulated dialogue except for one injected malformed model
+reply. The fixture overrides belong entirely to the evaluator.
+
+The separate `evals.application.local_model` command checks three prompts
+against an installed loopback Ollama model. Those checks are a small local
+integration sample. Human-language quality and generalization need independent
+scoring. See observed results in the [P6 report](p6_report.md).
