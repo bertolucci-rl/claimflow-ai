@@ -227,6 +227,11 @@ class PolicyRegistry:
         if self._issued.get(id(evidence)) is not evidence:
             raise SafetyError("Evidence was not reconciled by this registry")
 
+    def release(self, evidence: AuthoritativePolicyEvidence) -> None:
+        """End a transient evidence grant once its owning turn finishes using it."""
+        self.check(evidence)
+        del self._issued[id(evidence)]
+
     def resolve(
         self,
         evidence: AuthoritativePolicyEvidence,

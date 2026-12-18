@@ -63,8 +63,17 @@ class IntegrationService:
         self._member(scope, evidence.evidence_id, expected_revision)
         return MemberResponse.model_validate_json(evidence.payload_json)
 
-    def refresh_history(self, scope: ClaimScope, year: int, *, page_size: int = 2) -> ClaimHistory:
-        self.core.repository.read(scope)
+    def refresh_history(
+        self,
+        scope: ClaimScope,
+        year: int,
+        *,
+        page_size: int = 2,
+        expected_revision: int | None = None,
+    ) -> ClaimHistory:
+        state = self.core.repository.read(scope)
+        if expected_revision is not None:
+            self.core.repository.expect(state, expected_revision)
         cursor = None
         seen: set[str] = set()
         pages: list[str] = []
@@ -77,7 +86,7 @@ class IntegrationService:
             response = HistoryResponse.model_validate_json(evidence.payload_json)
             cursor = response.next_cursor
             if cursor is None:
-                return self._history(scope, tuple(pages))
+                return self._history(scope, tuple(pages), expected_revision)
             if cursor in seen:
                 break
             seen.add(cursor)
@@ -247,10 +256,14 @@ class IntegrationService:
                 expected_revision,
             )
 
-    def _history(self, scope: ClaimScope, evidence_ids: tuple[str, ...]) -> ClaimHistory:
+    def _history(
+        self, scope: ClaimScope, evidence_ids: tuple[str, ...], expected_revision: int | None
+    ) -> ClaimHistory:
         repo = self.core.repository
         with repo.lock:
-            repo._claim(scope)
+            state = repo._claim(scope)
+            if expected_revision is not None:
+                repo.expect(state, expected_revision)
             pages = [self._get(scope, key, "get_claim_history") for key in evidence_ids]
             if not pages or len(set(evidence_ids)) != len(evidence_ids):
                 raise SafetyError("Missing or duplicate history evidence")

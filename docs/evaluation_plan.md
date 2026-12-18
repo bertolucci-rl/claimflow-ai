@@ -145,6 +145,19 @@ competing connections, revision changes and controlled malformed responses.
 Coverage includes branches and the local MCP server. See [P3 report](p3_report.md)
 and [P4 report](p4_report.md).
 
-The 28 scenario families, real graph paths and conversation quality metrics remain
-part of the planned public evaluation. The test totals describe the executed
-checks for each phase.
+The broader 28-family evaluation and human linguistic scoring remain planned.
+The test totals describe the executed checks for each phase.
+
+## P5 executed evaluation
+
+The [development corpus](../evals/conversation/dev_v1.json) freezes 12 families
+with expected turn outcomes. Run `python -m evals.conversation.run` for per-turn
+assertions and observed metrics. The graph receives messages and attachments
+without evaluation identifiers or golden answers. The [reserved corpus](../evals/conversation/holdout_v1.json)
+is excluded from execution and is intended for later independent linguistic review.
+
+Measured routing, business decisions, exact amounts, citation sets, preservation,
+isolation and review idempotency come from explicit assertions. Expected operational
+answers and the amount-versus-explanation comparison are checks of the simulated
+provider and renderer. Prose quality, semantic hallucination rate and generalization
+to the historical catalog remain unevaluated. See [P5 report](p5_report.md).

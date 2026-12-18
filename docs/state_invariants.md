@@ -380,3 +380,20 @@ output validation and response draft handling are not implemented in P2.
 
 The P4 trust model assumes access control over the local process and files.
 The [P4 report](p4_report.md) records tested invariants and remaining limits.
+
+## P5 orchestration and emission
+
+- The caller supplies the trusted scope outside the user message and model schemas.
+  A foreign member reference reaches only the response nodes. A model proposal
+  alone cannot initiate a text-only workflow action.
+- The compiled graph places assessment, calculation disposition and gate before
+  every decision write. The P2 writer rechecks permit lineage and freshness at
+  commit. The runtime exercises a change between gate and writer.
+- Knowledge reads a separate query context through the P3 registry. The
+  hypothetical date and retrieved passages never enter the claim calculation.
+- A model selects authorized answer blocks. Verified facts, monetary amounts,
+  citations and review references come from the detached projection and trusted
+  service results. The validator checks current versions before emission.
+- SQLite is authoritative across restarts. Turn traces and drafts are transient.
+  The scope-bound conversation memory contains intent and typed context without
+  raw turn or document content. Updating it confers no decision authority.

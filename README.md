@@ -2,9 +2,9 @@
 
 **Multi-Agent Decision System for Document-Based Reimbursement Under Evolving Policies**
 
-Status: **P4 synthetic MCP integrations, document lifecycle and durable SQLite
-state implemented and ready for review.** The graph, API and conversational
-evaluation are planned milestones. See the [P4 report](docs/p4_report.md).
+**P5 implements a conversational LangGraph workflow over the deterministic
+decision core, policy registry and durable synthetic MCP integrations.**
+The terminal demo runs offline. See the [P5 report](docs/p5_report.md).
 
 Policies, members, documents and scenarios are synthetic. No real health data is
 used. ClaimFlow AI is an independently authored portfolio project.
@@ -40,8 +40,8 @@ flowchart LR
     A --> R
 ```
 
-This diagram describes the implemented graph-independent core. The planned graph,
-knowledge flow and agents are in [architecture](docs/architecture.md).
+This diagram describes the graph-independent decision core. The implemented
+turn graph and knowledge branches are in [architecture](docs/architecture.md).
 
 ## Core engineering principles
 
@@ -55,7 +55,7 @@ knowledge flow and agents are in [architecture](docs/architecture.md).
 
 ## Safety
 
-P4 uses a trusted local composition root and watermarked synthetic evidence.
+The local runtime uses a trusted composition root and watermarked synthetic evidence.
 Claim ownership and document linkage are checked before promotion. The trust
 model assumes controlled access to the local process and database files. Receipt
 authority comes from registration by the owning service and current dependency
@@ -63,11 +63,12 @@ versions. See [state invariants](docs/state_invariants.md).
 
 ## Run the core checks
 
-Python >=3.11 is declared. P4 was validated with CPython 3.12.5 on Windows.
+Python >=3.11 is declared. P5 was validated with CPython 3.12.5 on Windows.
 From the repository root, create and activate a virtual environment, then run:
 
 ```text
 python -m pip install -r requirements-dev.lock
+python -m pip install -r requirements-orchestration.lock
 python -m pytest --cov --cov-report=term-missing -q
 python -m mypy app ingest mcp_server
 python -m ruff check .
@@ -78,6 +79,24 @@ python scripts/check_safety_mutants.py
 The dependency lock pins the tested development environment, including transitive
 packages. It is not a universal platform lock or a hash-verified supply-chain lock.
 These checks run locally with synthetic fixtures and a stdio subprocess.
+
+## Terminal demo
+
+Run from the repository root with the project virtual environment active.
+
+```text
+python -m demo.claimflow --session vexa --trace
+```
+
+Use `:anexo synthetic_data/documents/CF-DOC-VEXA-RECEIPT.json`, then
+`:identificar`, then `:anexo synthetic_data/documents/CF-DOC-VEXA-ATTEND.json`.
+Ask “Quanto receberei?” followed by “Por que o valor não é integral?”. Restart with
+the same session and workspace to continue from SQLite. See [demo instructions](demo/README.md).
+
+The default dialogue provider and embedding backend are simulated. The demo can
+use an already available local MiniLM model via `--minilm-dir`. The configurable
+Ollama adapter supplies structured interpretation and response composition.
+Its transport tests use doubles. P5 development metrics describe the simulated flow.
 
 ## Synthetic integrations and state
 
@@ -123,16 +142,19 @@ forged/stale receipts, replay and response immutability. Hypothesis exercises
 financial bounds, rule ordering and sequences of corrections. Five targeted guard
 removal experiments run in disposable copies. See [measured P2 results](docs/p2_report.md).
 
-The [28 scenario families](evals/scenarios.json) remain the future integration,
-graph, retrieval and conversation evaluation plan. **No end-to-end or LLM benchmark
-has run.** Passing core tests is not a production-readiness claim.
+P5 runs [12 development conversations](evals/conversation/dev_v1.json) through
+the graph and separates deterministic outcomes from checks of the simulated
+responses. The [reserved set](evals/conversation/holdout_v1.json) is for later
+linguistic evaluation. The historical [28 scenario families](evals/scenarios.json)
+remain a broader acceptance catalog. See [P5 results](docs/p5_report.md).
 
 ## Roadmap
 
 P1 established the public foundation. P2 implemented the typed decision core.
 P3 added policy intelligence and hybrid retrieval. P4 connects synthetic documents
-and MCP evidence to that core and persists its state across restarts. The
-[roadmap](docs/roadmap.md) defines the graph, conversation and release milestones.
+and MCP evidence to that core and persists its state across restarts. P5 adds
+orchestration, multi-turn response composition and evaluation. The
+[roadmap](docs/roadmap.md) defines the remaining release milestone.
 
 ## Project guide
 

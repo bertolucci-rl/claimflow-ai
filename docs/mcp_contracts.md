@@ -27,6 +27,11 @@ SQLite. Changed arguments under the same key produce IDEMPOTENCY_CONFLICT.
 Replay returns the original reference and creation timestamp. Case creation
 records a review operation with no authority over assessment or payment.
 
+In P5 the graph confirms the member of the authorized scope before lookup. It
+fetches history for the verified service year and checks the evidence revision
+again before applying the result. A turn that asks for review status reads
+the scoped confirmation. The review branch opens a case only after assessment.
+
 The app's local decision ledger overlays committed reservations on complete MCP
 history and deduplicates by claim reference. Decision commit checks the observed
 history version and member-year reservation version. This defines demo concurrency

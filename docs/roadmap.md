@@ -49,29 +49,17 @@ timeouts, malformed responses, missing fields, ambiguous links and lost write
 responses handled without inventing facts or duplicate review cases. Review the
 local P4 adapters before approving the graph milestone.
 
-## Later graph milestone — scope to be approved after P4
+## P5 — Agentic orchestration and conversational intelligence
 
-Implement the proposed StateGraph with scoped specialist handoffs and actual gate
-dominance tests. Add checkpoint resume, schema migration failure handling, knowledge
-flow and bounded review interrupts. Integrate the P3 evidence layer through its
-existing safety boundaries. Any later reranker requires an independently measured
-ablation; it is not a prerequisite for graph orchestration.
+The authorized P5 scope combines the graph and conversation milestones. The
+compiled StateGraph calls the P2–P4 services, separates knowledge from claim
+flow and ends each turn after validating a grounded response. SQLite resumes
+business state and scoped conversation memory on the next turn.
 
-Exit: real graph tests demonstrate session isolation, ordering, attachment-only
-turns, corrections and topic switching; retrieval reports pre-closure Recall@K and
-post-closure proof coverage against the authored corpus.
-
-## P5 — Conversation and public evaluation
-
-Implement a separate response generator using current message, authorized context,
-allowed actions and output validation. Evaluate the 28 scenario families with
-recorded versions and independently authored assertions. Add human-reviewed relevance
-rubrics, repetition and unsupported-assertion checks; distinguish fake-adapter CI
-from model-backed runs. Report failures and variance as well as successful outcomes.
-
-Exit: exact-state/different-message tests respond relevantly without fact mutation;
-all safety release gates pass on the declared corpus; quality thresholds are frozen
-before holdout execution. No invented metrics in the README.
+The versioned development set covers 12 multi-turn families. Tests exercise
+the real graph, gate dominance, local MCP, restart and evidence races. The
+reserved conversations and broader historical catalog support later linguistic
+evaluation with an authorized model. See [P5 report](p5_report.md).
 
 ## P6 — Portfolio packaging and release review
 

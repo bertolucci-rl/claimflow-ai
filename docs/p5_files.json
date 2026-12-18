@@ -1,0 +1,193 @@
+{
+  "phase": "P5",
+  "base_commit": "19830d795e103ccdc3164cba3ca9b8ec5fde1053",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "README.md",
+      "change": "modified",
+      "sha256": "32e669a4e41917cec7cb152d94b42d9453f56bae663524669e92ced31bc78be6",
+      "bytes": 7835
+    },
+    {
+      "path": "app/README.md",
+      "change": "modified",
+      "sha256": "48c83493e8b0c6a855989820e0bade404b48fc16a631e9a355c3877532ff79c3",
+      "bytes": 954
+    },
+    {
+      "path": "app/agents/extraction.py",
+      "change": "created",
+      "sha256": "ce0a52969a19bca7980f8f344cb8e7323b0951a72f36dde3850b9f526eaeb0eb",
+      "bytes": 1340
+    },
+    {
+      "path": "app/agents/provider.py",
+      "change": "created",
+      "sha256": "9707f195142b19a7c9c6ed80e2b518c750a66c072e3ee4e27f7da1bf7e56b050",
+      "bytes": 6864
+    },
+    {
+      "path": "app/agents/simulated.py",
+      "change": "created",
+      "sha256": "b8f36c3e912065b5c60d9395da3e5c65bc867891d2814411a1533f29705781eb",
+      "bytes": 4441
+    },
+    {
+      "path": "app/conversation/contracts.py",
+      "change": "created",
+      "sha256": "a1944f298666066996f0d03506a4db297b68193ce89e1bdb28b64e1b4a9a3eef",
+      "bytes": 3404
+    },
+    {
+      "path": "app/conversation/grounding.py",
+      "change": "created",
+      "sha256": "cc7506ee29e92b203cf0aa51cac6f0f7f86fbe5819ce7081e9f2b3e1734a3b03",
+      "bytes": 13938
+    },
+    {
+      "path": "app/documents/service.py",
+      "change": "modified",
+      "sha256": "b0dc6c694b999e54a2ae81e95c7d6de43b83b09d3aee56c22d335b31d6b9ed0d",
+      "bytes": 23928
+    },
+    {
+      "path": "app/integrations/service.py",
+      "change": "modified",
+      "sha256": "1abf1ad41a64c06c2e1fcd145bb22fc93da3e5ea2d521c884ce1744700289e3b",
+      "bytes": 18529
+    },
+    {
+      "path": "app/orchestration/graph.py",
+      "change": "created",
+      "sha256": "a51f324652fe8bbba0c1b2509fa999887bdf97714115156ff59af498b927c549",
+      "bytes": 29868
+    },
+    {
+      "path": "app/policy/registry.py",
+      "change": "modified",
+      "sha256": "19da23625c21ca01fd940d05cf1d5a2b3707b57a9cc060ae8db8a55f3e508109",
+      "bytes": 10812
+    },
+    {
+      "path": "demo/README.md",
+      "change": "modified",
+      "sha256": "03be9f0df51fe1a330fd5a3594ef6cb6ec3d2139d2609a785e7519ee14b6ecf4",
+      "bytes": 2216
+    },
+    {
+      "path": "demo/claimflow.py",
+      "change": "created",
+      "sha256": "3bf9da2d6a84718b33cffe6d2d89608fd8baa086f19db2c780c20e091b603fa0",
+      "bytes": 4926
+    },
+    {
+      "path": "docs/architecture.md",
+      "change": "modified",
+      "sha256": "221cc92f7c327c549103d5e902cefa64510739ce5c49b0c59eae267f81c2db6a",
+      "bytes": 17801
+    },
+    {
+      "path": "docs/evaluation_plan.md",
+      "change": "modified",
+      "sha256": "d3a119a05bca0d4a34d7631c9768eee7c8f5b173523086f3792f01af8bf5a090",
+      "bytes": 13240
+    },
+    {
+      "path": "docs/mcp_contracts.md",
+      "change": "modified",
+      "sha256": "88ff60d2d586fc31e541d8e9a32638cd1ac6a4ebfa285963d361cb9fec18c9e5",
+      "bytes": 3871
+    },
+    {
+      "path": "docs/p5_report.md",
+      "change": "created",
+      "sha256": "5faec404047d6dcef620f5e7461217f1fc50ec27db8920331fd251546e881f5e",
+      "bytes": 15170
+    },
+    {
+      "path": "docs/roadmap.md",
+      "change": "modified",
+      "sha256": "2617dc143388a8b134d7430982666dc3bc4db508194ea9e5971d1fd369bff36e",
+      "bytes": 4511
+    },
+    {
+      "path": "docs/state_invariants.md",
+      "change": "modified",
+      "sha256": "d1024ed83dddcfc2ac6e671317c61f72ba771bccf5a8e1e004c97aceab919fd6",
+      "bytes": 25850
+    },
+    {
+      "path": "evals/README.md",
+      "change": "modified",
+      "sha256": "925d4d4eaba450d0c1983f883c7a04426c9799090d00313f423f41f439761253",
+      "bytes": 507
+    },
+    {
+      "path": "evals/conversation/dev_v1.json",
+      "change": "created",
+      "sha256": "c8aff9caf6fa49ff70f7f247b9085e76144c0257e2c8dc1a41e12c6a1ec38908",
+      "bytes": 6080
+    },
+    {
+      "path": "evals/conversation/holdout_v1.json",
+      "change": "created",
+      "sha256": "4eefb55d78f8471715f9001160da74e8eb35908c2b80c4d49de86ec95a628247",
+      "bytes": 1567
+    },
+    {
+      "path": "evals/conversation/run.py",
+      "change": "created",
+      "sha256": "a373ed1b105fe7c922cfcb74d282a1d797fa92f02f3c94a6c03066fa50afa616",
+      "bytes": 10558
+    },
+    {
+      "path": "evals/retrieval/test_p5_runtime.py",
+      "change": "created",
+      "sha256": "3b25db3ebb426f3b1e09dc805e007a328715123e5efdf3c2f92d13fff7a5ed7d",
+      "bytes": 2377
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "modified",
+      "sha256": "f93f714ebe5a51fe08372d97d193322977dececc6b667211de4433587d9e6703",
+      "bytes": 1330
+    },
+    {
+      "path": "requirements-orchestration.lock",
+      "change": "created",
+      "sha256": "570dfa80b097865545a0fa7c5266b1b28dd471af6e350b307384e6449e130717",
+      "bytes": 702
+    },
+    {
+      "path": "requirements-retrieval.lock",
+      "change": "modified",
+      "sha256": "5a965ddbadf2b0d02a1833b846ddcb6b4e2632d11222636bd10e322355892c77",
+      "bytes": 545
+    },
+    {
+      "path": "tests/conversation/README.md",
+      "change": "modified",
+      "sha256": "41e80ade6a7506b7779358a00bb2082aa21d9138ab7619e0c993e86450e42447",
+      "bytes": 239
+    },
+    {
+      "path": "tests/graph/README.md",
+      "change": "modified",
+      "sha256": "334caf9380dc8ca9552e965b6669247c9abac259a19c6d272876af02aa718ba9",
+      "bytes": 326
+    },
+    {
+      "path": "tests/graph/test_p5_flow.py",
+      "change": "created",
+      "sha256": "6b0624d381530c270fab366f63c550766408d232d2ab2c5b9a96d84bbd91e234",
+      "bytes": 12335
+    },
+    {
+      "path": "tests/unit/test_p5_provider.py",
+      "change": "created",
+      "sha256": "7a8444c3a4564f345407546fbc41ab7e1e0a21652356158363391a568f2a24fc",
+      "bytes": 3098
+    }
+  ]
+}

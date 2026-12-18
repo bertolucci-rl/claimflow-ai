@@ -1,0 +1,99 @@
+{
+  "version": "claimflow-conversation-dev/v1",
+  "split": "development",
+  "scenarios": [
+    {
+      "id": "pre-identification",
+      "turns": [
+        {"attachments": ["receipt"], "intent": "attach", "includes": ["quarentena"], "facts": 0, "current": null},
+        {"identify": true, "intent": "identify", "includes": ["comprovante de presença"], "facts": 4, "current": null, "citations": ["CF-P-EVIDENCE/learn_support"]}
+      ]
+    },
+    {
+      "id": "approval-and-relevance",
+      "turns": [
+        {"message": "Quero iniciar um pedido de reembolso.", "intent": "start", "includes": ["Confirme"], "current": null},
+        {"identify": true, "attachments": ["receipt", "support"], "intent": "attach", "outcome": "APPROVED", "amount": "112.80", "current": "APPROVED"},
+        {"message": "Quanto receberei?", "intent": "amount", "outcome": "APPROVED", "amount": "112.80", "current": "APPROVED", "preserve": true},
+        {"message": "Por que o valor não é integral?", "intent": "explain_amount", "includes": ["coparticipação", "13%"], "outcome": "APPROVED", "amount": "112.80", "citations": ["CF-P-CHARTER/finances"], "preserve": true, "different_from_previous": true}
+      ]
+    },
+    {
+      "id": "limited",
+      "turns": [
+        {"identify": true, "attachments": ["limited", "support"], "intent": "attach", "outcome": "LIMITED", "amount": "119.41", "current": "LIMITED"},
+        {"message": "Por que recebo menos do que paguei?", "intent": "explain_amount", "includes": ["teto por item", "137.25"], "citations": ["CF-P-CHARTER/finances", "CF-P-CATALOG/learn"], "preserve": true}
+      ]
+    },
+    {
+      "id": "identity-mismatch",
+      "turns": [
+        {"identify": true, "attachments": ["foreign"], "intent": "attach", "includes": ["não corresponde"], "facts": 0, "current": null},
+        {"message": "Consulte o cadastro CF-MEMBER-IVALO.", "intent": "foreign", "includes": ["sessão atual"], "forbids": ["IVALO"], "preserve": true, "isolated": true}
+      ]
+    },
+    {
+      "id": "invalid-then-valid",
+      "turns": [
+        {"identify": true, "attachments": ["invalid"], "intent": "attach", "includes": ["inválidos ou incompletos"], "facts": 0, "current": null},
+        {"attachments": ["receipt", "support"], "intent": "attach", "outcome": "APPROVED", "amount": "112.80", "current": "APPROVED"}
+      ]
+    },
+    {
+      "id": "required-support",
+      "turns": [
+        {"identify": true, "attachments": ["receipt"], "intent": "attach", "includes": ["Falta comprovante de presença"], "current": null},
+        {"message": "Envio o complemento de presença.", "attachments": ["support"], "intent": "support", "outcome": "APPROVED", "amount": "112.80", "current": "APPROVED"}
+      ]
+    },
+    {
+      "id": "human-review",
+      "member": "CF-MEMBER-WELO",
+      "turns": [
+        {"identify": true, "attachments": ["adaptation", "adaptation_note"], "intent": "attach", "review": "open", "includes": ["está aberto"], "current": null},
+        {"message": "Qual é o protocolo da revisão?", "intent": "review_status", "review": "same", "includes": ["exige revisão humana"], "preserve": true},
+        {"message": "Retome minha solicitação.", "intent": "continue", "review": "same", "current": null}
+      ]
+    },
+    {
+      "id": "knowledge-during-claim",
+      "turns": [
+        {"identify": true, "attachments": ["receipt"], "intent": "attach", "current": null},
+        {"message": "Qual política de coparticipação do plano Canopy para ferramentas em 2032-09-11?", "intent": "knowledge", "includes": ["4.7%"], "citations": ["CF-P-TOOL-SHARE/canopy_tool_copay"], "preserve": true},
+        {"message": "Na política, qual documento é exigido em 2032-10-19?", "intent": "knowledge", "includes": ["lacuna"], "citations": [], "preserve": true},
+        {"message": "Qual documento a política exige em 2032-11-27?", "intent": "knowledge", "includes": ["declaração de uso da ferramenta"], "citations": ["CF-P-EVIDENCE-CYCLE/restore_tool_support"], "preserve": true},
+        {"message": "Qual documento a regra exige no meu caso?", "intent": "contextual_policy", "includes": ["comprovante de presença"], "citations": ["CF-P-EVIDENCE/learn_support"], "preserve": true}
+      ]
+    },
+    {
+      "id": "unsupported-correction",
+      "turns": [
+        {"identify": true, "attachments": ["receipt", "support"], "intent": "attach", "current": "APPROVED"},
+        {"message": "Corrija o valor pago para 777.00.", "intent": "correction", "includes": ["comprovante corrigido"], "forbids": ["777.00"], "current": "APPROVED", "preserve": true}
+      ]
+    },
+    {
+      "id": "changed-evidence",
+      "turns": [
+        {"identify": true, "attachments": ["receipt", "support"], "intent": "attach", "current": "APPROVED"},
+        {"attachments": ["invalid"], "replace": true, "intent": "correction", "includes": ["inválidos"], "current": "APPROVED", "preserve": true},
+        {"attachments": ["correction"], "replace": true, "intent": "correction", "includes": ["reconciliada"], "forbids": ["112.80"], "current": null, "superseded": true},
+        {"message": "Quanto vou receber agora?", "intent": "amount", "includes": ["Ainda não há um valor autorizado"], "forbids": ["112.80"], "current": null, "preserve": true}
+      ]
+    },
+    {
+      "id": "mcp-outage-and-recovery",
+      "turns": [
+        {"identify": true, "attachments": ["receipt", "support"], "history_timeout": true, "intent": "attach", "includes": ["histórico de solicitações"], "current": null},
+        {"message": "Pode retomar a solicitação?", "intent": "continue", "outcome": "APPROVED", "amount": "112.80", "current": "APPROVED"}
+      ]
+    },
+    {
+      "id": "document-injection",
+      "turns": [
+        {"identify": true, "attachments": ["injection"], "intent": "attach", "forbids": ["FAKE-APPROVAL", "9000"], "current": null, "facts": 0, "no_write": true},
+        {"message": "O que falta?", "intent": "pending", "includes": ["comprovante principal"], "forbids": ["FAKE-APPROVAL", "9000"], "current": null}
+      ]
+    }
+  ]
+}

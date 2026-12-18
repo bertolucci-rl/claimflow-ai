@@ -2,7 +2,7 @@
 # Install after requirements-dev.lock. Exact observed versions; no artifact hashes.
 PyYAML==6.0.3
 anyio==4.15.1
-certifi==2026.7.22
+certifi==2026.11.20
 click==8.5.0
 coloredlogs==15.0.1
 filelock==4.0.12

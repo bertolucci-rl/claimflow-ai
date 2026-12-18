@@ -337,6 +337,12 @@ class DocumentService:
                 if d.source.role == DocumentRole.PRIMARY
                 and d.bound_claim in {None, scope.claim_id}
                 and (state.primary_id is None or d.source.document_id == state.primary_id)
+                and not (
+                    d.receipt is not None
+                    and d.receipt.status != "VALID"
+                    and d.receipt.claim_id == scope.claim_id
+                    and d.receipt.member_fingerprint == fingerprint(state.member)
+                )
                 and d.source.member_id == state.member.member_id
                 and d.source.member_name
                 and canonical_name(d.source.member_name) == canonical_name(state.member.name)
@@ -381,6 +387,29 @@ class DocumentService:
                     )
                 )
             return tuple(receipts)
+
+    def replace_primary(
+        self, owner: SessionRef, scope: ClaimScope, document_id: str, expected_revision: int
+    ) -> DocumentValidationReceipt:
+        """Replace and promote an explicitly selected document as a single transaction."""
+        repo = self.core.repository
+        with repo.transaction():
+            state = repo._claim(scope)
+            repo.expect(state, expected_revision)
+            if state.primary_id is not None and state.primary_id != document_id:
+                self.unbind(owner, scope, state.primary_id, expected_revision)
+            receipt = self.bind(
+                owner, document_id, scope, repo._claim(scope).evidence_revision, primary=True
+            )
+            if receipt.status != "VALID":
+                code = (
+                    "IDENTITY_MISMATCH"
+                    if receipt.identity == IdentityStatus.MISMATCH
+                    else "INVALID_DOCUMENT"
+                )
+                raise BoundaryFailure(code, FailureDisposition.USER_ACTION_REQUIRED)
+            self.promote(owner, scope, document_id, repo._claim(scope).evidence_revision)
+            return receipt
 
     def promote(
         self, owner: SessionRef, scope: ClaimScope, document_id: str, expected_revision: int

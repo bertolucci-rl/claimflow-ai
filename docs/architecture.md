@@ -1,15 +1,9 @@
 # Public architecture
 
-P4 provides the local MCP, document and SQLite adapters described below. P3
-implements the retrieval/registry boundaries described in
-[retrieval architecture](retrieval_architecture.md). The graph below remains a
-future design. Earlier recommendations to add reranking are conditional on
-measured justification; P3 implements BM25 + local dense + RRF without reranking.
-
-The P1 design below now has a P2 deterministic implementation; see the appended
-implementation status and [P2 report](p2_report.md) for exact boundaries. The graph
-remains planned. Interpretation produces candidates. Deterministic services verify
-evidence, calculate amounts, authorize the outcome and commit the decision.
+P5 implements a local LangGraph turn graph over the P2 decision core, P3
+retrieval and registry, and P4 MCP, documents and SQLite adapters. Interpretation
+produces candidates. Deterministic services verify evidence, calculate amounts,
+authorize the outcome and commit the decision. See the [P5 report](p5_report.md).
 
 ## Boundaries and dependency direction
 
@@ -17,10 +11,7 @@ evidence, calculate amounts, authorize the outcome and commit the decision.
 | --- | --- | --- |
 | api | Authenticated turn envelope, upload limits, public response schema | Accept client-supplied verified state or verdicts |
 | orchestration | StateGraph edges, validated handoffs, bounded retries | Infer eligibility or select response templates |
-| agents/supervisor | Decompose intent and recommend next specialist | Write verdicts, amounts, readiness or gate permits |
-| agents/triage | Propose intent and case references | Bind identity |
-| agents/documents | Propose fields, semantic category and evidence spans | Promote its own extraction to verified facts |
-| agents/policy | Interpret queries and explain authorized policy evidence | Choose effective dates, rates or authority |
+| agents | Structured intent, field and policy-question proposals, plus response composition | Bind identity, promote facts, choose authority or write verdicts |
 | documents | Decode, validate spans, quarantine, link documents | Treat OCR confidence as proof of identity |
 | state | Scoped snapshots, command validation, revisions | Allow arbitrary dictionary merges |
 | integrations | Validate MCP transport and response contracts | Convert outage or absent data to empty history |
@@ -77,39 +68,30 @@ for clarification rather than a guessed deterministic mapping.
 
 ```mermaid
 flowchart TD
-    S[Authorized turn and checkpoint load] --> I[Interpret request]
-    I --> T{Validate mode and scope}
-    T -->|knowledge| K[Retrieve and resolve knowledge evidence]
-    K --> R[Build authorized response context]
-    T -->|ambiguous or outside scope| R
-    T -->|claim or correction| N[Invalidate affected dependencies]
-    N --> Q[Intake and quarantine attachment if present]
-    Q --> M[Resolve member and reconcile documents]
-    M -->|identity unresolved| P[Persist pending requirements]
-    M -->|matched| D[Validate primary and support links]
-    D -->|invalid primary| P
-    D -->|valid primary facts| H[Load versioned member history]
-    H --> E[Retrieve mandatory evidence and close dependencies]
-    E --> O[Resolve applicable policy components]
-    O --> V[Verification and assessment]
-    V -->|incomplete or invalid| P
-    V -->|review required| X[Idempotent review request]
-    V -->|verified eligible| C[Deterministic calculation]
-    V -->|verified ineligible| B[Validated calculation NOT_APPLICABLE]
-    B --> G[Decision gate]
-    C --> G
-    G -->|issued current authorization| F[DecisionNode: transactional writer]
-    G -->|stale or blocked| P
+    S[Load authorized scope and conversation memory] --> I[interpret]
+    I -->|policy question| K[knowledge]
+    I -->|claim action| Q[intake]
+    I -->|read-only or clarify| R[respond]
+    Q --> M[identify]
+    M --> D[documents]
+    D --> H[history]
+    H --> O[policy]
+    O --> V[assess]
+    V -->|review required| X[review]
+    V -->|finalizable| C[calculate]
+    V -->|pending| R
+    C --> G[gate]
+    G -->|current permit| F[write]
+    K --> R
     F --> R
-    P --> R
     X --> R
-    R --> L[Generate response for current message]
-    L --> A[Validate public response]
-    A --> Z[Persist safe turn and END]
+    R --> A[validate]
+    A --> Z[Save bounded conversation memory and END]
 ```
 
-Any integration, retrieval or validation error routes to controlled pending/error
-or review, never to `decision`. The diagram groups these error edges for clarity.
+The diagram omits error edges to `respond`. The compiled graph bounds each turn
+and declares every route. Evidence failures surface as pending information or
+controlled errors. The review route follows a deterministic assessment.
 The only predecessor of the final decision writer is the gate. Its adapter
 requires a trusted DecisionAuthorization reference, not a READY flag. The writer
 independently validates that authorization at commit. Verification
@@ -129,17 +111,16 @@ Knowledge flow has its own evidence and date scope. General questions need no
 member lookup. A question about an existing calculation uses a read-only claim
 projection and labels any historical decision revision. It does not reissue that
 decision. A hypothetical date does not overwrite the document service date.
-Mixed knowledge/claim turns are decomposed into scoped requests; uncertain intent
-asks a short clarification and leaves claim facts unchanged.
+The graph selects one scope of work per turn. Using a typed continuation command,
+confirming identity or supplying a document grounds a workflow action. A text-only
+request to advance also needs corroboration from the message. A typed suggestion
+alone does not start processing during a read-only turn.
 
-Ordinary missing information is persisted before END; the next turn reloads the
-claim and resumes at the first invalid dependency. Human review uses an explicit
-interrupt with a safe payload and an authenticated resume channel. Review outcome
-becomes new evidence and re-enters verification; it cannot bypass the gate.
-Side effects occur in an idempotent operation before the interrupt. A restart or
-resume may execute node code again, so the operation key survives checkpointing.
-Retries are bounded by operation class; exhausting a budget produces a controlled
-outcome. There is no unbounded automatic loop waiting for user information.
+The graph persists bounded conversation memory in SQLite and ends the turn.
+The next turn starts from the current business snapshot and reuses valid services'
+receipts. Human review ends with an idempotent request and a scoped status. A
+future reviewer outcome can re-enter via new evidence and the same gate.
+Model retries are bounded and graph nodes have no autonomous retry cycle.
 
 ## State, persistence and race control
 
@@ -183,6 +164,14 @@ Review uses a separate SQLite file and a stable request key to reconcile a
 response lost after the server commit. Confirmed review references are scoped to
 the active claim revision. See [P4 report](p4_report.md).
 
+P5 opts out of a LangGraph checkpointer. The graph carries transient authorization
+and policy evidence only for the current invocation. SQLite stores the business
+snapshot and asserts dependency heads at the existing P2/P4 boundaries. Scoped
+conversation memory records the last intent and bounded policy parameters or a
+pending action. A version check compares the projection, workflow, document
+session, review status and memory immediately before publishing a response.
+An interrupted turn resumes through a fresh turn and the persisted state.
+
 ## Retrieval and policy authority
 
 Use BM25 + dense retrieval, rank fusion and bounded reranking for discovery.
@@ -196,6 +185,12 @@ registry accompanies prose, avoiding fragile runtime extraction of authority.
 Future prose-only ingestion requires human-reviewed event records.
 
 ## Conversation contract
+
+P5 uses a structured answer plan. The provider receives the current redacted
+message, relevant intent and eligible response blocks. The final validator
+enforces the required block order and allowlist. Trusted code renders values,
+current decisions, policy citations and confirmed review references. An invalid
+plan falls back to the deterministic explanation for that turn.
 
 Input: `current_user_message`, `turn_id`, mode, verified fact references, pending
 requirements, safe evidence, optional current decision view and `allowed_actions`.

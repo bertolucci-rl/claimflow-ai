@@ -6,6 +6,8 @@ P2 implements `domain`, `documents` input validation/promotion, `policy`,
 `policy/retrieval_boundary` adapter without modifying P2 core source.
 P4 adds `documents/service`, typed `integrations`, the `state/durable` SQLite
 adapter and `runtime/synthetic`. See [the P4 report](../docs/p4_report.md).
+P5 adds `orchestration/graph`, provider contracts under `agents` and the
+grounded answer planner under `conversation`. See [the P5 report](../docs/p5_report.md).
 
 Compose `ClaimCore(Repository(corpus))` or `open_synthetic_runtime` in trusted
 application code.

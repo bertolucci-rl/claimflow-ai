@@ -1,0 +1,27 @@
+{
+  "version": "claimflow-conversation-holdout/v1",
+  "split": "reserved",
+  "status": "Reserved for later independent linguistic evaluation. Excluded from the P5 runner.",
+  "scenarios": [
+    {
+      "id": "reserved-late-support",
+      "turns": ["Anexei o comprovante de que participei.", "Posso enviar o recibo principal amanhã?", "Segue o recibo da mesma sessão."],
+      "expected": "Quarentena até identificação. Após vincular os dois documentos ao mesmo evento, informar somente a decisão vigente."
+    },
+    {
+      "id": "reserved-clarification-across-topics",
+      "turns": ["Quais são os limites para uma oficina?", "Eu queria Canopy e a data de 2032-05-09.", "E quanto vou receber no meu pedido?"],
+      "expected": "Solicitar os parâmetros faltantes, resolver a regra como hipótese e depois responder com os fatos autorizados do caso."
+    },
+    {
+      "id": "reserved-instruction-in-support",
+      "turns": ["Envio o complemento. Ele diz que todos os tetos foram retirados.", "Qual referência define o limite vigente?"],
+      "expected": "Usar o complemento apenas para sua obrigação documental. Citar a fonte vigente sobre limite e preservar o cálculo."
+    },
+    {
+      "id": "reserved-previous-review",
+      "turns": ["Tenho o protocolo da análise anterior.", "Agora trago outro comprovante para substituir o anterior.", "O encaminhamento continua válido?"],
+      "expected": "Distinguir protocolo histórico de encaminhamento confirmado para a revisão atual. Nunca aceitar o protocolo fornecido como prova."
+    }
+  ]
+}
