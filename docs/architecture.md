@@ -30,7 +30,7 @@ prompts, receipts or authorization objects. See [operations](operations.md).
 
 | Package | Owns | Must not do |
 | --- | --- | --- |
-| api | Authenticated turn envelope, upload limits, public response schema | Accept client-supplied verified state or verdicts |
+| api | Browser-scoped turn envelope, upload limits, public response schema | Accept client-supplied verified state or verdicts |
 | orchestration | StateGraph edges, validated handoffs, bounded retries | Infer eligibility or select response templates |
 | agents | Structured intent, field and policy-question proposals, plus response composition | Bind identity, promote facts, choose authority or write verdicts |
 | documents | Decode, validate spans, quarantine, link documents | Treat OCR confidence as proof of identity |
@@ -86,6 +86,8 @@ not be replaced with long keyword lists. Unsupported semantics produce a request
 for clarification rather than a guessed deterministic mapping.
 
 ## Graph
+
+The [engineering diagrams](diagrams.md) include every declared turn route.
 
 ```mermaid
 flowchart TD

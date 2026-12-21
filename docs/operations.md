@@ -3,7 +3,7 @@
 ## Install and start
 
 Use the project virtual environment from the repository root. On Windows,
-`python -m venv .venv` creates it and `..venvScriptsActivate.ps1` activates
+`python -m venv .venv` creates it and `.\.venv\Scripts\Activate.ps1` activates
 it in PowerShell. On Linux use `source .venv/bin/activate`.
 
 ```text

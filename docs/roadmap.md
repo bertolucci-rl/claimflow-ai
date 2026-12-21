@@ -70,10 +70,25 @@ See [the P6 report](p6_report.md).
 
 ## P7 — Portfolio presentation and publication review
 
-Review licensing and attribution with the owner, select screenshots and prepare
-the presentation and reproducible demo. Public repository publication and any
-deployment need separate authorization. Review the authentication boundary
-before considering a network-accessible service.
+Prepare the release with an English README, implementation diagrams,
+reproducible local and Docker startup, evaluation evidence and portfolio
+material. See the [P7 report](p7_report.md). Publication awaits human review.
+
+## After v0.1.0
+
+The following are proposed improvements.
+
+- **Intent and policy questions.** Improve handling of ambiguous requests and
+  open-ended policy questions. Add regression cases for borderline routing.
+- **Document alternatives.** Explain which substitutes can satisfy an unmet
+  requirement when the applicable rules explicitly support one.
+- **Evaluation.** Commission independent linguistic review, compare local
+  models with a fixed rubric and add unseen multi-turn scenarios across
+  document, policy and correction paths.
+- **Network deployment.** Design explicit authentication and authorization,
+  retention and operational controls before exposing the service.
+- **Operations.** Measure latency, concurrency and storage behavior. Expand
+  observability and capacity only when the measurements justify it.
 
 ## Deliberately deferred
 

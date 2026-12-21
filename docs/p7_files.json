@@ -1,0 +1,79 @@
+{
+  "phase": "P7",
+  "base_commit": "ab77d8feb780335586ee3caa4c7f336ed7b3fe9e",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "LICENSE",
+      "change": "modified",
+      "sha256": "7540b5ec73a9cf46854f3ffe15f6e0508af929bd195d31b6bdf6420f414ae843",
+      "bytes": 1087
+    },
+    {
+      "path": "README.md",
+      "change": "modified",
+      "sha256": "0dcddb2b4cfe1cfea2af22150200b0d8394b511a13711469df79d7143e670376",
+      "bytes": 13480
+    },
+    {
+      "path": "docs/architecture.md",
+      "change": "modified",
+      "sha256": "2a652a4d71e9c3eca62a88608cfaec4d7a3b8862f10f2062f816e36a59e0c81a",
+      "bytes": 19004
+    },
+    {
+      "path": "docs/diagrams.md",
+      "change": "created",
+      "sha256": "30868d549aa2e36c2646dc6b2c60b5bb1ff260b6886f27d767c2a58b68cfbb8f",
+      "bytes": 4629
+    },
+    {
+      "path": "docs/operations.md",
+      "change": "modified",
+      "sha256": "d563ca269918239b8183f4c6cd5bd4aef24bf12e5ade9f0d4f8041a526195f2f",
+      "bytes": 6972
+    },
+    {
+      "path": "docs/p7_report.md",
+      "change": "created",
+      "sha256": "4f8a1a76e6a29969e73ad62b46ba35eccfbc65005c025e14406eb0c96d51f772",
+      "bytes": 11337
+    },
+    {
+      "path": "docs/portfolio.md",
+      "change": "created",
+      "sha256": "02f640f67c86289f9844b9927570338be21e54c7302356fddae361ba9ea483e8",
+      "bytes": 6650
+    },
+    {
+      "path": "docs/roadmap.md",
+      "change": "modified",
+      "sha256": "89d396cf2ee59f321562c8e6decbbd5ba359eb0686ffd4bb12408ab98c54fb36",
+      "bytes": 5395
+    },
+    {
+      "path": "docs/screenshots/p7-evidence.png",
+      "change": "created",
+      "sha256": "ac648c24bd34b6764f2dd5b217893c85efdd0d6f888fb8899cae82fdd036bac9",
+      "bytes": 124476
+    },
+    {
+      "path": "docs/screenshots/p7-review.png",
+      "change": "created",
+      "sha256": "eb97112325e01f3a5d06600a85a667d9d2df030977ca1f9e6b6172fc725ddc81",
+      "bytes": 108972
+    },
+    {
+      "path": "evals/application/run.py",
+      "change": "modified",
+      "sha256": "52b378ed13ea5fff195d5ae48d0abf7cb3580d2a4e6af9f66fd6e2853eaf7620",
+      "bytes": 20628
+    },
+    {
+      "path": "ynthetic MCP integrations and durable state\uf022",
+      "change": "deleted",
+      "previous_sha256": "0a5ad46703dbd3c92cec164a0a1dbc85e5992db12ad5141dc8c5749ce01ef9bf",
+      "previous_bytes": 927
+    }
+  ]
+}

@@ -13,13 +13,13 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 from typing import Any, Literal
 
-from app.api.main import create_app
 from fastapi.testclient import TestClient
 from pydantic import Field, model_validator
 
 from app.agents.provider import ModelReply, Task
 from app.agents.simulated import SimulatedProvider
 from app.api.config import Settings
+from app.api.main import create_app
 from app.documents.contracts import InputModel
 from app.domain.context import ClaimScope
 from app.domain.failures import BoundaryFailure, FailureDisposition
